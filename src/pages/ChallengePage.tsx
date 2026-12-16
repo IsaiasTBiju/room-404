@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward, X } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
 import { ALL_CHALLENGES, FINAL_CHALLENGE_ID, getChallenge } from '@/challenges';
 import { TOPIC_LABEL, type Challenge } from '@/types/challenge';
@@ -11,7 +12,6 @@ import {
   instanceSeed,
   isDone,
   nextChallenge,
-  pointsFor,
 } from '@/stores/progress';
 import { Runner } from '@/components/game/Runner';
 import type { CompleteInfo } from '@/components/game/runnerTypes';
@@ -60,6 +60,7 @@ function GameShell({ challenge }: { challenge: Challenge }) {
 
   useEffect(() => {
     setCurrent(id);
+    setResult(null);
     return () => useGame.getState().setCurrent(null);
   }, [id, setCurrent]);
 
@@ -100,10 +101,16 @@ function GameShell({ challenge }: { challenge: Challenge }) {
   const next = nextChallenge(live);
   const canSkip = save.mode === 'workshop' && !done && challenge.id !== FINAL_CHALLENGE_ID;
 
-  const afterComplete = () => {
+  const goNext = () => {
     if (challenge.id === FINAL_CHALLENGE_ID) navigate('/play/escape');
     else navigate(continuePath(useGame.getState().save!));
   };
+
+  const nextLabel = nextPath.includes('/intro/')
+    ? 'Next: learn Act concepts'
+    : next
+      ? `Next: ${next.title}`
+      : 'Challenge list';
 
   return (
     <Shell
@@ -125,27 +132,9 @@ function GameShell({ challenge }: { challenge: Challenge }) {
       backTo="/play"
       done={done}
       result={result}
-      completion={
-        result || done ? (
-          <Completion
-            challenge={challenge}
-            result={result}
-            hintsUsed={hintsUsed}
-            nextTitle={next && !nextPath.includes('/intro/') ? next.title : undefined}
-            nextLabel={
-              nextPath.includes('/intro/')
-                ? 'Next: learn Act concepts'
-                : next
-                  ? `Next: ${next.title}`
-                  : 'Challenge list'
-            }
-            isFinal={challenge.id === FINAL_CHALLENGE_ID}
-            onNext={afterComplete}
-            backTo="/play"
-            stored={save.completed[id]?.points}
-          />
-        ) : null
-      }
+      nextLabel={nextLabel}
+      isFinal={challenge.id === FINAL_CHALLENGE_ID}
+      onContinue={goNext}
     >
       <Runner
         key={id}
@@ -156,7 +145,7 @@ function GameShell({ challenge }: { challenge: Challenge }) {
         onComplete={onComplete}
         scaffold={scaffold}
         setScaffold={setScaffoldFor}
-        replay={done}
+        replay={done && !result}
       />
     </Shell>
   );
@@ -186,6 +175,11 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
     setResetKey(0);
   }, [id]);
 
+  const goNext = () => {
+    if (nextPractice) navigate(`/practice/${nextPractice.id}`);
+    else setResult(null);
+  };
+
   return (
     <Shell
       challenge={challenge}
@@ -200,23 +194,8 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
       practice
       done={false}
       result={result}
-      completion={
-        result ? (
-          <Completion
-            challenge={challenge}
-            result={result}
-            hintsUsed={hints}
-            practice
-            nextTitle={nextPractice?.title}
-            nextLabel={nextPractice ? `Next: ${nextPractice.title}` : 'Practice menu'}
-            backTo="/practice"
-            onNext={() => {
-              if (nextPractice) navigate(`/practice/${nextPractice.id}`);
-              else setResult(null);
-            }}
-          />
-        ) : null
-      }
+      nextLabel={nextPractice ? `Next: ${nextPractice.title}` : 'Practice menu'}
+      onContinue={goNext}
     >
       <Runner
         key={`${id}:${resetKey}`}
@@ -243,7 +222,9 @@ interface ShellProps {
   practice?: boolean;
   done: boolean;
   result: Result | null;
-  completion: React.ReactNode;
+  nextLabel: string;
+  isFinal?: boolean;
+  onContinue: () => void;
   children: React.ReactNode;
 }
 
@@ -256,12 +237,34 @@ function Shell({
   backTo,
   practice,
   done,
-  completion,
+  result,
+  nextLabel,
+  isFinal,
+  onContinue,
   children,
 }: ShellProps) {
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
   const [showHints, setShowHints] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false);
+
+  // Only open the success modal right after a solve — never trap on revisit.
+  useEffect(() => {
+    setOverlayOpen(!!result);
+    setShowHints(false);
+    setConfirmNew(false);
+  }, [result, c.id]);
+
+  useEffect(() => {
+    if (!overlayOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOverlayOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [overlayOpen]);
+
+  const canContinue = !!result || done;
 
   return (
     <div className="page challenge-shell">
@@ -292,6 +295,11 @@ function Shell({
 
       <footer className="challenge-foot">
         <div className="row challenge-foot-row">
+          {canContinue && (
+            <button className="btn btn--primary" onClick={onContinue}>
+              {isFinal ? 'Open the exit' : nextLabel} <ArrowRight size={16} />
+            </button>
+          )}
           {!showHints ? (
             <button className="btn btn--sm" onClick={() => setShowHints(true)}>
               <Lightbulb size={14} /> Hint
@@ -330,92 +338,90 @@ function Shell({
         </div>
       </footer>
 
-      {showHints && (
-        <div className="challenge-popover" role="dialog" aria-label="Hints">
-          <div className="panel stack">
-            <div className="panel-title">
-              <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
-            </div>
-            {hints.slice(0, hintsUsed).map((h, i) => (
-              <div className="hint" key={i}>
-                <b>Hint {i + 1}</b>
-                <div>{h}</div>
+      {showHints &&
+        createPortal(
+          <div className="challenge-popover" role="dialog" aria-label="Hints">
+            <div className="panel stack">
+              <div className="row row--between">
+                <div className="panel-title" style={{ margin: 0 }}>
+                  <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
+                </div>
+                <button
+                  className="btn btn--icon btn--ghost"
+                  aria-label="Close hints"
+                  onClick={() => setShowHints(false)}
+                >
+                  <X size={16} />
+                </button>
               </div>
-            ))}
-            {hintsUsed < hints.length ? (
-              <button className="btn btn--sm" onClick={onHint}>
-                Show hint {hintsUsed + 1}
-              </button>
-            ) : (
-              <p className="small muted" style={{ margin: 0 }}>
-                No more hints.
-              </p>
-            )}
-            <button className="btn btn--sm btn--ghost" onClick={() => setShowHints(false)}>
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
-      {completion ? <div className="challenge-overlay">{completion}</div> : null}
-    </div>
-  );
-}
-
-interface CompletionProps {
-  challenge: Challenge;
-  result: Result | null;
-  hintsUsed: number;
-  nextTitle?: string;
-  nextLabel?: string;
-  isFinal?: boolean;
-  practice?: boolean;
-  backTo: string;
-  onNext: () => void;
-  stored?: number;
-}
-
-function Completion({
-  challenge: c,
-  result,
-  hintsUsed,
-  nextLabel,
-  isFinal,
-  practice,
-  backTo,
-  onNext,
-  stored,
-}: CompletionProps) {
-  const points = result?.first ? result.points : (stored ?? pointsFor(c, hintsUsed, false));
-  return (
-    <section
-      className="panel panel--glow stack fade-in challenge-result"
-      aria-live="polite"
-      aria-label="Challenge complete"
-    >
-      <div className="row row--between">
-        <div className="panel-title" style={{ margin: 0, color: 'var(--green)' }}>
-          <Check size={16} /> {result ? 'Nice work' : 'Already completed'}
-        </div>
-        {!practice && (
-          <span className="chip chip--green">
-            {result && !result.first ? 'replay' : `+${points} pts`}
-          </span>
+              {hints.slice(0, hintsUsed).map((h, i) => (
+                <div className="hint" key={i}>
+                  <b>Hint {i + 1}</b>
+                  <div>{h}</div>
+                </div>
+              ))}
+              {hintsUsed < hints.length ? (
+                <button className="btn btn--sm" onClick={onHint}>
+                  Show hint {hintsUsed + 1}
+                </button>
+              ) : (
+                <p className="small muted" style={{ margin: 0 }}>
+                  No more hints.
+                </p>
+              )}
+            </div>
+          </div>,
+          document.body,
         )}
-      </div>
-      <p style={{ margin: 0 }}>{c.success}</p>
-      <p className="muted" style={{ margin: 0 }}>
-        {c.explanation}
-      </p>
-      <div className="row" style={{ justifyContent: 'center' }}>
-        <button className="btn btn--primary btn--lg" onClick={onNext} autoFocus={!!result}>
-          {isFinal ? 'Open the exit' : nextLabel ?? 'Continue'} <ArrowRight size={16} />
-        </button>
-        <Link className="btn btn--ghost" to={backTo}>
-          {practice ? 'Practice menu' : 'All challenges'}
-        </Link>
-      </div>
-    </section>
+
+      {overlayOpen &&
+        result &&
+        createPortal(
+          <div
+            className="challenge-overlay"
+            role="presentation"
+            onClick={() => setOverlayOpen(false)}
+          >
+            <section
+              className="panel panel--glow stack challenge-result"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Challenge complete"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="row row--between">
+                <div className="panel-title" style={{ margin: 0, color: 'var(--green)' }}>
+                  <Check size={16} /> Nice work
+                </div>
+                <button
+                  className="btn btn--icon btn--ghost"
+                  aria-label="Close"
+                  onClick={() => setOverlayOpen(false)}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+              {!practice && (
+                <span className="chip chip--green">
+                  {result.first ? `+${result.points} pts` : 'replay'}
+                </span>
+              )}
+              <p style={{ margin: 0 }}>{c.success}</p>
+              <p className="muted" style={{ margin: 0 }}>
+                {c.explanation}
+              </p>
+              <div className="row" style={{ justifyContent: 'center' }}>
+                <button className="btn btn--primary btn--lg" onClick={onContinue} autoFocus>
+                  {isFinal ? 'Open the exit' : nextLabel} <ArrowRight size={16} />
+                </button>
+                <button className="btn btn--ghost" onClick={() => setOverlayOpen(false)}>
+                  Keep playing
+                </button>
+              </div>
+            </section>
+          </div>,
+          document.body,
+        )}
+    </div>
   );
 }

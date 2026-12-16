@@ -601,25 +601,27 @@ table.data td.unseen {
 .challenge-overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 200;
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(23, 51, 58, 0.4);
+  background: rgba(23, 51, 58, 0.45);
 }
 .challenge-overlay .challenge-result {
   margin: 0;
   max-width: 460px;
   width: 100%;
   box-shadow: var(--shadow);
+  pointer-events: auto;
 }
 .challenge-popover {
   position: fixed;
   left: 50%;
   bottom: 72px;
   transform: translateX(-50%);
-  z-index: 55;
+  z-index: 190;
   width: min(420px, calc(100vw - 24px));
+  pointer-events: auto;
 }
 .challenge-result {
   margin: 0;
