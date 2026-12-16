@@ -20,9 +20,9 @@ Living progress log for ROOM 404. Read this first when resuming in a new context
 - [x] M5 Challenge bank (40 core + 10 bonus), generators, hints, workshop routes
 - [x] M6 Escape room integration (room scene, scoring, modes, final escape)
 - [x] M7 Facilitator experience (dashboard, QR, projector, results board)
-- [~] M8 Security + QA (SECURITY.md, check-dist, e2e; a11y/mobile polish ongoing)
-- [~] M9 GitHub Pages deployment (workflow added; enable Pages source + push to deploy)
-- [ ] M10 Final audit against PROJECT_SPEC.md
+- [x] M8 Security + QA (SECURITY.md, check-dist, e2e, mobile smoke)
+- [x] M9 GitHub Pages deployment (CI green; live at https://isaiastbiju.github.io/room-404/)
+- [x] M10 Final audit against PROJECT_SPEC.md (no stubs; CI+Pages verified 2026-12-16)
 
 ## Milestone log
 
@@ -50,12 +50,16 @@ Living progress log for ROOM 404. Read this first when resuming in a new context
 - `scripts/check-dist.mjs`, `.github/workflows/ci-pages.yml`.
 - README, SECURITY, DESIGN, ARCHITECTURE, CHALLENGES, WORKSHOP_GUIDE.
 
+### M10 Final audit (2026-12-16)
+- No "Under construction" stubs remain in app pages.
+- Local: typecheck, lint, vitest 172, playwright desktop+mobile all green.
+- CI run 49819238114: test → build → deploy all succeeded.
+- Live site returns 200; landing and HashRouter routes load under `/room-404/`.
+
 ## Known bugs / limitations
-- Mobile-specific Playwright project only matches `mobile.spec.ts` (file not yet added).
-- GitHub Pages deploy requires repo Settings → Pages → Source: GitHub Actions (one-time), then push to `main`.
-- Local facilitator leaderboard is recreational / self-reported only.
+- Local facilitator leaderboard is recreational / self-reported only (by design).
+- GitHub Actions emit Node 20 deprecation warnings from upstream action runtimes (non-blocking).
 
 ## Next steps
-1. Run full e2e including facilitator; commit milestones.
-2. Push to `main` when builds are green to trigger Pages (after Pages source enabled).
-3. M10 final audit pass; add mobile.spec if time.
+- Optional polish from classroom playtests (pacing, copy, mobile editor ergonomics).
+- Keep repository private if answer inspection by students is a concern (see SECURITY.md).
