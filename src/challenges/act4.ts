@@ -13,9 +13,9 @@ export const ACT4: Challenge[] = [
     objective: 'Build a circuit that satisfies the requirement, using at least two gates.',
     learningObjective: 'Learn the circuit editor: place gates, draw wires, test the circuit.',
     instructions: [
-      'Tap a gate in the toolbox to place it (or drag it onto the board).',
+      'Click a gate in the toolbox to place it, then drag it where you want it.',
       'Tap an output dot, then tap an input dot to draw a wire.',
-      'Press Run tests to check every input combination.',
+      'Press "Test the circuit" to check every input combination.',
     ],
     hints: [
       'Say the requirement out loud and split it into small pieces, one gate for each.',

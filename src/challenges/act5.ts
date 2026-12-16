@@ -15,7 +15,7 @@ export const ACT5: Challenge[] = [
     instructions: [
       'The table lists the required output for each input combination.',
       'Any circuit with the same table is accepted.',
-      'Use Run tests to find rows that fail.',
+      'Use "Test the circuit" to find rows that fail.',
     ],
     hints: [
       'Look for a pattern in the rows with output 1. Maybe the rule is simple.',

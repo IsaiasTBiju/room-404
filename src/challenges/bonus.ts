@@ -15,7 +15,7 @@ export const BONUS: Challenge[] = [
     instructions: [
       'Use only NAND gates.',
       'Inputs are A and B; the output must behave like AND.',
-      'Run tests to check.',
+      'Press "Test the circuit" to check.',
     ],
     hints: [
       'NAND is the opposite of AND. How can you undo an opposite?',

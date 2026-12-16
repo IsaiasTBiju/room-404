@@ -4,4 +4,280 @@
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------- circuit editor */
+.circuit-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #070d1c;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.cnode {
+  cursor: grab;
+  touch-action: none;
+}
+.cnode--locked {
+  cursor: default;
+}
+.cnode:focus-visible {
+  outline: none;
+}
+.cnode:focus-visible .gate-body,
+.cnode:focus-visible .sw-body,
+.cnode:focus-visible .bulb-svg {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.gate-body {
+  fill: #101a33;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+}
+.gate-body--unknown {
+  stroke: var(--amber);
+  stroke-dasharray: 6 4;
+}
+.unknown-q {
+  fill: var(--amber);
+  font: 700 28px var(--font-mono);
+}
+.gate-extra {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+}
+.gate-bubble {
+  fill: #070d1c;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+}
+.cnode--selected .gate-body,
+.cnode--selected .gate-extra,
+.cnode--selected .gate-bubble,
+.cnode--selected .sw-body {
+  stroke: var(--violet);
+}
+.cnode--flagged .gate-body {
+  stroke: var(--red);
+  filter: drop-shadow(0 0 6px var(--red));
+}
+.lead {
+  stroke: #4b5e8f;
+  stroke-width: 2.5;
+  fill: none;
+}
+.lead.sig1 {
+  stroke: var(--green);
+}
+.node-label {
+  fill: var(--muted);
+  font: 700 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.sw-body {
+  fill: #0a1224;
+  stroke: var(--line-2);
+  stroke-width: 2;
+  cursor: pointer;
+}
+.sw-knob {
+  fill: #33456e;
+  cursor: pointer;
+}
+.switch-svg--on .sw-knob {
+  fill: var(--green);
+  filter: drop-shadow(0 0 6px rgba(61, 220, 151, 0.6));
+}
+.switch-svg {
+  cursor: pointer;
+}
+.sw-val {
+  fill: #07101f;
+  font: 800 16px var(--font-mono);
+  pointer-events: none;
+}
+.switch-svg:not(.switch-svg--on) .sw-val {
+  fill: var(--muted);
+}
+.bulb-svg {
+  stroke: var(--line-2);
+  stroke-width: 3;
+  fill: #0a1224;
+}
+.bulb-svg--on {
+  fill: #ffe9a8;
+  stroke: var(--amber);
+  filter: drop-shadow(0 0 12px rgba(255, 181, 71, 0.85));
+}
+.bulb-svg--x {
+  stroke-dasharray: 5 4;
+}
+.bulb-val {
+  font: 800 18px var(--font-mono);
+  fill: var(--muted);
+  pointer-events: none;
+}
+.bulb-svg--on + .bulb-val {
+  fill: #3a2300;
+}
+.wire-line {
+  fill: none;
+  stroke: #3a4b78;
+  stroke-width: 3;
+}
+.wire.sig1 .wire-line {
+  stroke: var(--green);
+}
+.wire.sig0 .wire-line {
+  stroke: #4b5e8f;
+}
+.wire.sigx .wire-line {
+  stroke: #6a5a3a;
+  stroke-dasharray: 5 5;
+}
+.wire-flow {
+  fill: none;
+  stroke: #d9fff0;
+  stroke-width: 2;
+  stroke-dasharray: 3 12;
+  animation: flow 0.9s linear infinite;
+}
+.wire--selected .wire-line {
+  stroke: var(--violet);
+  stroke-width: 4.5;
+}
+.wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+}
+.wire-rubber {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.port {
+  cursor: crosshair;
+  touch-action: none;
+}
+.port-hit {
+  fill: transparent;
+}
+.port-dot {
+  fill: #0a1224;
+  stroke: var(--cyan-dim);
+  stroke-width: 2;
+}
+.port--wired .port-dot {
+  fill: var(--cyan-dim);
+}
+.port:hover .port-dot,
+.port--compatible .port-dot {
+  stroke: var(--cyan);
+  fill: rgba(43, 227, 255, 0.5);
+}
+.port--active .port-dot {
+  stroke: var(--violet);
+  fill: var(--violet);
+}
+.port--problem .port-dot {
+  stroke: var(--red);
+  fill: rgba(255, 95, 112, 0.4);
+}
+.port:focus-visible {
+  outline: none;
+}
+.port:focus-visible .port-dot {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- generic engine bits */
+.truth-wrap {
+  overflow-x: auto;
+}
+.explore-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px;
+}
+.mystery-gate {
+  min-width: 150px;
+  min-height: 110px;
+  border: 2px dashed var(--amber);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  font: 700 2.4rem var(--font-mono);
+  color: var(--amber);
+}
+.wire-h {
+  width: 36px;
+  height: 4px;
+  background: var(--line-2);
+  border-radius: 2px;
+}
+.wire-h--on {
+  background: var(--green);
+  box-shadow: var(--glow-green);
+}
+.stage-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stage-steps li {
+  font: 700 0.78rem var(--font-mono);
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+}
+.stage-steps li[aria-current='step'] {
+  color: var(--cyan);
+  border-color: var(--cyan-dim);
+}
+.stage-steps li.is-done {
+  color: var(--green);
+  border-color: rgba(61, 220, 151, 0.5);
+}
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+}
+.checklist li::before {
+  content: '○ ';
+  color: var(--muted);
+}
+.checklist li.is-done {
+  color: var(--green);
+}
+.checklist li.is-done::before {
+  content: '● ';
+}
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
