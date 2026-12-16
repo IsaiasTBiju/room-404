@@ -15,7 +15,7 @@ test('landing → concepts → first challenge', async ({ page }) => {
   }
   await page.getByRole('button', { name: /Start challenges/i }).click();
 
-  await expect(page.getByText(/Challenge 01 · Emergency Power/i)).toBeVisible();
+  await expect(page.getByText(/01 · Emergency Power/i)).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/emergency power/i);
   await expect(page.getByText(/AND gate/i).first()).toBeVisible();
   await page.getByRole('button', { name: /Switch A/i }).click();

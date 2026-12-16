@@ -537,21 +537,37 @@ table.data td.unseen {
   flex: 1;
 }
 
-/* ---------------------------------------------------------------- challenge shell — puzzle first */
-.challenge-shell {
-  max-width: 920px;
+/* ---------------------------------------------------------------- challenge shell — one screen, no chase-scroll */
+.page.challenge-shell {
+  max-width: 980px;
+  width: 100%;
   margin: 0 auto;
-  padding-bottom: 32px;
+  padding: 10px 16px 12px;
+  min-height: calc(100dvh - 52px);
+  height: calc(100dvh - 52px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 .challenge-top {
-  margin-bottom: 12px;
+  flex: 0 0 auto;
 }
-.challenge-top .eyebrow {
-  margin-top: 8px;
+.challenge-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.challenge-id {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
 }
 .challenge-goal {
-  margin: 2px 0 6px;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  margin: 4px 0 2px;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
   font-weight: 700;
   line-height: 1.2;
   color: var(--cyan-dim);
@@ -559,24 +575,54 @@ table.data td.unseen {
 .challenge-how-inline {
   margin: 0;
   color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.45;
-  max-width: 52rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 .challenge-how-inline b {
   color: var(--violet);
   font-family: var(--font-mono);
 }
 .workspace {
-  margin-top: 10px;
-  padding: 18px 18px 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
   text-align: left;
-}
-.challenge-result {
-  margin-top: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 .challenge-foot {
-  margin-top: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.challenge-foot-row {
+  justify-content: center;
+}
+.challenge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 51, 58, 0.4);
+}
+.challenge-overlay .challenge-result {
+  margin: 0;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+.challenge-popover {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 55;
+  width: min(420px, calc(100vw - 24px));
+}
+.challenge-result {
+  margin: 0;
 }
 .objective {
   font-weight: 600;
@@ -606,9 +652,6 @@ table.data td.unseen {
   font-size: 0.78rem;
 }
 
-.workspace {
-  min-height: 260px;
-}
 
 .toggle-row {
   display: flex;
@@ -618,14 +661,14 @@ table.data td.unseen {
 
 /* ---------------------------------------------------------------- switches & bulbs */
 .switch {
-  min-width: 96px;
-  min-height: 72px;
-  padding: 10px 14px;
+  min-width: 84px;
+  min-height: 64px;
+  padding: 8px 12px;
   border-radius: var(--radius);
   border: 3px solid var(--line-2);
   background: #fff;
   color: var(--muted);
-  font: 700 1.7rem var(--font-mono);
+  font: 700 1.45rem var(--font-mono);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -647,14 +690,14 @@ table.data td.unseen {
 }
 
 .bulb {
-  width: 80px;
-  height: 80px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  border: 4px solid var(--line-2);
+  border: 3px solid var(--line-2);
   background: #fff;
   display: grid;
   place-items: center;
-  font: 700 1.55rem var(--font-mono);
+  font: 700 1.35rem var(--font-mono);
   color: var(--muted);
   transition:
     background 0.2s,

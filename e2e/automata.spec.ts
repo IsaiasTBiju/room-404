@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('automaton editor', () => {
   test('builds the ends-with-1 DFA using the transition table and verifies it', async ({ page }) => {
     await page.goto('./#/practice/c31?play=1');
-    await expect(page.getByText(/Challenge 31 · Build a DFA/i)).toBeVisible();
+    await expect(page.getByText(/31 · Build a DFA/i)).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/ends in 1/i);
     await page.getByRole('button', { name: 'State', exact: true }).click();
     await page.getByRole('button', { name: 'State', exact: true }).click();

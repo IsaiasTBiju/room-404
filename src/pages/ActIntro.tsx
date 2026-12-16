@@ -34,18 +34,18 @@ export default function ActIntro() {
   };
 
   return (
-    <div className="page challenge-shell stack">
+    <div className="page page--narrow stack" style={{ maxWidth: 640, paddingTop: 24 }}>
       <p className="eyebrow">
         Act {act} of 5 · Idea {i + 1} of {intro.concepts.length}
       </p>
-      <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)', margin: 0 }}>{intro.title}</h1>
-      {i === 0 && <p className="prose-lead" style={{ margin: '12px auto', fontSize: '1.2rem' }}>{intro.blurb}</p>}
+      <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.2rem)', margin: 0 }}>{intro.title}</h1>
+      {i === 0 && <p className="prose-lead">{intro.blurb}</p>}
 
-      <div className="concept-card" style={{ marginTop: 12, textAlign: 'left', fontSize: '1.2rem' }}>
-        <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.1rem)' }}>{card.title}</h2>
-        <p style={{ fontSize: '1.25rem', lineHeight: 1.5 }}>{card.body}</p>
+      <div className="concept-card" style={{ textAlign: 'left' }}>
+        <h2 style={{ fontSize: 'clamp(1.35rem, 3vw, 1.75rem)' }}>{card.title}</h2>
+        <p style={{ fontSize: '1.1rem', lineHeight: 1.5 }}>{card.body}</p>
         {card.example && (
-          <p className="concept-example" style={{ fontSize: '1.15rem' }}>
+          <p className="concept-example">
             <strong>Example:</strong> {card.example}
           </p>
         )}

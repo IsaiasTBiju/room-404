@@ -28,8 +28,9 @@ export function Layout() {
     document.documentElement.dataset.largeText = String(largeText);
   }, [motion, largeText]);
   useEffect(() => {
+    // Only on route changes — never fight the user while they scroll a page.
     window.scrollTo(0, 0);
-  }, [loc.pathname, loc.search]);
+  }, [loc.pathname]);
 
   const pct = save ? Math.round(overallFraction(save) * 100) : 0;
 

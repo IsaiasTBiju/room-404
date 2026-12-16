@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
@@ -262,24 +262,19 @@ function Shell({
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
   const [showHints, setShowHints] = useState(false);
-  const resultRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (completion) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [completion]);
 
   return (
     <div className="page challenge-shell">
       <header className="challenge-top">
-        <div className="row row--between">
+        <div className="challenge-top-bar">
           <Link className="btn btn--sm btn--ghost" to={backTo}>
-            <ArrowLeft size={16} /> {practice ? 'Practice' : 'Back'}
+            <ArrowLeft size={16} /> Back
           </Link>
+          <p className="eyebrow challenge-id">
+            {String(c.number).padStart(2, '0')} · {c.title}
+          </p>
           <span className="chip">{TOPIC_LABEL[c.topic]}</span>
         </div>
-        <p className="eyebrow">
-          Challenge {String(c.number).padStart(2, '0')} · {c.title}
-        </p>
         <h1 className="challenge-goal">{c.objective}</h1>
         <p className="challenge-how-inline">
           {c.instructions.map((t, i) => (
@@ -295,15 +290,17 @@ function Shell({
         {children}
       </section>
 
-      {completion ? <div ref={resultRef}>{completion}</div> : null}
-
       <footer className="challenge-foot">
-        <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="row challenge-foot-row">
           {!showHints ? (
             <button className="btn btn--sm" onClick={() => setShowHints(true)}>
               <Lightbulb size={14} /> Hint
             </button>
-          ) : null}
+          ) : (
+            <button className="btn btn--sm btn--ghost" onClick={() => setShowHints(false)}>
+              Hide hints
+            </button>
+          )}
           {confirmNew ? (
             <>
               <button
@@ -331,8 +328,11 @@ function Shell({
           )}
           {done && !practice && <span className="chip chip--green">Completed</span>}
         </div>
-        {showHints && (
-          <div className="panel stack" style={{ marginTop: 10, textAlign: 'left' }}>
+      </footer>
+
+      {showHints && (
+        <div className="challenge-popover" role="dialog" aria-label="Hints">
+          <div className="panel stack">
             <div className="panel-title">
               <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
             </div>
@@ -351,9 +351,14 @@ function Shell({
                 No more hints.
               </p>
             )}
+            <button className="btn btn--sm btn--ghost" onClick={() => setShowHints(false)}>
+              Close
+            </button>
           </div>
-        )}
-      </footer>
+        </div>
+      )}
+
+      {completion ? <div className="challenge-overlay">{completion}</div> : null}
     </div>
   );
 }
