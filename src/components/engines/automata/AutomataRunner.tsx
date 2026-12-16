@@ -115,7 +115,7 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
   return (
     <div className="stack" style={{ gap: 8 }}>
       <p className="challenge-mission" style={{ margin: 0 }}>
-        This machine accepts binary strings that <strong>{rule}</strong>.
+        Rule: <strong>{rule}</strong>.
       </p>
       <Stepper steps={['Play', 'Predict']} current={finished ? 2 : stage === 'play' ? 0 : 1} />
       <AutomatonEditor
@@ -125,7 +125,7 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={active}
         lastEdges={last}
         verdict={null}
-        height={168}
+        height={150}
         showTable={false}
       />
       {stage === 'play' ? (
@@ -243,7 +243,7 @@ function Accept({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={sim.view.active}
         lastEdges={sim.view.lastEdges}
         verdict={sim.view.verdict}
-        height={168}
+        height={150}
         showTable={false}
       />
       <SimPanel sim={sim} />
@@ -318,7 +318,7 @@ function Repair({ seed, draft, saveDraft, onComplete }: RunnerProps<AutomataSpec
         active={sim.view.active}
         lastEdges={sim.view.lastEdges}
         verdict={sim.view.verdict}
-        height={200}
+        height={170}
         showTable={false}
       />
       <SimPanel sim={sim} />
@@ -446,7 +446,7 @@ function NfaTrace({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={showSteps ? sim.view.active : picked}
         lastEdges={showSteps ? sim.view.lastEdges : undefined}
         verdict={null}
-        height={168}
+        height={150}
         showTable={false}
       />
       <p style={{ margin: 0 }}>

@@ -69,6 +69,7 @@ See [WORKSHOP_GUIDE.md](./WORKSHOP_GUIDE.md) for session pacing.
 - [PROJECT_SPEC.md](./PROJECT_SPEC.md) — authoritative requirements
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — engines, schema, persistence
 - [CHALLENGES.md](./CHALLENGES.md) — challenge catalogue (no answer key)
+- [FACILITATOR_ANSWERS.md](./FACILITATOR_ANSWERS.md) — teacher-only Q&A for fixed seeds (regenerate with `npx vite-node scripts/dump-facilitator-answers.mts`)
 - [DESIGN.md](./DESIGN.md) — narrative and visual identity
 - [SECURITY.md](./SECURITY.md) — static-hosting limitations
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — milestone progress

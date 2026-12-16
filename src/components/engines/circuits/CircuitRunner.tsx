@@ -115,7 +115,7 @@ function Explore({ challenge, onComplete, spec }: Sub<'explore'>) {
 
           <div className="explore-col explore-col--gate">
             <span className="hud-label">Gate</span>
-            <GateGlyph kind={spec.gate} size={96} />
+            <GateGlyph kind={spec.gate} size={72} />
             <strong className="mono">{spec.gate}</strong>
           </div>
 
@@ -145,7 +145,7 @@ function Explore({ challenge, onComplete, spec }: Sub<'explore'>) {
       </div>
 
       {!done && (
-        <div className="row" style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <div className="row workspace-action" style={{ justifyContent: 'center', alignItems: 'center' }}>
           <button className="btn btn--primary btn--lg" disabled={!goalMet} onClick={confirm}>
             {goalMet ? 'Done' : `Make the light ${wantOn ? 'ON' : 'OFF'}`}
           </button>

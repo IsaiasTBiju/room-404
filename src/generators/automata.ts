@@ -15,7 +15,8 @@ import { Rng } from '@/utils/rng';
 /** Minimal DFA for a language, laid out compactly for one-screen demos. */
 export function displayDfa(spec: LanguageSpec, dropDead = true): Automaton {
   const m = minimize(languageToAutomaton(spec))!;
-  return autoLayout(dropDead ? dropDeadState(m) : m, 110, 85, 48, 55);
+  // Leave headroom for self-loop arcs and the start arrow.
+  return autoLayout(dropDead ? dropDeadState(m) : m, 120, 90, 70, 100);
 }
 
 // -------------------------------------------------------------- explore (c14)
@@ -91,7 +92,7 @@ export function generateRepair(seed: string): RepairInstance {
     }
     if (compareLanguages(broken, good).status !== 'different') continue;
     const examples = pickExamples(language, rng, 4);
-    return { language, broken: autoLayout(broken, 110, 85, 48, 55), examples };
+    return { language, broken: autoLayout(broken, 120, 90, 70, 100), examples };
   }
   throw new Error('Repair generation failed');
 }

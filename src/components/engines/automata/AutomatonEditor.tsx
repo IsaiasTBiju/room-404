@@ -31,11 +31,12 @@ export interface AutomatonEditorProps {
   showTable?: boolean;
 }
 
-const R = 24;
-const MIN_W_EDIT = 520;
-const MIN_H_EDIT = 240;
-const MIN_W_VIEW = 300;
-const MIN_H_VIEW = 140;
+const R = 22;
+/** Self-loop curves rise this far above a state centre — viewBox must include it. */
+const LOOP_PAD = 86;
+const START_PAD = 56;
+const MIN_W_EDIT = 480;
+const MIN_H_EDIT = 220;
 
 function dirTo(a: Pt, b: Pt): Pt {
   const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -88,16 +89,33 @@ export function AutomatonEditor(props: AutomatonEditorProps) {
   };
   const groups = useMemo(() => groupEdges(a), [a]);
   const world = useMemo(() => {
-    const minW = readOnly ? MIN_W_VIEW : MIN_W_EDIT;
-    const minH = readOnly ? MIN_H_VIEW : MIN_H_EDIT;
-    let w = minW;
-    let h = minH;
-    for (const s of a.states) {
-      w = Math.max(w, s.x + 72);
-      h = Math.max(h, s.y + 64);
+    if (a.states.length === 0) {
+      return { minX: 0, minY: 0, w: MIN_W_EDIT, h: MIN_H_EDIT };
     }
-    return { w, h };
-  }, [a.states, readOnly]);
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const s of a.states) {
+      const startExtra = a.start === s.id ? START_PAD : 0;
+      minX = Math.min(minX, s.x - R - 16 - startExtra);
+      minY = Math.min(minY, s.y - LOOP_PAD);
+      maxX = Math.max(maxX, s.x + R + 28);
+      maxY = Math.max(maxY, s.y + R + 20);
+    }
+    const pad = 12;
+    minX -= pad;
+    minY -= pad;
+    maxX += pad;
+    maxY += pad;
+    let w = maxX - minX;
+    let h = maxY - minY;
+    if (!readOnly) {
+      w = Math.max(w, MIN_W_EDIT);
+      h = Math.max(h, MIN_H_EDIT);
+    }
+    return { minX, minY, w, h };
+  }, [a.states, a.start, readOnly]);
 
   const toWorld = (e: { clientX: number; clientY: number }): Pt => {
     const ctm = svgRef.current?.getScreenCTM();
@@ -470,8 +488,12 @@ export function AutomatonEditor(props: AutomatonEditorProps) {
       <svg
         ref={svgRef}
         className="automaton-svg"
-        viewBox={`0 0 ${world.w} ${world.h}`}
-        style={{ minHeight: props.height }}
+        viewBox={`${world.minX} ${world.minY} ${world.w} ${world.h}`}
+        preserveAspectRatio="xMidYMid meet"
+        style={{
+          height: props.height ?? (readOnly ? 170 : 220),
+          maxHeight: readOnly ? '22vh' : '36vh',
+        }}
         role="application"
         aria-label="State machine workspace"
         onPointerMove={onMove}
@@ -490,7 +512,7 @@ export function AutomatonEditor(props: AutomatonEditorProps) {
             <path d="M30 0H0V30" fill="none" stroke="rgba(43,227,255,0.07)" strokeWidth="1" />
           </pattern>
         </defs>
-        <rect width={world.w} height={world.h} fill="url(#agrid)" />
+        <rect x={world.minX} y={world.minY} width={world.w} height={world.h} fill="url(#agrid)" />
         {groups.map(edge)}
         {rubber}
         {a.states.map((s) => {
@@ -561,14 +583,14 @@ export function AutomatonEditor(props: AutomatonEditorProps) {
       <div className="sr-only" aria-live="polite">
         {status}
       </div>
-      <p className="small muted" style={{ margin: '6px 0 0' }}>
-        {pending
-          ? `Drawing an arrow from ${pending}: choose the destination state (Escape cancels).`
-          : readOnly
-            ? 'This machine is read-only.'
-            : 'Drag the dot on a state onto another state to draw an arrow (or click the dot, then the target). Drag states to move them.'}
-        {status && !pending ? ` ${status}` : ''}
-      </p>
+      {!readOnly && (
+        <p className="small muted" style={{ margin: '4px 0 0' }}>
+          {pending
+            ? `Drawing an arrow from ${pending}: choose the destination state (Escape cancels).`
+            : 'Drag the dot on a state onto another state to draw an arrow. Drag states to move them.'}
+          {status && !pending ? ` ${status}` : ''}
+        </p>
+      )}
       {showTable && !readOnly && a.states.length > 0 && (
         <TransitionTable a={a} addTransitions={addTransitions} commit={commit} />
       )}

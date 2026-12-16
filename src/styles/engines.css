@@ -296,15 +296,16 @@
 }
 .explore-simple {
   align-items: stretch;
-  gap: 8px;
+  gap: 6px;
   height: 100%;
 }
 .explore-board {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.75fr);
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   flex: 1;
+  min-height: 0;
 }
 @media (max-width: 720px) {
   .explore-board {
@@ -432,12 +433,14 @@
 .automaton-svg {
   width: 100%;
   height: auto;
+  max-height: 36vh;
   display: block;
   background: #fffaf0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   touch-action: pan-y pinch-zoom;
   user-select: none;
+  overflow: visible;
 }
 .astate {
   cursor: grab;
@@ -474,19 +477,19 @@
   stroke-dasharray: 5 4;
 }
 .astate--active .astate-body {
-  fill: #b8f5e8;
-  stroke: var(--cyan);
-  filter: drop-shadow(0 0 8px rgba(0, 168, 168, 0.4));
+  fill: #7ee8d4;
+  stroke: #007a7a;
+  stroke-width: 4;
 }
 .astate--accept .astate-body {
-  fill: #c8f7dc;
+  fill: #9aecc0;
   stroke: var(--green);
-  filter: drop-shadow(0 0 8px rgba(34, 181, 115, 0.4));
+  stroke-width: 4;
 }
 .astate--reject .astate-body {
-  fill: #ffd0d0;
+  fill: #ffb4b4;
   stroke: var(--red);
-  filter: drop-shadow(0 0 10px rgba(255, 95, 112, 0.7));
+  stroke-width: 4;
 }
 .astart path {
   stroke: var(--muted);
@@ -516,7 +519,6 @@
 .aedge--taken .aedge-head {
   stroke: var(--cyan);
   stroke-width: 4;
-  filter: drop-shadow(0 0 5px var(--cyan));
 }
 .aedge-hit {
   fill: none;
