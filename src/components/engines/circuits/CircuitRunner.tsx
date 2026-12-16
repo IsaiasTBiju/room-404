@@ -86,66 +86,63 @@ function Explore({ challenge, onComplete, spec }: Sub<'explore'>) {
   return (
     <div className="stack explore-simple">
       <div className="gate-rule" role="note">
-        <strong>{info.name} gate</strong>
+        <strong>{info.name}</strong>
         <span>{info.rule}</span>
       </div>
 
-      <p className="explore-do">
-        Tap the switch{arity > 1 ? 'es' : ''} until <strong>{spec.outputName}</strong> shows{' '}
-        <strong>{wantOn ? '1 (ON)' : '0 (OFF)'}</strong>, then press Done.
-      </p>
-
-      <div className="explore-flow" aria-label="Logic gate">
-        <div className="explore-col">
-          <span className="hud-label">Tap to flip</span>
-          {Array.from({ length: arity }, (_, i) => (
-            <button
-              key={i}
-              className="switch"
-              aria-pressed={vals[i] === 1}
-              aria-label={`${names[i] ?? `Input ${i + 1}`}: ${vals[i]}`}
-              disabled={done}
-              onClick={() => setSwitch(i)}
-            >
-              {vals[i]}
-              <small>{names[i] ?? `Input ${i + 1}`}</small>
-            </button>
-          ))}
-        </div>
-
-        <div className="explore-arrow" aria-hidden="true">
-          →
-        </div>
-
-        <div className="explore-col explore-col--gate">
-          <span className="hud-label">Gate</span>
-          <GateGlyph kind={spec.gate} size={120} />
-          <strong className="mono">{spec.gate}</strong>
-        </div>
-
-        <div className="explore-arrow" aria-hidden="true">
-          →
-        </div>
-
-        <div className="explore-col">
-          <span className="hud-label">Light</span>
-          <div
-            className={`bulb${out === 1 ? ' bulb--on' : ''}`}
-            role="img"
-            aria-label={`${spec.outputName}: ${out === 1 ? 'on' : 'off'}`}
-          >
-            {out}
+      <div className="explore-board">
+        <div className="explore-flow" aria-label="Logic gate">
+          <div className="explore-col">
+            <span className="hud-label">Tap to flip</span>
+            {Array.from({ length: arity }, (_, i) => (
+              <button
+                key={i}
+                className="switch"
+                aria-pressed={vals[i] === 1}
+                aria-label={`${names[i] ?? `Input ${i + 1}`}: ${vals[i]}`}
+                disabled={done}
+                onClick={() => setSwitch(i)}
+              >
+                {vals[i]}
+                <small>{names[i] ?? `Input ${i + 1}`}</small>
+              </button>
+            ))}
           </div>
-          <small>{spec.outputName}</small>
-        </div>
-      </div>
 
-      <TruthTable
-        inputs={names.slice(0, arity)}
-        outputs={[spec.outputName]}
-        rows={tableRows}
-        caption="Truth table — every input combination"
-      />
+          <div className="explore-arrow" aria-hidden="true">
+            →
+          </div>
+
+          <div className="explore-col explore-col--gate">
+            <span className="hud-label">Gate</span>
+            <GateGlyph kind={spec.gate} size={96} />
+            <strong className="mono">{spec.gate}</strong>
+          </div>
+
+          <div className="explore-arrow" aria-hidden="true">
+            →
+          </div>
+
+          <div className="explore-col">
+            <span className="hud-label">Light</span>
+            <div
+              className={`bulb${out === 1 ? ' bulb--on' : ''}`}
+              role="img"
+              aria-label={`${spec.outputName}: ${out === 1 ? 'on' : 'off'}`}
+            >
+              {out}
+            </div>
+            <small>{spec.outputName}</small>
+          </div>
+        </div>
+
+        <TruthTable
+          inputs={names.slice(0, arity)}
+          outputs={[spec.outputName]}
+          rows={tableRows}
+          caption="Truth table"
+        />
+      </div>
 
       {!done && (
         <div className="row" style={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -155,11 +152,7 @@ function Explore({ challenge, onComplete, spec }: Sub<'explore'>) {
         </div>
       )}
 
-      {done && (
-        <Feedback kind="ok">
-          Correct. {info.rule}
-        </Feedback>
-      )}
+      {done && <Feedback kind="ok">Correct. {info.rule}</Feedback>}
       <span className="sr-only">{challenge.title}</span>
     </div>
   );

@@ -1,24 +1,25 @@
-/* ROOM 404 design system: bright classroom demo UI. */
+/* ROOM 404 design system: tropical primary colours. */
 :root {
-  --bg: #e7f3f1;
-  --bg-2: #fffdf8;
-  --panel: #fffdf8;
-  --panel-2: #d8ebe7;
-  --line: #b7d4ce;
-  --line-2: #8fb8b0;
-  --text: #16302c;
-  --muted: #3f5f59;
-  --cyan: #0f766e;
-  --cyan-dim: #0b5a54;
-  --violet: #c45c26;
-  --green: #1f7a4c;
-  --amber: #b45309;
-  --red: #c0392b;
+  --bg: #fff4e0;
+  --bg-2: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #e6fbf6;
+  --line: #ffd9a8;
+  --line-2: #f0b96a;
+  --text: #17333a;
+  --muted: #4d6b72;
+  --cyan: #00a8a8;
+  --cyan-dim: #008a8a;
+  --violet: #ff5c5c;
+  --green: #22b573;
+  --amber: #ffb703;
+  --red: #ef4444;
+  --blue: #3b82f6;
   --radius: 14px;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --shadow: 0 10px 30px rgba(15, 118, 110, 0.08);
+  --shadow: 0 8px 28px rgba(0, 168, 168, 0.12);
   --glow-cyan: none;
   --glow-green: none;
 }
@@ -28,29 +29,25 @@
 }
 
 html {
-  font-size: 18px;
+  font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
 html[data-large-text='true'] {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, #fff7e8 0%, transparent 55%),
-    linear-gradient(180deg, #e7f3f1 0%, #f4faf8 45%, #fff8ef 100%);
+    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(255, 183, 3, 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(0, 168, 168, 0.28), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 70% 100%, rgba(255, 92, 92, 0.18), transparent 45%),
+    linear-gradient(180deg, #fff8eb 0%, #e8fbf7 50%, #fff0e0 100%);
   color: var(--text);
   font-family: var(--font-body);
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-h1,
-h2,
-.landing-title,
-.brand {
-  font-family: var(--font-display);
 }
 
 #root {
@@ -62,11 +59,19 @@ h2,
 h1,
 h2,
 h3,
+h4,
+.landing-title,
+.brand,
+.challenge-goal {
+  font-family: var(--font-display);
+}
+h1,
+h2,
+h3,
 h4 {
-  font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: -0.01em;
-  margin: 0 0 0.4em;
+  margin: 0 0 0.35em;
   line-height: 1.2;
 }
 h1 {
@@ -262,8 +267,8 @@ kbd,
   box-shadow: var(--shadow);
 }
 .panel--glow {
-  border-color: #b7d4f0;
-  background: #f3f8fd;
+  border-color: #7ad4d0;
+  background: #eafff9;
 }
 .panel-title {
   font-family: var(--font-body);
@@ -300,7 +305,7 @@ kbd,
 }
 .btn:hover:not(:disabled) {
   border-color: var(--cyan);
-  background: #e8f1fb;
+  background: #e6fbf6;
 }
 .btn:active:not(:disabled) {
   transform: translateY(1px);
@@ -352,7 +357,7 @@ kbd,
 }
 .btn[aria-pressed='true'] {
   border-color: var(--cyan);
-  background: #e8f1fb;
+  background: #dffaf5;
   color: var(--cyan-dim);
 }
 
@@ -428,7 +433,7 @@ table.data td {
 }
 table.data th {
   color: var(--cyan-dim);
-  background: #e8f6f3;
+  background: #dffaf5;
   font-weight: 700;
 }
 table.data tr.row-ok td {
@@ -468,7 +473,7 @@ table.data td.unseen {
 }
 .notice--info {
   border-color: var(--cyan);
-  background: #e8f1fb;
+  background: #dffaf5;
 }
 
 /* ---------------------------------------------------------------- top bar / HUD */
@@ -476,7 +481,7 @@ table.data td.unseen {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(231, 243, 241, 0.92);
+  background: rgba(255, 248, 235, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -532,67 +537,46 @@ table.data td.unseen {
   flex: 1;
 }
 
-/* ---------------------------------------------------------------- challenge shell (demo-centred) */
+/* ---------------------------------------------------------------- challenge shell — puzzle first */
 .challenge-shell {
-  max-width: 760px;
+  max-width: 920px;
   margin: 0 auto;
-  text-align: center;
-  padding-bottom: 48px;
+  padding-bottom: 32px;
 }
-.challenge-shell .row--between {
-  text-align: left;
+.challenge-top {
+  margin-bottom: 12px;
+}
+.challenge-top .eyebrow {
+  margin-top: 8px;
 }
 .challenge-goal {
-  margin: 8px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  margin: 2px 0 6px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--cyan-dim);
 }
-.challenge-how {
-  margin: 18px auto 0;
-  max-width: 36rem;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-align: left;
-  font-size: 1.15rem;
+.challenge-how-inline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  max-width: 52rem;
 }
-.challenge-how li {
-  position: relative;
-  padding: 12px 16px 12px 52px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.challenge-how li::before {
-  content: attr(data-step);
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--cyan);
-  color: #fff;
-  font: 700 0.9rem var(--font-mono);
-  display: grid;
-  place-items: center;
+.challenge-how-inline b {
+  color: var(--violet);
+  font-family: var(--font-mono);
 }
 .workspace {
-  margin-top: 22px;
-  padding: 28px 22px;
+  margin-top: 10px;
+  padding: 18px 18px 20px;
   text-align: left;
-  font-size: 1.1rem;
 }
-.challenge-help {
-  margin-top: 18px;
-  text-align: left;
+.challenge-result {
+  margin-top: 14px;
+}
+.challenge-foot {
+  margin-top: 14px;
 }
 .objective {
   font-weight: 600;
@@ -634,19 +618,19 @@ table.data td.unseen {
 
 /* ---------------------------------------------------------------- switches & bulbs */
 .switch {
-  min-width: 110px;
-  min-height: 88px;
-  padding: 12px 16px;
+  min-width: 96px;
+  min-height: 72px;
+  padding: 10px 14px;
   border-radius: var(--radius);
   border: 3px solid var(--line-2);
   background: #fff;
   color: var(--muted);
-  font: 700 2rem var(--font-mono);
+  font: 700 1.7rem var(--font-mono);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .switch small {
   font: 600 0.85rem var(--font-body);
@@ -663,14 +647,14 @@ table.data td.unseen {
 }
 
 .bulb {
-  width: 96px;
-  height: 96px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   border: 4px solid var(--line-2);
   background: #fff;
   display: grid;
   place-items: center;
-  font: 700 1.8rem var(--font-mono);
+  font: 700 1.55rem var(--font-mono);
   color: var(--muted);
   transition:
     background 0.2s,
@@ -728,7 +712,7 @@ dialog.modal {
   box-shadow: var(--glow-cyan);
 }
 dialog.modal::backdrop {
-  background: rgba(2, 5, 12, 0.75);
+  background: rgba(23, 51, 58, 0.45);
 }
 
 /* ---------------------------------------------------------------- motion preferences */

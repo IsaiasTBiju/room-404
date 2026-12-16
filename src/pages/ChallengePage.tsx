@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
@@ -262,65 +262,48 @@ function Shell({
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
   const [showHints, setShowHints] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (completion) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [completion]);
 
   return (
     <div className="page challenge-shell">
-      <div className="row row--between">
-        <Link className="btn btn--sm btn--ghost" to={backTo}>
-          <ArrowLeft size={16} /> {practice ? 'Practice' : 'All challenges'}
-        </Link>
-        <span className="chip">{TOPIC_LABEL[c.topic]}</span>
-      </div>
-
-      <p className="eyebrow" style={{ marginTop: 18 }}>
-        Challenge {String(c.number).padStart(2, '0')}
-      </p>
-      <h1 style={{ margin: '4px 0 0', fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>{c.title}</h1>
-      <p className="challenge-goal">{c.objective}</p>
-
-      <ol className="challenge-how" aria-label="What to do">
-        {c.instructions.map((t, i) => (
-          <li key={i} data-step={i + 1}>
-            {t}
-          </li>
-        ))}
-      </ol>
-
-      {completion}
+      <header className="challenge-top">
+        <div className="row row--between">
+          <Link className="btn btn--sm btn--ghost" to={backTo}>
+            <ArrowLeft size={16} /> {practice ? 'Practice' : 'Back'}
+          </Link>
+          <span className="chip">{TOPIC_LABEL[c.topic]}</span>
+        </div>
+        <p className="eyebrow">
+          Challenge {String(c.number).padStart(2, '0')} · {c.title}
+        </p>
+        <h1 className="challenge-goal">{c.objective}</h1>
+        <p className="challenge-how-inline">
+          {c.instructions.map((t, i) => (
+            <span key={i}>
+              <b>{i + 1}.</b> {t}
+              {i < c.instructions.length - 1 ? ' · ' : ''}
+            </span>
+          ))}
+        </p>
+      </header>
 
       <section className="panel workspace" aria-label="Workspace">
         {children}
       </section>
 
-      <div className="challenge-help stack">
-        {!showHints ? (
-          <button className="btn" onClick={() => setShowHints(true)}>
-            <Lightbulb size={16} /> Need a hint?
-          </button>
-        ) : (
-          <div className="panel stack">
-            <div className="panel-title">
-              <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
-            </div>
-            {hints.slice(0, hintsUsed).map((h, i) => (
-              <div className="hint" key={i}>
-                <b>Hint {i + 1}</b>
-                <div>{h}</div>
-              </div>
-            ))}
-            {hintsUsed < hints.length ? (
-              <button className="btn btn--sm" onClick={onHint}>
-                Show hint {hintsUsed + 1}
-              </button>
-            ) : (
-              <p className="small muted" style={{ margin: 0 }}>
-                No more hints.
-              </p>
-            )}
-          </div>
-        )}
+      {completion ? <div ref={resultRef}>{completion}</div> : null}
 
-        <div className="row" style={{ justifyContent: 'center' }}>
+      <footer className="challenge-foot">
+        <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+          {!showHints ? (
+            <button className="btn btn--sm" onClick={() => setShowHints(true)}>
+              <Lightbulb size={14} /> Hint
+            </button>
+          ) : null}
           {confirmNew ? (
             <>
               <button
@@ -348,7 +331,29 @@ function Shell({
           )}
           {done && !practice && <span className="chip chip--green">Completed</span>}
         </div>
-      </div>
+        {showHints && (
+          <div className="panel stack" style={{ marginTop: 10, textAlign: 'left' }}>
+            <div className="panel-title">
+              <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
+            </div>
+            {hints.slice(0, hintsUsed).map((h, i) => (
+              <div className="hint" key={i}>
+                <b>Hint {i + 1}</b>
+                <div>{h}</div>
+              </div>
+            ))}
+            {hintsUsed < hints.length ? (
+              <button className="btn btn--sm" onClick={onHint}>
+                Show hint {hintsUsed + 1}
+              </button>
+            ) : (
+              <p className="small muted" style={{ margin: 0 }}>
+                No more hints.
+              </p>
+            )}
+          </div>
+        )}
+      </footer>
     </div>
   );
 }
@@ -379,7 +384,11 @@ function Completion({
 }: CompletionProps) {
   const points = result?.first ? result.points : (stored ?? pointsFor(c, hintsUsed, false));
   return (
-    <section className="panel panel--glow stack fade-in" aria-live="polite" aria-label="Challenge complete">
+    <section
+      className="panel panel--glow stack fade-in challenge-result"
+      aria-live="polite"
+      aria-label="Challenge complete"
+    >
       <div className="row row--between">
         <div className="panel-title" style={{ margin: 0, color: 'var(--green)' }}>
           <Check size={16} /> {result ? 'Nice work' : 'Already completed'}
@@ -390,10 +399,12 @@ function Completion({
           </span>
         )}
       </div>
-      <p style={{ margin: 0, fontSize: '1.15rem' }}>{c.success}</p>
-      <p style={{ margin: 0 }}>{c.explanation}</p>
+      <p style={{ margin: 0 }}>{c.success}</p>
+      <p className="muted" style={{ margin: 0 }}>
+        {c.explanation}
+      </p>
       <div className="row" style={{ justifyContent: 'center' }}>
-        <button className="btn btn--primary btn--lg" onClick={onNext}>
+        <button className="btn btn--primary btn--lg" onClick={onNext} autoFocus={!!result}>
           {isFinal ? 'Open the exit' : nextLabel ?? 'Continue'} <ArrowRight size={16} />
         </button>
         <Link className="btn btn--ghost" to={backTo}>

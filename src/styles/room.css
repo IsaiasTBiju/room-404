@@ -48,25 +48,25 @@
 }
 .room-scene .obj {
   cursor: pointer;
-  --c: #4b5a85;
-  --fill: #172140;
+  --c: #00a8a8;
+  --fill: #e6fbf6;
   --glow: transparent;
 }
 .room-scene .obj--partial {
   --c: var(--amber);
-  --fill: #1b2644;
+  --fill: #fff0c8;
 }
 .room-scene .obj--done {
   --c: var(--green);
-  --fill: #162a3a;
+  --fill: #d4f8e6;
   --glow: rgba(61, 220, 151, 0.35);
 }
 .room-scene .obj--locked {
-  --c: #2c385c;
-  --fill: #111a30;
+  --c: #f0b96a;
+  --fill: #fff8eb;
 }
 .room-scene .obj--broken {
-  --c: #7d8bb5;
+  --c: #4d6b72;
 }
 .room-scene .obj--next {
   --c: var(--cyan);
@@ -79,7 +79,7 @@
   outline: none;
 }
 .room-scene .obj:focus-visible .body {
-  stroke: #fff;
+  stroke: #00a8a8;
   stroke-width: 4;
 }
 .room-scene .obj--next .body {
@@ -97,7 +97,7 @@
   filter: drop-shadow(0 0 6px var(--glow));
 }
 .room-scene .screen {
-  fill: #f4f3ef;
+  fill: #fffaf0;
   stroke: var(--line-2);
   stroke-width: 1.5;
 }
@@ -106,7 +106,7 @@
   font: 700 17px var(--font-mono);
 }
 .room-scene .label {
-  fill: #b8c5e6;
+  fill: #17333a;
   font: 700 12px var(--font-mono);
   letter-spacing: 0.14em;
 }
@@ -115,26 +115,26 @@
   fill: var(--cyan);
 }
 .room-scene .led {
-  fill: #26314f;
+  fill: #dffaf5;
 }
 .room-scene .led--on {
   fill: var(--green);
   filter: drop-shadow(0 0 4px var(--green));
 }
 .room-scene .slot {
-  fill: #f4f3ef;
+  fill: #fffaf0;
 }
 .room-scene .knob {
   fill: var(--c);
   transition: y 0.3s;
 }
 .room-scene .drawer {
-  fill: #121c38;
+  fill: #fff4e0;
   stroke: #2e3d66;
   stroke-width: 2;
 }
 .room-scene .handle {
-  fill: #3a4a74;
+  fill: #4d6b72;
 }
 .room-scene .handle--on {
   fill: var(--green);
@@ -144,7 +144,7 @@
   opacity: 0.85;
 }
 .room-scene .line-off {
-  fill: #2a355a;
+  fill: #ffecc7;
 }
 .room-scene .px {
   fill: var(--amber);
@@ -153,28 +153,28 @@
   fill: var(--green);
 }
 .room-scene .edge {
-  stroke: #33436b;
+  stroke: #00a8a8;
   stroke-width: 2;
 }
 .room-scene .edge--on {
   stroke: var(--cyan);
 }
 .room-scene .node {
-  fill: #33436b;
+  fill: #00a8a8;
 }
 .room-scene .node--on {
   fill: var(--cyan);
 }
 .room-scene .trace {
   fill: none;
-  stroke: #33436b;
+  stroke: #00a8a8;
   stroke-width: 2.5;
 }
 .room-scene .trace--on {
   stroke: var(--cyan);
 }
 .room-scene .key {
-  fill: #26314f;
+  fill: #dffaf5;
 }
 .room-scene .key--on {
   fill: var(--green);
@@ -200,13 +200,13 @@
   stroke-width: 3;
 }
 .room-scene .seg {
-  fill: #26314f;
+  fill: #dffaf5;
 }
 .room-scene .seg--on {
   fill: var(--green);
 }
 .room-scene .lamp {
-  fill: #26314f;
+  fill: #dffaf5;
 }
 .room-scene .lamp--on {
   fill: #e9fbff;
