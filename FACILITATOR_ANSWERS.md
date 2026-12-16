@@ -278,10 +278,10 @@ Challenges on the standard workshop route are marked **✓ workshop**.
 
 - **Topic:** logic
 - **Engine:** circuit / missing
-- **Question:** Place the missing gate so the beacon follows the rule.
-- **Story beat:** The engineering desk has one empty socket left. Fill it so the beacon rule matches — no free-form wiring needed.
-- **Round 1 — Emergency override:** The override fires when button A or button B is pressed, and only while lock C is OFF.
-- **Answer (valid socket fill):** `{"s1":"OR","s2":"AND"}`
+- **Question:** Place the missing gate so the circuit follows the rule.
+- **Story beat:** The engineering desk has one empty socket left. Fill it so the panel rule matches — no free-form wiring needed.
+- **Round 1 — Beacon:** The beacon lights when switch A is ON and switch B is OFF.
+- **Answer (valid socket fill):** `{"g1":"AND"}`
 
 ---
 
@@ -291,8 +291,8 @@ Challenges on the standard workshop route are marked **✓ workshop**.
 - **Engine:** circuit / missing
 - **Question:** Choose gates for both empty sockets so the override rule holds.
 - **Story beat:** Panic buttons A and B should fire the override, but never while lock C is engaged. Fill the two empty sockets.
-- **Round 1 — Safety lamp:** The lamp turns on when sensor A is OFF or sensor B is ON.
-- **Answer (valid socket fill):** `{"g1":"OR"}`
+- **Round 1 — Emergency override:** The override fires when button A or button B is pressed, and only while lock C is OFF.
+- **Answer (valid socket fill):** `{"s1":"OR","s2":"AND"}`
 
 ---
 

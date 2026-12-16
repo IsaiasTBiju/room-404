@@ -36,7 +36,7 @@ export type CircuitSpec =
       outputName: string;
     }
   | { engine: 'circuit'; kind: 'identify'; rounds: number; pool: GateType[] }
-  | { engine: 'circuit'; kind: 'missing'; rounds: number; family: 'basic' | 'security' }
+  | { engine: 'circuit'; kind: 'missing'; rounds: number; family: 'basic' | 'security' | 'override' }
   | { engine: 'circuit'; kind: 'debug' }
   | {
       engine: 'circuit';

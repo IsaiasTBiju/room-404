@@ -10,11 +10,11 @@ export const ACT4: Challenge[] = [
     act: 4,
     difficulty: 4,
     narrative:
-      'The engineering desk has one empty socket left. Fill it so the beacon rule matches — no free-form wiring needed.',
-    objective: 'Place the missing gate so the beacon follows the rule.',
+      'The engineering desk has one empty socket left. Fill it so the panel rule matches — no free-form wiring needed.',
+    objective: 'Place the missing gate so the circuit follows the rule.',
     learningObjective: 'Complete a two-gate circuit by choosing AND or OR for an empty socket.',
     instructions: [
-      'Read the beacon rule.',
+      'Read the short rule above the circuit.',
       'Tap the empty socket and choose AND or OR.',
       'Press Done when every test row is green.',
     ],
@@ -68,7 +68,7 @@ export const ACT4: Challenge[] = [
     prerequisites: ['c25'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'circuit', kind: 'missing', rounds: 1, family: 'security' },
+    spec: { engine: 'circuit', kind: 'missing', rounds: 1, family: 'override' },
   },
   {
     id: 'c27',

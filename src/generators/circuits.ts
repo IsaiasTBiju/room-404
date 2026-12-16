@@ -146,6 +146,10 @@ const SECURITY_DEFS: MissingDef[] = [
     },
     fn: ([a, b]) => [!a! || b!],
   },
+];
+
+/** Two-socket override — kept separate so c26 always matches its story. */
+const OVERRIDE_DEFS: MissingDef[] = [
   {
     title: 'Emergency override',
     text: 'The override fires when button A or button B is pressed, and only while lock C is OFF.',
@@ -169,13 +173,19 @@ function pickExampleRows(def: MissingDef, _rng: Rng): number[] {
   return [...Array(total).keys()];
 }
 
+const MISSING_POOLS = {
+  basic: BASIC_DEFS,
+  security: SECURITY_DEFS,
+  override: OVERRIDE_DEFS,
+} as const;
+
 export function generateMissingRounds(
   seed: string,
-  family: 'basic' | 'security',
+  family: keyof typeof MISSING_POOLS,
   rounds: number,
 ): MissingRound[] {
   const rng = new Rng(seed);
-  const defs = family === 'basic' ? rng.shuffle(BASIC_DEFS) : rng.shuffle(SECURITY_DEFS);
+  const defs = rng.shuffle(MISSING_POOLS[family]);
   return defs.slice(0, rounds).map((d) => ({
     title: d.title,
     text: d.text,
@@ -185,7 +195,11 @@ export function generateMissingRounds(
   }));
 }
 
-export const missingDefsForTests = { basic: BASIC_DEFS, security: SECURITY_DEFS };
+export const missingDefsForTests = {
+  basic: BASIC_DEFS,
+  security: SECURITY_DEFS,
+  override: OVERRIDE_DEFS,
+};
 
 // ------------------------------------------------------------------ debugging
 
