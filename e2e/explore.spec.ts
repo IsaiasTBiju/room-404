@@ -23,3 +23,14 @@ test('landing → concepts → first challenge', async ({ page }) => {
   await page.getByRole('button', { name: /^Done$/i }).click();
   await expect(page.getByLabel('Challenge complete')).toBeVisible();
 });
+
+test('skip concepts marks intro done', async ({ page }) => {
+  await page.goto('./#/');
+  await page.getByRole('button', { name: /Play the game/i }).click();
+  await expect(page.getByText(/Act 1 of 5/i)).toBeVisible();
+  await page.getByRole('button', { name: /Skip concepts/i }).click();
+  await expect(page).toHaveURL(/#\/play\/?$/);
+  await page.getByRole('link', { name: /^Continue/i }).click();
+  await expect(page).toHaveURL(/#\/play\/c01/);
+  await expect(page.getByText(/01 · Emergency Power/i)).toBeVisible();
+});

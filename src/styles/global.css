@@ -89,6 +89,17 @@ p {
 a {
   color: var(--cyan);
 }
+button.linkish {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: var(--cyan);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 code,
 kbd,
 .mono {
@@ -542,9 +553,9 @@ table.data td.unseen {
   max-width: 980px;
   width: 100%;
   margin: 0 auto;
-  padding: 10px 16px 12px;
+  padding: 10px 16px 16px;
   min-height: calc(100dvh - 52px);
-  height: calc(100dvh - 52px);
+  max-height: calc(100dvh - 52px);
   display: flex;
   flex-direction: column;
   gap: 8px;

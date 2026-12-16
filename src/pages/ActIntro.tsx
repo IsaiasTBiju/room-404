@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ACT_INTROS } from '@/content/actIntros';
 import { coreOfAct } from '@/challenges';
@@ -27,8 +27,12 @@ export default function ActIntro() {
   const card = intro.concepts[i]!;
   const last = i >= intro.concepts.length - 1;
 
-  const finish = () => {
+  const goToChallenges = (startFirst: boolean) => {
     markActIntro(act);
+    if (!startFirst) {
+      navigate('/play');
+      return;
+    }
     const target = firstChallenge?.id ?? nextChallenge(save)?.id;
     navigate(target ? `/play/${target}` : '/play');
   };
@@ -68,13 +72,15 @@ export default function ActIntro() {
             Next idea <ArrowRight size={18} />
           </button>
         ) : (
-          <button className="btn btn--primary btn--lg" onClick={finish} autoFocus>
+          <button className="btn btn--primary btn--lg" onClick={() => goToChallenges(true)} autoFocus>
             Start challenges <ArrowRight size={18} />
           </button>
         )}
       </div>
       <p className="small muted">
-        <Link to="/play">Skip to challenge list</Link>
+        <button type="button" className="linkish" onClick={() => goToChallenges(false)}>
+          Skip concepts — go to challenges
+        </button>
       </p>
     </div>
   );

@@ -55,8 +55,9 @@ export default function SearchRunner({ challenge, seed, draft, saveDraft, onComp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt, guesses]);
 
-  // a restored draft may already be a win
+  // If a restored draft already won, mark complete once — never on a fresh start.
   useEffect(() => {
+    if (state0.guesses.length === 0) return;
     if (result === 'won' && !done) {
       setDone(true);
       onComplete({ efficient: state.guesses.length <= optimalComparisons(n, target) });
