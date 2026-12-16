@@ -93,7 +93,7 @@ export function minimize(a: Automaton): Automaton | null {
   if (!dfa) return null;
   const ix = indexAutomaton(dfa);
   const delta = ix.delta.map((row) => row.map((d) => d[0]!));
-  let cls = ix.accepting.map((x) => (x ? 1 : 0));
+  let cls: number[] = ix.accepting.map((x) => (x ? 1 : 0));
   for (;;) {
     const sigs = new Map<string, number>();
     const next = cls.map((c, i) => {
