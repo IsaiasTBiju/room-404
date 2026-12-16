@@ -10,12 +10,12 @@ export const ACT3: Challenge[] = [
     act: 3,
     difficulty: 3,
     narrative: 'A cooling relay is wired backwards: it switches OFF exactly when you expect it to switch ON.',
-    objective: 'Study the gate, predict its output, and switch the relay off safely.',
-    learningObjective: 'Discover NAND: the inverse of AND.',
+    objective: 'Turn the cooling relay OFF (0).',
+    learningObjective: 'NAND is the opposite of AND.',
     instructions: [
-      'Experiment with the two inputs.',
-      'Compare the table with AND. What changed?',
-      'Answer the predictions, then reach the goal state.',
+      'This is a NAND gate: opposite of AND. The light is OFF only when both pumps are 1.',
+      'Set both Pump A and Pump B to 1.',
+      'When the light shows 0, press Done.',
     ],
     hints: [
       'Put the AND table next to this one. Look at each row.',
@@ -51,12 +51,12 @@ export const ACT3: Challenge[] = [
     difficulty: 3,
     narrative:
       'The silent alarm must trigger only when BOTH motion sensors are inactive: nothing should be moving.',
-    objective: 'Work out the rule and trigger the alarm when both inputs are off.',
-    learningObjective: 'Discover NOR: the inverse of OR.',
+    objective: 'Turn the silent alarm ON (1).',
+    learningObjective: 'NOR is the opposite of OR.',
     instructions: [
-      'Flip the sensors and watch the table.',
-      'Compare the table with OR.',
-      'Predict, then trigger the alarm.',
+      'This is a NOR gate: the light is ON only when both sensors are 0.',
+      'Turn both motion sensors OFF (0).',
+      'When the light shows 1, press Done.',
     ],
     hints: [
       'Which single row makes this gate output 1?',
@@ -93,12 +93,12 @@ export const ACT3: Challenge[] = [
     difficulty: 3,
     narrative:
       'Two redundant sensors must agree before the system trusts a reading. The comparator should light up when both signals match.',
-    objective: 'Make the signals match, and predict when the comparator is on.',
-    learningObjective: 'Discover XNOR: the inverse of XOR, which detects equal inputs.',
+    objective: 'Turn the comparator ON (1).',
+    learningObjective: 'XNOR is ON when both inputs match.',
     instructions: [
-      'Try every combination.',
-      'Compare the table with XOR.',
-      'Predict, then activate the comparator.',
+      'This is an XNOR gate: the light is ON when both switches are the same.',
+      'Set Sensor A and Sensor B to the same value (both 0 or both 1).',
+      'When the light shows 1, press Done.',
     ],
     hints: [
       'What do the rows that give output 1 have in common?',

@@ -261,9 +261,10 @@ function Shell({
 }: ShellProps) {
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
+  const [showHints, setShowHints] = useState(false);
 
   return (
-    <div className="page page--wide stack">
+    <div className="page challenge-shell">
       <div className="row row--between">
         <Link className="btn btn--sm btn--ghost" to={backTo}>
           <ArrowLeft size={16} /> {practice ? 'Practice' : 'All challenges'}
@@ -271,34 +272,32 @@ function Shell({
         <span className="chip">{TOPIC_LABEL[c.topic]}</span>
       </div>
 
-      <header className="stack" style={{ gap: 4 }}>
-        <p className="eyebrow">Challenge {String(c.number).padStart(2, '0')}</p>
-        <h1 style={{ margin: 0, fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>{c.title}</h1>
-        <p className="muted" style={{ margin: 0 }}>
-          {c.narrative}
-        </p>
-      </header>
+      <p className="eyebrow" style={{ marginTop: 18 }}>
+        Challenge {String(c.number).padStart(2, '0')}
+      </p>
+      <h1 style={{ margin: '4px 0 0', fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>{c.title}</h1>
+      <p className="challenge-goal">{c.objective}</p>
+
+      <ol className="challenge-how" aria-label="What to do">
+        {c.instructions.map((t, i) => (
+          <li key={i} data-step={i + 1}>
+            {t}
+          </li>
+        ))}
+      </ol>
 
       {completion}
 
-      <div className="challenge-layout">
-        <section className="panel workspace" aria-label="Workspace">
-          {children}
-        </section>
+      <section className="panel workspace" aria-label="Workspace">
+        {children}
+      </section>
 
-        <aside className="stack" aria-label="Help">
-          <div className="panel stack">
-            <div className="panel-title">Your goal</div>
-            <p className="objective" style={{ margin: 0 }}>
-              {c.objective}
-            </p>
-            <ul className="instructions">
-              {c.instructions.map((t, i) => (
-                <li key={i}>{t}</li>
-              ))}
-            </ul>
-          </div>
-
+      <div className="challenge-help stack">
+        {!showHints ? (
+          <button className="btn" onClick={() => setShowHints(true)}>
+            <Lightbulb size={16} /> Need a hint?
+          </button>
+        ) : (
           <div className="panel stack">
             <div className="panel-title">
               <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
@@ -319,36 +318,36 @@ function Shell({
               </p>
             )}
           </div>
+        )}
 
-          <div className="row">
-            {confirmNew ? (
-              <>
-                <button
-                  className="btn btn--sm btn--danger"
-                  onClick={() => {
-                    setConfirmNew(false);
-                    onNewInstance();
-                  }}
-                >
-                  Reset now
-                </button>
-                <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
-                <RotateCcw size={14} /> Reset
+        <div className="row" style={{ justifyContent: 'center' }}>
+          {confirmNew ? (
+            <>
+              <button
+                className="btn btn--sm btn--danger"
+                onClick={() => {
+                  setConfirmNew(false);
+                  onNewInstance();
+                }}
+              >
+                Reset now
               </button>
-            )}
-            {onSkip && (
-              <button className="btn btn--sm btn--ghost" onClick={onSkip}>
-                <SkipForward size={14} /> Skip
+              <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
+                Cancel
               </button>
-            )}
-          </div>
+            </>
+          ) : (
+            <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
+              <RotateCcw size={14} /> Reset
+            </button>
+          )}
+          {onSkip && (
+            <button className="btn btn--sm btn--ghost" onClick={onSkip}>
+              <SkipForward size={14} /> Skip
+            </button>
+          )}
           {done && !practice && <span className="chip chip--green">Completed</span>}
-        </aside>
+        </div>
       </div>
     </div>
   );
@@ -391,10 +390,10 @@ function Completion({
           </span>
         )}
       </div>
-      <p style={{ margin: 0 }}>{c.success}</p>
+      <p style={{ margin: 0, fontSize: '1.15rem' }}>{c.success}</p>
       <p style={{ margin: 0 }}>{c.explanation}</p>
-      <div className="row">
-        <button className="btn btn--primary" onClick={onNext}>
+      <div className="row" style={{ justifyContent: 'center' }}>
+        <button className="btn btn--primary btn--lg" onClick={onNext}>
           {isFinal ? 'Open the exit' : nextLabel ?? 'Continue'} <ArrowRight size={16} />
         </button>
         <Link className="btn btn--ghost" to={backTo}>

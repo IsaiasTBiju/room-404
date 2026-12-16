@@ -11,16 +11,16 @@ export const ACT1: Challenge[] = [
     difficulty: 1,
     narrative:
       'The lights are dead. A small relay controls the emergency power, but it will not switch on by itself.',
-    objective: 'Turn Emergency power ON using the two switches.',
+    objective: 'Turn the emergency power light ON (1).',
     learningObjective: 'An AND gate outputs 1 only when both inputs are 1.',
     instructions: [
-      'Read the rule at the top: AND needs both switches ON.',
-      'Tap Switch A and Switch B to flip them between 0 and 1.',
-      'When the light shows 1, press “Lock it in”.',
+      'This is an AND gate: the light turns on only when BOTH switches are 1.',
+      'Tap Switch A, then tap Switch B, until both show 1.',
+      'When the light shows 1, press Done.',
     ],
     hints: [
       'AND means both. One switch alone is not enough.',
-      'Look at the truth table as you try combinations — the glowing row is the one you want.',
+      'The highlighted row in the truth table is your current switches.',
       'Set both Switch A and Switch B to 1.',
     ],
     success: 'Emergency power restored. A hum fills the room.',
@@ -54,12 +54,12 @@ export const ACT1: Challenge[] = [
     difficulty: 1,
     narrative:
       'A backup generator can run from solar panels or from a battery. It needs at least one of them.',
-    objective: 'Turn the Backup generator ON.',
+    objective: 'Turn the backup generator light ON (1).',
     learningObjective: 'An OR gate outputs 1 when at least one input is 1.',
     instructions: [
-      'Read the OR rule: at least one switch ON is enough.',
-      'Flip Solar panel and/or Battery.',
-      'When the generator light is ON, lock it in.',
+      'This is an OR gate: the light turns on if at least ONE switch is 1.',
+      'Tap Solar panel or Battery (you do not need both).',
+      'When the light shows 1, press Done.',
     ],
     hints: [
       'OR is different from AND — you do not need both sources.',
@@ -95,22 +95,22 @@ export const ACT1: Challenge[] = [
     act: 1,
     difficulty: 1,
     narrative:
-      'A gate has been ripped out of the power controller. Examples of how it should behave are still in the logs.',
-    objective: 'Choose the gate that makes the circuit behave as required.',
-    learningObjective: 'Choose between AND and OR by checking behaviour against examples.',
+      'A gate has been ripped out of the power controller. The truth table still shows how it should behave.',
+    objective: 'Choose AND or OR so the circuit matches the truth table.',
+    learningObjective: 'Choose between AND and OR by reading a full truth table.',
     instructions: [
-      'Read the requirement and the example rows.',
-      'Pick a gate for the empty slot, then test the circuit.',
-      'The circuit is checked for every input combination, not just the examples.',
+      'Read the full truth table below the circuit.',
+      'Pick AND or OR for the empty part.',
+      'Press Test the circuit.',
     ],
     hints: [
-      'Compare the example rows with the AND and OR rules you have learned.',
-      'Find an example row where the inputs differ. What is the output?',
-      'If one input alone can switch the output on, the gate is OR. If both are needed, it is AND.',
+      'Look at the row where only one input is 1. If the output is 1, it is OR. If it is 0, it is AND.',
+      'AND needs both inputs on. OR needs at least one.',
+      'Match every row — not just one.',
     ],
     success: 'Component identified. Behaviour verified for every input combination.',
     explanation:
-      'You chose a gate by checking its behaviour. The game tested all four input combinations, because a gate is defined by its complete truth table.',
+      'You chose a gate by matching its full truth table. Every gate is defined by how it answers every input row.',
     deeper:
       'Engineers verify circuits by exhaustive testing when they are small. With n inputs there are 2^n combinations.',
     realWorld:
@@ -119,7 +119,7 @@ export const ACT1: Challenge[] = [
     prerequisites: ['c02'],
     workshop: false,
     bonus: false,
-    spec: { engine: 'circuit', kind: 'missing', rounds: 2, family: 'basic' },
+    spec: { engine: 'circuit', kind: 'missing', rounds: 1, family: 'basic' },
   },
   {
     id: 'c04',

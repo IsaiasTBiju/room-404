@@ -11,12 +11,12 @@ export const ACT2: Challenge[] = [
     difficulty: 2,
     narrative:
       'The ventilation system should run only while the fire alarm is NOT ringing. The controller needs to reverse the alarm signal.',
-    objective: 'Experiment with the alarm input, then predict and activate the ventilation.',
-    learningObjective: 'Discover that a NOT gate (inverter) flips its single input.',
+    objective: 'Turn the ventilation light ON (1).',
+    learningObjective: 'A NOT gate flips its single input.',
     instructions: [
-      'Toggle the alarm and watch the ventilation light.',
-      'A NOT gate has only one input.',
-      'Then answer the prediction questions and switch the ventilation on.',
+      'This is a NOT gate: it flips the input (0→1, 1→0).',
+      'Tap Fire alarm until the ventilation light shows 1.',
+      'Press Done.',
     ],
     hints: [
       'Look at both rows of the table. Is the output ever the same as the input?',
@@ -54,13 +54,13 @@ export const ACT2: Challenge[] = [
     difficulty: 2,
     narrative:
       'A maintenance hatch has two keycard slots. For safety it opens only if exactly ONE card is used, never both.',
-    objective: 'Find the rule, make the hatch open, and predict its behaviour.',
+    objective: 'Open the maintenance hatch (light ON).',
     learningObjective:
       'Understand XOR: the output is 1 when exactly one input is 1, and how it differs from OR.',
     instructions: [
-      'Flip the card slots and fill in the table.',
-      'Compare with OR: which row is different?',
-      'Answer the prediction questions, then open the hatch.',
+      'This is an XOR gate: the light is ON when the two switches are different.',
+      'Turn on exactly one card slot (not both).',
+      'When the hatch light shows 1, press Done.',
     ],
     hints: [
       'OR is on for 01, 10 and 11. XOR is different in just one of these rows.',
@@ -98,21 +98,21 @@ export const ACT2: Challenge[] = [
     difficulty: 2,
     narrative:
       'Sealed black boxes were found in the wiring. Each hides a gate. You can only see how it behaves.',
-    objective: 'Identify the gate in each black box.',
-    learningObjective: 'Identify AND, OR, NOT and XOR from observed input-output behaviour.',
+    objective: 'Name the gate that matches each truth table.',
+    learningObjective: 'Identify AND, OR, NOT and XOR from a full truth table.',
     instructions: [
-      'Study the observed rows, or flip the box inputs yourself.',
-      'Choose which gate could produce this behaviour.',
-      'NOT has just one input.',
+      'Read the full truth table.',
+      'Tap the gate name that matches every row.',
+      'One-input tables are always NOT.',
     ],
     hints: [
       'Count the inputs first. One input means NOT.',
       'Find a row where the inputs differ and look at the output.',
-      'The row 1,1 separates AND/OR/XOR: AND gives 1, OR gives 1, XOR gives 0. The row 0,1 separates AND from OR.',
+      'The row 1,1 separates AND/OR/XOR: AND gives 1, OR gives 1, XOR gives 0.',
     ],
     success: 'All gates identified.',
     explanation:
-      'You reasoned from behaviour to identity. Each gate has a unique truth table, so a few well-chosen tests are enough to tell them apart.',
+      'Each gate has a unique truth table. Matching every row tells you which gate it is.',
     deeper:
       'Testing an unknown component using only its inputs and outputs is called black-box testing. It is a core software and hardware skill.',
     realWorld: 'Engineers reverse-engineer unknown chips and verify software with black-box testing.',
@@ -120,7 +120,7 @@ export const ACT2: Challenge[] = [
     prerequisites: ['c10'],
     workshop: false,
     bonus: false,
-    spec: { engine: 'circuit', kind: 'identify', rounds: 3, pool: ['AND', 'OR', 'NOT', 'XOR'] },
+    spec: { engine: 'circuit', kind: 'identify', rounds: 2, pool: ['AND', 'OR', 'NOT', 'XOR'] },
   },
   {
     id: 'c12',

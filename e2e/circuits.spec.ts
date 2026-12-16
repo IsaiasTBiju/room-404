@@ -34,13 +34,9 @@ test.describe('circuit editor', () => {
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     const from = page.getByRole('button', { name: 'Switch A output' });
     const to = page.getByRole('button', { name: 'NAND gate input 1' });
-    const a = (await from.boundingBox())!;
-    const b = (await to.boundingBox())!;
-    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(b.x + b.width / 2 - 20, b.y + b.height / 2, { steps: 8 });
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
-    await page.mouse.up();
+    await from.scrollIntoViewIfNeeded();
+    await to.scrollIntoViewIfNeeded();
+    await from.dragTo(to);
     await expect(page.locator('.wire')).toHaveCount(1);
   });
 

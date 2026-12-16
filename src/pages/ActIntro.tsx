@@ -34,30 +34,30 @@ export default function ActIntro() {
   };
 
   return (
-    <div className="page page--narrow stack" style={{ maxWidth: 640 }}>
+    <div className="page challenge-shell stack">
       <p className="eyebrow">
-        Act {act} of 5 · Concept {i + 1} of {intro.concepts.length}
+        Act {act} of 5 · Idea {i + 1} of {intro.concepts.length}
       </p>
-      <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.2rem)' }}>{intro.title}</h1>
-      {i === 0 && <p className="prose-lead">{intro.blurb}</p>}
+      <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)', margin: 0 }}>{intro.title}</h1>
+      {i === 0 && <p className="prose-lead" style={{ margin: '12px auto', fontSize: '1.2rem' }}>{intro.blurb}</p>}
 
-      <div className="concept-card">
-        <h2>{card.title}</h2>
-        <p>{card.body}</p>
+      <div className="concept-card" style={{ marginTop: 12, textAlign: 'left', fontSize: '1.2rem' }}>
+        <h2 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.1rem)' }}>{card.title}</h2>
+        <p style={{ fontSize: '1.25rem', lineHeight: 1.5 }}>{card.body}</p>
         {card.example && (
-          <p className="concept-example">
+          <p className="concept-example" style={{ fontSize: '1.15rem' }}>
             <strong>Example:</strong> {card.example}
           </p>
         )}
       </div>
 
-      <div className="concept-dots" aria-hidden="true">
+      <div className="concept-dots" aria-hidden="true" style={{ justifyContent: 'center' }}>
         {intro.concepts.map((_, idx) => (
           <span key={idx} className={idx === i ? 'is-on' : idx < i ? 'is-done' : ''} />
         ))}
       </div>
 
-      <div className="row">
+      <div className="row" style={{ justifyContent: 'center' }}>
         {i > 0 && (
           <button className="btn" onClick={() => setI(i - 1)}>
             Back
@@ -65,7 +65,7 @@ export default function ActIntro() {
         )}
         {!last ? (
           <button className="btn btn--primary btn--lg" onClick={() => setI(i + 1)} autoFocus>
-            Next concept <ArrowRight size={18} />
+            Next idea <ArrowRight size={18} />
           </button>
         ) : (
           <button className="btn btn--primary btn--lg" onClick={finish} autoFocus>

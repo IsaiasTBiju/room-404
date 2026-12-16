@@ -178,17 +178,10 @@ const SECURITY_DEFS: MissingDef[] = [
   },
 ];
 
-function pickExampleRows(def: MissingDef, rng: Rng): number[] {
-  const n = def.template.inputs.length;
-  const total = 1 << n;
-  if (n > 2)
-    return rng
-      .shuffle([...Array(total).keys()])
-      .slice(0, Math.min(5, total - 1))
-      .sort((a, b) => a - b);
-  // For AND/OR: ensure the rows that tell AND and OR apart are visible
-  const hidden = rng.pick([0, 3]);
-  return [...Array(total).keys()].filter((i) => i !== hidden);
+/** Always show every row — no redacted truth tables. */
+function pickExampleRows(def: MissingDef, _rng: Rng): number[] {
+  const total = 1 << def.template.inputs.length;
+  return [...Array(total).keys()];
 }
 
 export function generateMissingRounds(
@@ -652,17 +645,9 @@ export function generateIdentify(seed: string, rounds: number, pool: GateType[])
   return chosen.map((gate) => {
     const arity = inputArity(gate);
     const rows = allInputRows(arity);
-    let subset: (0 | 1)[][];
-    if (arity === 1) subset = rows;
-    else {
-      // Always include (1,1) and one mixed row so the 3 two-input candidates are distinguishable, plus one more.
-      const mixed = rng.pick([rows[1]!, rows[2]!]);
-      const rest = rng.pick([rows[0]!, rows[1]!, rows[2]!].filter((r) => r !== mixed));
-      subset = rng.shuffle([rows[3]!, mixed, rest]);
-    }
     return {
       gate,
-      observed: subset.map((r) => ({ inputs: r, output: evalGate(gate, r[0]!, r[1] ?? 0) })),
+      observed: rows.map((r) => ({ inputs: r, output: evalGate(gate, r[0]!, r[1] ?? 0) })),
     };
   });
 }

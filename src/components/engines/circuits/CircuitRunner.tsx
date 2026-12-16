@@ -50,73 +50,31 @@ type Sub<K extends CircuitSpec['kind']> = RunnerProps<CircuitSpec> & {
 
 /* ============================================================ explore */
 
-function readDraft<T>(draft: unknown, guard: (d: unknown) => d is T): T | undefined {
-  return guard(draft) ? draft : undefined;
-}
-
-interface ExploreDraft {
-  seen: string[];
-  stage: 'experiment' | 'predict' | 'goal';
-  round: number;
-}
-const isExploreDraft = (d: unknown): d is ExploreDraft => {
-  if (!d || typeof d !== 'object') return false;
-  const o = d as Record<string, unknown>;
-  return (
-    Array.isArray(o.seen) &&
-    o.seen.length <= 8 &&
-    o.seen.every((s) => typeof s === 'string' && /^[01]{1,2}$/.test(s)) &&
-    (o.stage === 'experiment' || o.stage === 'predict' || o.stage === 'goal') &&
-    typeof o.round === 'number' &&
-    Number.isInteger(o.round) &&
-    o.round >= 0 &&
-    o.round < 20
-  );
-};
-
-/** Simple one-screen gate demo: named gate, plain-English rule, switches → gate → light. */
-function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore'>) {
+/** Named gate demo: rule → switches → light. Full truth table always visible. */
+function Explore({ challenge, onComplete, spec }: Sub<'explore'>) {
   const arity = inputArity(spec.gate);
   const info = GATE_INFO[spec.gate];
   const names = spec.inputNames;
-  const initial = readDraft(draft, isExploreDraft);
   const [vals, setVals] = useState<(0 | 1)[]>(() => Array<0 | 1>(arity).fill(0));
-  const [seen, setSeen] = useState<string[]>(() => {
-    const start = '0'.repeat(arity);
-    const s = (initial?.seen ?? []).filter((x) => x.length === arity);
-    return s.includes(start) ? s : [start, ...s];
-  });
   const [done, setDone] = useState(false);
 
   const rows = useMemo(() => allInputRows(arity), [arity]);
   const out = evalGate(spec.gate, vals[0]!, vals[1] ?? 0);
   const key = vals.join('');
   const goalMet = out === spec.goal;
-
-  useEffect(() => {
-    saveDraft({ seen, stage: 'experiment', round: 0 } satisfies ExploreDraft);
-  }, [seen, saveDraft]);
+  const wantOn = spec.goal === 1;
 
   const setSwitch = (i: number) => {
     if (done) return;
-    const next = vals.map((v, j) => (j === i ? ((v ^ 1) as 0 | 1) : v)) as (0 | 1)[];
-    setVals(next);
-    setSeen((s) => {
-      const k = next.join('');
-      return s.includes(k) ? s : [...s, k];
-    });
+    setVals((cur) => cur.map((v, j) => (j === i ? ((v ^ 1) as 0 | 1) : v)) as (0 | 1)[]);
     sfx.click();
   };
 
-  const tableRows: TableRow[] = rows.map((r) => {
-    const k = r.join('');
-    return {
-      inputs: r,
-      actual: [evalGate(spec.gate, r[0]!, r[1] ?? 0)],
-      hidden: !seen.includes(k),
-      active: k === key,
-    };
-  });
+  const tableRows: TableRow[] = rows.map((r) => ({
+    inputs: r,
+    actual: [evalGate(spec.gate, r[0]!, r[1] ?? 0)],
+    active: r.join('') === key,
+  }));
 
   const confirm = () => {
     if (!goalMet || done) return;
@@ -128,19 +86,24 @@ function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore
   return (
     <div className="stack explore-simple">
       <div className="gate-rule" role="note">
-        <strong className="mono">{info.name}</strong>
+        <strong>{info.name} gate</strong>
         <span>{info.rule}</span>
-        <span className="muted small">In plain words: {info.short}.</span>
       </div>
 
-      <div className="explore-flow" aria-label="Component under test">
+      <p className="explore-do">
+        Tap the switch{arity > 1 ? 'es' : ''} until <strong>{spec.outputName}</strong> shows{' '}
+        <strong>{wantOn ? '1 (ON)' : '0 (OFF)'}</strong>, then press Done.
+      </p>
+
+      <div className="explore-flow" aria-label="Logic gate">
         <div className="explore-col">
-          <span className="hud-label">Inputs — tap to flip</span>
+          <span className="hud-label">Tap to flip</span>
           {Array.from({ length: arity }, (_, i) => (
             <button
               key={i}
               className="switch"
               aria-pressed={vals[i] === 1}
+              aria-label={`${names[i] ?? `Input ${i + 1}`}: ${vals[i]}`}
               disabled={done}
               onClick={() => setSwitch(i)}
             >
@@ -156,7 +119,7 @@ function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore
 
         <div className="explore-col explore-col--gate">
           <span className="hud-label">Gate</span>
-          <GateGlyph kind={spec.gate} size={100} />
+          <GateGlyph kind={spec.gate} size={120} />
           <strong className="mono">{spec.gate}</strong>
         </div>
 
@@ -165,7 +128,7 @@ function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore
         </div>
 
         <div className="explore-col">
-          <span className="hud-label">Output</span>
+          <span className="hud-label">Light</span>
           <div
             className={`bulb${out === 1 ? ' bulb--on' : ''}`}
             role="img"
@@ -177,35 +140,24 @@ function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore
         </div>
       </div>
 
-      <p style={{ margin: 0 }}>
-        <strong>Your job:</strong> flip the switch{arity > 1 ? 'es' : ''} until{' '}
-        <strong>{spec.outputName}</strong> is <strong>{spec.goal === 1 ? 'ON (1)' : 'OFF (0)'}</strong>, then
-        press the button below.
-      </p>
-
       <TruthTable
         inputs={names.slice(0, arity)}
         outputs={[spec.outputName]}
         rows={tableRows}
-        caption="Truth table — fills in as you try combinations"
+        caption="Truth table — every input combination"
       />
 
       {!done && (
-        <div className="row" style={{ alignItems: 'center' }}>
+        <div className="row" style={{ justifyContent: 'center', alignItems: 'center' }}>
           <button className="btn btn--primary btn--lg" disabled={!goalMet} onClick={confirm}>
-            {goalMet ? 'Lock it in — light is correct' : `Make ${spec.outputName} ${spec.goal === 1 ? 'ON' : 'OFF'}`}
+            {goalMet ? 'Done' : `Make the light ${wantOn ? 'ON' : 'OFF'}`}
           </button>
-          {!goalMet && (
-            <span className="small muted">
-              Right now the light is {out === 1 ? 'ON' : 'OFF'}. Keep flipping.
-            </span>
-          )}
         </div>
       )}
 
       {done && (
         <Feedback kind="ok">
-          Done. A {spec.gate} gate works like this: {info.rule}
+          Correct. {info.rule}
         </Feedback>
       )}
       <span className="sr-only">{challenge.title}</span>
@@ -258,20 +210,18 @@ function Identify({ seed, onComplete, spec }: Sub<'identify'>) {
 
   const candidates = spec.pool;
 
-  const all = allInputRows(arity);
-  const rows: TableRow[] = all.map((r) => {
-    const o = round.observed.find((x) => x.inputs.join('') === r.join(''));
-    return { inputs: r, actual: [o ? o.output : undefined], hidden: !o };
-  });
+  const rows: TableRow[] = round.observed.map((o) => ({
+    inputs: o.inputs,
+    actual: [o.output],
+  }));
 
   return (
     <div className="stack">
       <Stepper steps={rounds.map((_, i) => `Component ${i + 1}`)} current={finished ? rounds.length : idx} />
-      <p className="muted" style={{ margin: 0 }}>
-        This sealed component has been tested. Some combinations are unknown (?). Work out which gate it must
-        be.
+      <p style={{ margin: 0, fontSize: '1.15rem' }}>
+        Look at the full truth table. Which gate matches every row?
       </p>
-      <TruthTable inputs={inputLabels} outputs={['Output']} rows={rows} caption="Observed test results" />
+      <TruthTable inputs={inputLabels} outputs={['Output']} rows={rows} caption="Truth table" />
       <div className="option-row" role="group" aria-label="Which gate is it?">
         {candidates.map((g) => (
           <button key={g} className="btn" onClick={() => guess(g)} disabled={finished}>
@@ -361,8 +311,10 @@ function Missing({ seed, draft, saveDraft, onComplete, spec }: Sub<'missing'>) {
     };
   }
 
-  const examples = requiredTable(r.requirement).filter((_, i) => r.exampleRows.includes(i));
-  const exRows: TableRow[] = examples.map((e) => ({ inputs: e.inputs, actual: e.outputs }));
+  const exRows: TableRow[] = requiredTable(r.requirement).map((e) => ({
+    inputs: e.inputs,
+    actual: e.outputs,
+  }));
 
   const test = () => {
     if (unset.size) {
@@ -429,13 +381,13 @@ function Missing({ seed, draft, saveDraft, onComplete, spec }: Sub<'missing'>) {
       </div>
       <div>
         <div className="small muted" style={{ marginBottom: 4 }}>
-          Known behaviour (some rows are not shown):
+          Required truth table — pick the gate that matches every row:
         </div>
         <TruthTable
           inputs={r.requirement.inputs}
           outputs={r.requirement.outputs}
           rows={exRows}
-          caption="Known behaviour"
+          caption="Required truth table"
         />
       </div>
       <div className="row">

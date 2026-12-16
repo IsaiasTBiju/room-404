@@ -34,13 +34,10 @@ test.describe('automaton editor', () => {
     await page.getByRole('button', { name: 'State', exact: true }).click();
     await page.getByRole('button', { name: 'State', exact: true }).click();
     const q1 = page.getByRole('button', { name: /^State q1/ });
-    const dot = (await page.locator('.aconn-dot').first().boundingBox())!;
-    const b = (await q1.boundingBox())!;
-    // the connector dot sits just right of the first state's circle
-    await page.mouse.move(dot.x + dot.width / 2, dot.y + dot.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(b.x + b.width / 2 - 8, b.y + b.height / 2, { steps: 10 });
-    await page.mouse.up();
+    const dot = page.locator('.aconn-dot').first();
+    await dot.scrollIntoViewIfNeeded();
+    await q1.scrollIntoViewIfNeeded();
+    await dot.dragTo(q1);
     await expect(page.locator('.aedge')).toHaveCount(1);
   });
 });
