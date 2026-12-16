@@ -7,6 +7,7 @@ import {
   cheapestCost,
   fewestEdges,
   findEdge,
+  outgoing,
 } from '@/engines/graphs/graph';
 import { Rng } from '@/utils/rng';
 
@@ -20,6 +21,8 @@ export interface GraphGenOptions {
   requireDistinct?: boolean;
   /** Directed: ignoring arrows must give a shorter route than obeying them. */
   requireDirectionMatters?: boolean;
+  /** Unweighted fewest: there must be at least one valid longer alternate route. */
+  requireAlternate?: boolean;
   maxWeight?: number;
   maxEdges?: number;
 }
@@ -156,6 +159,26 @@ function acceptable(g: GeneratedGraph, o: GraphGenOptions, strictLayout: boolean
   if (o.directed && o.requireDirectionMatters) {
     const undirected: Graph = { ...graph, directed: false };
     if (!(fewestEdges(undirected, start, end) < fewest)) return false;
+  }
+  if (o.requireAlternate) {
+    // There must be some simple path longer than the fewest-edge optimum so students can be wrong.
+    const hasLonger = (() => {
+      let found = false;
+      const dfs = (path: string[]) => {
+        if (found) return;
+        const at = path[path.length - 1]!;
+        if (at === end) {
+          if (path.length - 1 > fewest) found = true;
+          return;
+        }
+        for (const { to } of outgoing(graph, at)) {
+          if (!path.includes(to)) dfs([...path, to]);
+        }
+      };
+      dfs([start]);
+      return found;
+    })();
+    if (!hasLonger) return false;
   }
   return true;
 }

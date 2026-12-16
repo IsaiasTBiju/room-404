@@ -170,7 +170,7 @@ export const ACT1: Challenge[] = [
     instructions: [
       'Click or drag across pixels to toggle them.',
       'A lit pixel is a 1. A dark pixel is a 0.',
-      'Match the backup picture on the left. The numbers below show your grid as binary.',
+      'Match the backup picture on the left. The numbers on the right show your grid as binary.',
     ],
     hints: [
       'Compare the backup image with your grid, row by row.',
@@ -264,7 +264,7 @@ export const ACT1: Challenge[] = [
       engine: 'graph',
       kind: 'route',
       goal: 'fewest',
-      gen: { nodes: 6, directed: false, weighted: false, minFewest: 3 },
+      gen: { nodes: 6, directed: false, weighted: false, minFewest: 3, requireAlternate: true },
     },
   },
   {
