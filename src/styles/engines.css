@@ -12,7 +12,7 @@
   width: 100%;
   height: auto;
   display: block;
-  background: #070d1c;
+  background: #f4f3ef;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   touch-action: pan-y pinch-zoom;
@@ -31,11 +31,11 @@
 .cnode:focus-visible .gate-body,
 .cnode:focus-visible .sw-body,
 .cnode:focus-visible .bulb-svg {
-  stroke: #fff;
+  stroke: #0b6bcb;
   stroke-width: 3;
 }
 .gate-body {
-  fill: #101a33;
+  fill: #ffffff;
   stroke: var(--cyan);
   stroke-width: 2.5;
 }
@@ -53,7 +53,7 @@
   stroke-width: 2.5;
 }
 .gate-bubble {
-  fill: #070d1c;
+  fill: #f4f3ef;
   stroke: var(--cyan);
   stroke-width: 2.5;
 }
@@ -68,7 +68,7 @@
   filter: drop-shadow(0 0 6px var(--red));
 }
 .lead {
-  stroke: #4b5e8f;
+  stroke: #9a9588;
   stroke-width: 2.5;
   fill: none;
 }
@@ -82,13 +82,13 @@
   pointer-events: none;
 }
 .sw-body {
-  fill: #0a1224;
+  fill: #ffffff;
   stroke: var(--line-2);
   stroke-width: 2;
   cursor: pointer;
 }
 .sw-knob {
-  fill: #33456e;
+  fill: #cfcabe;
   cursor: pointer;
 }
 .switch-svg--on .sw-knob {
@@ -99,7 +99,7 @@
   cursor: pointer;
 }
 .sw-val {
-  fill: #07101f;
+  fill: #1c1b19;
   font: 800 16px var(--font-mono);
   pointer-events: none;
 }
@@ -109,7 +109,7 @@
 .bulb-svg {
   stroke: var(--line-2);
   stroke-width: 3;
-  fill: #0a1224;
+  fill: #ffffff;
 }
 .bulb-svg--on {
   fill: #ffe9a8;
@@ -136,7 +136,7 @@
   stroke: var(--green);
 }
 .wire.sig0 .wire-line {
-  stroke: #4b5e8f;
+  stroke: #9a9588;
 }
 .wire.sigx .wire-line {
   stroke: #6a5a3a;
@@ -174,7 +174,7 @@
   fill: transparent;
 }
 .port-dot {
-  fill: #0a1224;
+  fill: #ffffff;
   stroke: var(--cyan-dim);
   stroke-width: 2;
 }
@@ -198,7 +198,7 @@
   outline: none;
 }
 .port:focus-visible .port-dot {
-  stroke: #fff;
+  stroke: #0b6bcb;
   stroke-width: 3;
 }
 
@@ -401,7 +401,7 @@
   width: 100%;
   height: auto;
   display: block;
-  background: #070d1c;
+  background: #f4f3ef;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   touch-action: pan-y pinch-zoom;
@@ -415,11 +415,11 @@
   outline: none;
 }
 .astate:focus-visible .astate-body {
-  stroke: #fff;
+  stroke: #0b6bcb;
   stroke-width: 4;
 }
 .astate-body {
-  fill: #101a33;
+  fill: #ffffff;
   stroke: var(--cyan);
   stroke-width: 2.5;
 }
@@ -471,7 +471,7 @@
   fill: var(--text);
   font: 700 15px var(--font-mono);
   paint-order: stroke;
-  stroke: #070d1c;
+  stroke: #f4f3ef;
   stroke-width: 4px;
   pointer-events: none;
 }
@@ -507,7 +507,7 @@
   fill: transparent;
 }
 .aconn-dot {
-  fill: #0a1224;
+  fill: #ffffff;
   stroke: var(--cyan-dim);
   stroke-width: 2;
 }
@@ -533,11 +533,11 @@
   font: 700 1.1rem var(--font-mono);
   border: 1px solid var(--line-2);
   border-radius: 4px;
-  background: #0a1224;
+  background: #ffffff;
 }
 .tape-cell--read {
   color: var(--muted);
-  background: #0d1730;
+  background: #f0efeb;
 }
 .tape-cell--next {
   border-color: var(--cyan);
@@ -562,7 +562,7 @@
   padding: 8px 14px;
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
-  background: #0a1224;
+  background: #ffffff;
 }
 .register-box--live {
   border-color: var(--cyan-dim);
@@ -603,7 +603,7 @@
   border-radius: var(--radius);
   font: 700 1.5rem var(--font-mono);
   color: var(--muted);
-  background: #0a1224;
+  background: #ffffff;
 }
 .bit-fixed--on {
   color: var(--green);
@@ -662,7 +662,7 @@
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #0a1224;
+  background: #ffffff;
 }
 .ascii-row {
   display: flex;
@@ -689,7 +689,7 @@
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 3px;
-  background: #0a1224;
+  background: #ffffff;
   cursor: pointer;
 }
 .pixel-grid--static .px {
@@ -835,7 +835,7 @@ input.row-input {
   padding: 0;
   border: 1px solid var(--line-2);
   border-radius: 4px;
-  background: #0a1224;
+  background: #ffffff;
   color: var(--text);
   font: 600 0.85rem var(--font-mono);
   cursor: pointer;
@@ -846,7 +846,7 @@ input.row-input {
 .record--out {
   text-decoration: line-through;
   color: #53618a;
-  background: #0b1020;
+  background: #ffffff;
   cursor: not-allowed;
 }
 .record--mid {
@@ -880,7 +880,7 @@ input.row-input {
 .graph-view {
   width: 100%;
   max-width: 700px;
-  background: #0a1224;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -919,7 +919,7 @@ input.row-input {
   fill: var(--text);
   font: 700 15px var(--font-mono);
   paint-order: stroke;
-  stroke: #0a1224;
+  stroke: #ffffff;
   stroke-width: 4px;
 }
 .garrow {
@@ -998,7 +998,7 @@ input.row-input {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #0a1224;
+  background: #ffffff;
 }
 .quiz-route.is-shown {
   border-color: var(--cyan-dim);

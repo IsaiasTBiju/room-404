@@ -33,6 +33,7 @@ interface GameState {
   setScaffold: (id: string, on: boolean) => void;
   addElapsed: (ms: number) => void;
   markIntroSeen: () => void;
+  markActIntro: (act: number) => void;
   markEscapeViewed: () => void;
   setNickname: (name: string) => void;
   dismissCorruption: () => void;
@@ -140,6 +141,13 @@ export const useGame = create<GameState>((set, get) => ({
   markIntroSeen: () => {
     const { save } = get();
     if (save && !save.introSeen) set({ save: touch(save, { introSeen: true }) });
+  },
+
+  markActIntro: (act) => {
+    const { save } = get();
+    if (!save || act < 1 || act > 5) return;
+    if (save.actIntros.includes(act)) return;
+    set({ save: touch(save, { actIntros: [...save.actIntros, act] }) });
   },
 
   markEscapeViewed: () => {

@@ -33,6 +33,6 @@ test.describe('facilitator experience', () => {
     await expect(page.getByRole('heading', { name: /Join the workshop/i })).toBeVisible();
     await page.getByLabel(/nickname/i).fill('Team Binary');
     await page.getByRole('button', { name: /Join and enter the room/i }).click();
-    await expect(page.getByRole('heading', { level: 1 }).or(page.getByLabel(/computer room/i))).toBeVisible();
+    await expect(page.getByText(/Act 1 of 5|Concept 1 of/i)).toBeVisible();
   });
 });

@@ -224,14 +224,14 @@ export default function Facilitator() {
             Route: <strong>{route.label}</strong> — {route.ids.length} challenges · {active.minutes} minutes
           </li>
           <li>
-            <strong>Teach then play:</strong> each challenge opens on a short concept lesson. Project it, explain,
-            then press “Start the puzzle” and solve it with the class. Puzzles are fixed — same every time.
+            <strong>Teach then play:</strong> players see the scenario, then walk through that act’s concepts
+            one card at a time before the challenges. Puzzles are fixed — same every time.
           </li>
-          <li>Suggested pacing: ~3 min intro, remaining time for learn→try cycles, ~5 min closing reveal.</li>
+          <li>Suggested pacing: ~3 min intro, remaining time for concepts → challenges, ~5 min closing reveal.</li>
           <li>Struggling students can use up to three progressive hints; hints never block progress.</li>
           <li>
-            Demo the first lesson large:{' '}
-            <Link to="/practice/c01?demo=1">Challenge 01 lesson (demo)</Link>
+            Demo the first challenge:{' '}
+            <Link to="/practice/c01">Challenge 01 (practice)</Link>
           </li>
           <li>
             Free practice: <Link to="/practice">all challenges</Link>,{' '}

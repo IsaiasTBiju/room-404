@@ -4,12 +4,12 @@ import { Award, Check, ChevronRight, DoorOpen, KeyRound, Lock, SkipForward, Star
 import { useGame } from '@/stores/gameStore';
 import { ALL_CHALLENGES, FINAL_CHALLENGE_ID } from '@/challenges';
 import { RoomScene, SYSTEM_LABEL } from '@/components/room/RoomScene';
-import { Dialog } from '@/components/ui/Dialog';
 import {
   achievements,
   availability,
   completedBonus,
   completedCore,
+  continuePath,
   escapeStatus,
   exitOpen,
   isDone,
@@ -27,7 +27,6 @@ export default function Play() {
   const save = useGame((s) => s.save);
   const corrupted = useGame((s) => s.corrupted);
   const dismiss = useGame((s) => s.dismissCorruption);
-  const markIntroSeen = useGame((s) => s.markIntroSeen);
   const [selected, setSelected] = useState<SystemId | null>(null);
 
   const derived = useMemo(() => {
@@ -43,7 +42,7 @@ export default function Play() {
     return { progress, next, locked, overall: overallFraction(save), open: exitOpen(save) };
   }, [save]);
 
-  if (!save || !derived) return <Navigate to="/modes" replace />;
+  if (!save || !derived) return <Navigate to="/" replace />;
   const { progress, next, locked, overall, open } = derived;
   const route = new Set(routeIds(save));
 
@@ -75,28 +74,6 @@ export default function Play() {
         </div>
       )}
 
-      <Dialog open={!save.introSeen} onClose={markIntroSeen} title="Welcome to ROOM 404">
-        <div className="stack">
-          <p>
-            You wake up in a computer room that has crashed. The lights are out, the door is sealed, and the
-            screen reads <span className="mono">Error 404: Exit not found</span>.
-          </p>
-          <p>
-            Work through the challenges in order. Each one teaches a computing idea — logic gates, binary,
-            pixels, searching, graphs and state machines. Hints are available; nothing is graded.
-          </p>
-          <button
-            className="btn btn--primary"
-            onClick={() => {
-              markIntroSeen();
-            }}
-            autoFocus
-          >
-            Got it
-          </button>
-        </div>
-      </Dialog>
-
       {next && (
         <div className="panel panel--glow row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <div>
@@ -108,7 +85,7 @@ export default function Play() {
               {TOPIC_LABEL[next.topic]} · fixed puzzle · same every time
             </p>
           </div>
-          <Link className="btn btn--primary btn--lg" to={`/play/${next.id}`}>
+          <Link className="btn btn--primary btn--lg" to={continuePath(save)}>
             Continue <ChevronRight size={18} />
           </Link>
         </div>

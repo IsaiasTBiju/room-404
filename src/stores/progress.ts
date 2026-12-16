@@ -205,6 +205,14 @@ export function fixedChallengeSeed(challengeId: string): string {
   return challengeSeed('fixed', challengeId, 0);
 }
 
+/** Where to send the player next: act concept intro, a challenge, or the room. */
+export function continuePath(save: SaveData): string {
+  const next = nextChallenge(save);
+  if (!next) return '/play';
+  if (!save.actIntros.includes(next.act)) return `/play/intro/${next.act}`;
+  return `/play/${next.id}`;
+}
+
 export function recoveredClues(save: SaveData): { id: string; title: string; text: string }[] {
   const out: { id: string; title: string; text: string }[] = [];
   for (const c of ALL_CHALLENGES) {

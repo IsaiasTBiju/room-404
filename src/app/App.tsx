@@ -15,11 +15,12 @@ const Results = lazy(() => import('@/pages/Results'));
 const Facilitator = lazy(() => import('@/pages/Facilitator'));
 const Projector = lazy(() => import('@/pages/Projector'));
 const Escape = lazy(() => import('@/pages/Escape'));
+const ActIntro = lazy(() => import('@/pages/ActIntro'));
 
 function Loading() {
   return (
     <div className="page center" role="status" aria-live="polite">
-      <p className="mono muted pulse">loading subsystem…</p>
+      <p className="muted">Loading…</p>
     </div>
   );
 }
@@ -48,6 +49,7 @@ export function App() {
             <Route path="join" element={<Join />} />
             <Route path="play" element={<Play />} />
             <Route path="play/escape" element={<Escape />} />
+            <Route path="play/intro/:actId" element={<ActIntro />} />
             <Route path="play/:challengeId" element={<ChallengePage />} />
             <Route path="practice" element={<Practice />} />
             <Route path="practice/:challengeId" element={<ChallengePage practice />} />

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
 import { ALL_CHALLENGES, FINAL_CHALLENGE_ID, getChallenge } from '@/challenges';
 import { TOPIC_LABEL, type Challenge } from '@/types/challenge';
 import {
   availability,
+  continuePath,
   fixedChallengeSeed,
   instanceSeed,
   isDone,
@@ -13,11 +14,8 @@ import {
   pointsFor,
 } from '@/stores/progress';
 import { Runner } from '@/components/game/Runner';
-import { LessonStep } from '@/components/game/LessonStep';
 import type { CompleteInfo } from '@/components/game/runnerTypes';
 import { sfx } from '@/services/audio';
-
-type Phase = 'learn' | 'play';
 
 interface Props {
   practice?: boolean;
@@ -34,10 +32,9 @@ export default function ChallengePage({ practice = false }: Props) {
   const challenge = getChallenge(challengeId);
   if (!challenge) {
     return (
-      <div className="page stack">
+      <div className="page stack" style={{ maxWidth: 640 }}>
         <h1>Challenge not found</h1>
-        <p className="muted">There is no challenge with that id.</p>
-        <Link className="btn" to={practice ? '/practice' : '/play'}>
+        <Link className="btn" to={practice ? '/practice' : '/'}>
           Back
         </Link>
       </div>
@@ -46,15 +43,20 @@ export default function ChallengePage({ practice = false }: Props) {
   return practice ? <PracticeShell challenge={challenge} /> : <GameShell challenge={challenge} />;
 }
 
-/* ------------------------------------------------------------------ game */
-
 function GameShell({ challenge }: { challenge: Challenge }) {
   const save = useGame((s) => s.save);
   const navigate = useNavigate();
-  const { completeChallenge, takeHint, skipChallenge, newInstance, setScaffold, setDraft, setCurrent } =
-    useGame.getState();
+  const completeChallenge = useGame((s) => s.completeChallenge);
+  const takeHint = useGame((s) => s.takeHint);
+  const skipChallenge = useGame((s) => s.skipChallenge);
+  const newInstance = useGame((s) => s.newInstance);
+  const setScaffold = useGame((s) => s.setScaffold);
+  const setDraft = useGame((s) => s.setDraft);
+  const setCurrent = useGame((s) => s.setCurrent);
   const [result, setResult] = useState<Result | null>(null);
   const id = challenge.id;
+  const done = !!save && isDone(save, id);
+  const needsIntro = !!save && !save.actIntros.includes(challenge.act) && !done;
 
   useEffect(() => {
     setCurrent(id);
@@ -64,9 +66,7 @@ function GameShell({ challenge }: { challenge: Challenge }) {
   const seed = save ? instanceSeed(save, id) : fixedChallengeSeed(id);
   const draft = save?.drafts[id];
   const hintsUsed = save?.hints[id] ?? 0;
-  const done = save ? isDone(save, id) : false;
   const scaffold = save?.scaffold.includes(id) ?? false;
-  const nextId = save ? nextChallenge(save)?.id : undefined;
 
   const onComplete = useCallback(
     (info?: CompleteInfo) => {
@@ -79,7 +79,9 @@ function GameShell({ challenge }: { challenge: Challenge }) {
   const saveDraft = useCallback((d: unknown) => setDraft(id, d), [setDraft, id]);
   const setScaffoldFor = useCallback((on: boolean) => setScaffold(id, on), [setScaffold, id]);
 
-  if (!save) return <Navigate to="/modes" replace />;
+  if (!save) return <Navigate to="/" replace />;
+  if (needsIntro) return <Navigate to={`/play/intro/${challenge.act}`} replace />;
+
   const av = availability(save, challenge);
   if (!av.available && !done) {
     return (
@@ -87,17 +89,20 @@ function GameShell({ challenge }: { challenge: Challenge }) {
         <h1>Locked</h1>
         <p className="notice notice--warn">{av.reason}</p>
         <Link className="btn" to="/play">
-          <ArrowLeft size={16} /> Back to the room
+          Challenge list
         </Link>
       </div>
     );
   }
+
+  const live = useGame.getState().save ?? save;
+  const nextPath = continuePath(live);
+  const next = nextChallenge(live);
   const canSkip = save.mode === 'workshop' && !done && challenge.id !== FINAL_CHALLENGE_ID;
 
   const afterComplete = () => {
     if (challenge.id === FINAL_CHALLENGE_ID) navigate('/play/escape');
-    else if (nextId) navigate(`/play/${nextId}`);
-    else navigate('/play');
+    else navigate(continuePath(useGame.getState().save!));
   };
 
   return (
@@ -113,7 +118,7 @@ function GameShell({ challenge }: { challenge: Challenge }) {
         canSkip
           ? () => {
               skipChallenge(id);
-              navigate('/play');
+              navigate(continuePath(useGame.getState().save!));
             }
           : undefined
       }
@@ -126,7 +131,14 @@ function GameShell({ challenge }: { challenge: Challenge }) {
             challenge={challenge}
             result={result}
             hintsUsed={hintsUsed}
-            nextTitle={nextId ? getChallenge(nextId)?.title : undefined}
+            nextTitle={next && !nextPath.includes('/intro/') ? next.title : undefined}
+            nextLabel={
+              nextPath.includes('/intro/')
+                ? 'Next: learn Act concepts'
+                : next
+                  ? `Next: ${next.title}`
+                  : 'Challenge list'
+            }
             isFinal={challenge.id === FINAL_CHALLENGE_ID}
             onNext={afterComplete}
             backTo="/play"
@@ -149,8 +161,6 @@ function GameShell({ challenge }: { challenge: Challenge }) {
     </Shell>
   );
 }
-
-/* ------------------------------------------------------------------ practice */
 
 function PracticeShell({ challenge }: { challenge: Challenge }) {
   const navigate = useNavigate();
@@ -198,6 +208,7 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
             hintsUsed={hints}
             practice
             nextTitle={nextPractice?.title}
+            nextLabel={nextPractice ? `Next: ${nextPractice.title}` : 'Practice menu'}
             backTo="/practice"
             onNext={() => {
               if (nextPractice) navigate(`/practice/${nextPractice.id}`);
@@ -221,8 +232,6 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
     </Shell>
   );
 }
-
-/* ------------------------------------------------------------------ shared shell */
 
 interface ShellProps {
   challenge: Challenge;
@@ -250,162 +259,107 @@ function Shell({
   completion,
   children,
 }: ShellProps) {
-  const [params] = useSearchParams();
-  const demo = params.get('demo') === '1';
-  const skipLesson = params.get('play') === '1' || done;
-  const [phase, setPhase] = useState<Phase>(() => (skipLesson ? 'play' : 'learn'));
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
-
-  useEffect(() => {
-    setPhase(skipLesson ? 'play' : 'learn');
-  }, [c.id, skipLesson]);
 
   return (
     <div className="page page--wide stack">
       <div className="row row--between">
         <Link className="btn btn--sm btn--ghost" to={backTo}>
-          <ArrowLeft size={16} /> {practice ? 'Practice menu' : 'Challenge list'}
+          <ArrowLeft size={16} /> {practice ? 'Practice' : 'All challenges'}
         </Link>
-        <div className="row">
-          <span className="chip chip--cyan">{TOPIC_LABEL[c.topic]}</span>
-          <span className="chip" aria-label={`Difficulty ${c.difficulty} of 5`}>
-            {'★'.repeat(c.difficulty)}
-            {'☆'.repeat(5 - c.difficulty)}
-          </span>
-          {c.bonus && <span className="chip chip--violet">bonus</span>}
-          {practice && <span className="chip chip--amber">practice: no points</span>}
-          {done && !practice && <span className="chip chip--green">completed</span>}
-        </div>
+        <span className="chip">{TOPIC_LABEL[c.topic]}</span>
       </div>
 
-      <header className="stack" style={{ gap: 6 }}>
-        <div className="challenge-title">
-          <span className="num">CHALLENGE {String(c.number).padStart(2, '0')}</span>
-          <h1 style={{ margin: 0, fontSize: 'clamp(1.5rem, 3.4vw, 2.2rem)' }}>{c.title}</h1>
-        </div>
+      <header className="stack" style={{ gap: 4 }}>
+        <p className="eyebrow">Challenge {String(c.number).padStart(2, '0')}</p>
+        <h1 style={{ margin: 0, fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>{c.title}</h1>
         <p className="muted" style={{ margin: 0 }}>
           {c.narrative}
         </p>
       </header>
 
-      <div className="phase-tabs" role="tablist" aria-label="Learn then try">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={phase === 'learn'}
-          className={`phase-tab${phase === 'learn' ? ' is-active' : ''}`}
-          onClick={() => setPhase('learn')}
-        >
-          <BookOpen size={16} /> 1. Learn the concept
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={phase === 'play'}
-          className={`phase-tab${phase === 'play' ? ' is-active' : ''}`}
-          onClick={() => setPhase('play')}
-        >
-          2. Try the puzzle
-        </button>
-      </div>
-
       {completion}
 
-      {phase === 'learn' ? (
-        <div className="panel panel--glow">
-          <LessonStep challenge={c} demo={demo} onStart={() => setPhase('play')} />
-        </div>
-      ) : (
-        <div className="challenge-layout">
-          <section className="panel workspace" aria-label="Workspace">
-            {children}
-          </section>
+      <div className="challenge-layout">
+        <section className="panel workspace" aria-label="Workspace">
+          {children}
+        </section>
 
-          <aside className="stack" aria-label="Challenge help">
-            <div className="panel stack">
-              <div className="panel-title">Objective</div>
-              <p className="objective" style={{ margin: 0 }}>
-                {c.objective}
-              </p>
-              <ul className="instructions">
-                {c.instructions.map((t, i) => (
-                  <li key={i}>{t}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="panel stack">
-              <div className="panel-title">
-                <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
-              </div>
-              {hints.slice(0, hintsUsed).map((h, i) => (
-                <div className="hint" key={i}>
-                  <b>HINT {i + 1}</b>
-                  <div>{h}</div>
-                </div>
+        <aside className="stack" aria-label="Help">
+          <div className="panel stack">
+            <div className="panel-title">Your goal</div>
+            <p className="objective" style={{ margin: 0 }}>
+              {c.objective}
+            </p>
+            <ul className="instructions">
+              {c.instructions.map((t, i) => (
+                <li key={i}>{t}</li>
               ))}
-              {hintsUsed < hints.length ? (
-                <button className="btn btn--sm" onClick={onHint}>
-                  Show hint {hintsUsed + 1}
-                </button>
-              ) : (
-                <p className="small muted" style={{ margin: 0 }}>
-                  No more hints.
-                </p>
-              )}
-            </div>
+            </ul>
+          </div>
 
-            <div className="panel stack">
-              <div className="panel-title">Options</div>
-              <div className="row">
-                <button className="btn btn--sm btn--ghost" onClick={() => setPhase('learn')}>
-                  <BookOpen size={14} /> Back to lesson
-                </button>
-                {confirmNew ? (
-                  <>
-                    <button
-                      className="btn btn--sm btn--danger"
-                      onClick={() => {
-                        setConfirmNew(false);
-                        onNewInstance();
-                      }}
-                    >
-                      Yes, reset
-                    </button>
-                    <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
-                      Cancel
-                    </button>
-                  </>
-                ) : (
-                  <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
-                    <RotateCcw size={14} /> Reset puzzle
-                  </button>
-                )}
-                {onSkip && (
-                  <button className="btn btn--sm btn--ghost" onClick={onSkip}>
-                    <SkipForward size={14} /> Skip
-                  </button>
-                )}
-              </div>
-              <p className="small muted" style={{ margin: 0 }}>
-                Reset clears your work. The puzzle stays the same.
-              </p>
+          <div className="panel stack">
+            <div className="panel-title">
+              <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
             </div>
-          </aside>
-        </div>
-      )}
+            {hints.slice(0, hintsUsed).map((h, i) => (
+              <div className="hint" key={i}>
+                <b>Hint {i + 1}</b>
+                <div>{h}</div>
+              </div>
+            ))}
+            {hintsUsed < hints.length ? (
+              <button className="btn btn--sm" onClick={onHint}>
+                Show hint {hintsUsed + 1}
+              </button>
+            ) : (
+              <p className="small muted" style={{ margin: 0 }}>
+                No more hints.
+              </p>
+            )}
+          </div>
+
+          <div className="row">
+            {confirmNew ? (
+              <>
+                <button
+                  className="btn btn--sm btn--danger"
+                  onClick={() => {
+                    setConfirmNew(false);
+                    onNewInstance();
+                  }}
+                >
+                  Reset now
+                </button>
+                <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
+                <RotateCcw size={14} /> Reset
+              </button>
+            )}
+            {onSkip && (
+              <button className="btn btn--sm btn--ghost" onClick={onSkip}>
+                <SkipForward size={14} /> Skip
+              </button>
+            )}
+          </div>
+          {done && !practice && <span className="chip chip--green">Completed</span>}
+        </aside>
+      </div>
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ completion */
 
 interface CompletionProps {
   challenge: Challenge;
   result: Result | null;
   hintsUsed: number;
   nextTitle?: string;
+  nextLabel?: string;
   isFinal?: boolean;
   practice?: boolean;
   backTo: string;
@@ -417,7 +371,7 @@ function Completion({
   challenge: c,
   result,
   hintsUsed,
-  nextTitle,
+  nextLabel,
   isFinal,
   practice,
   backTo,
@@ -429,53 +383,23 @@ function Completion({
     <section className="panel panel--glow stack fade-in" aria-live="polite" aria-label="Challenge complete">
       <div className="row row--between">
         <div className="panel-title" style={{ margin: 0, color: 'var(--green)' }}>
-          <Check size={16} /> {result ? 'System restored' : 'Completed earlier'}
+          <Check size={16} /> {result ? 'Nice work' : 'Already completed'}
         </div>
         {!practice && (
           <span className="chip chip--green">
-            {result && !result.first ? 'replay: no extra points' : `+${points} points`}
+            {result && !result.first ? 'replay' : `+${points} pts`}
           </span>
         )}
       </div>
       <p style={{ margin: 0 }}>{c.success}</p>
-      {c.milestone && result?.first && <p className="notice notice--info">{c.milestone}</p>}
-      {c.clue && result && (
-        <p className="notice" style={{ borderColor: 'var(--violet)' }}>
-          <strong>Clue recovered: {c.clue.title}.</strong> {c.clue.text}
-        </p>
-      )}
-      <div className="stack" style={{ gap: 6 }}>
-        <h3 style={{ margin: 0 }}>Why it works</h3>
-        <p style={{ margin: 0 }}>{c.explanation}</p>
-        <details>
-          <summary>Go deeper</summary>
-          <p style={{ marginTop: 8 }}>{c.deeper}</p>
-        </details>
-        <p className="small muted" style={{ margin: 0 }}>
-          <strong>In the real world:</strong> {c.realWorld}
-        </p>
-      </div>
+      <p style={{ margin: 0 }}>{c.explanation}</p>
       <div className="row">
-        {practice ? (
-          <>
-            <button className="btn btn--primary" onClick={onNext}>
-              {nextTitle ? `Next: ${nextTitle}` : 'Done'} <ArrowRight size={16} />
-            </button>
-            <Link className="btn btn--ghost" to={backTo}>
-              Practice menu
-            </Link>
-          </>
-        ) : (
-          <>
-            <button className="btn btn--primary" onClick={onNext}>
-              {isFinal ? 'Open the exit' : nextTitle ? `Next: ${nextTitle}` : 'Challenge list'}{' '}
-              <ArrowRight size={16} />
-            </button>
-            <Link className="btn btn--ghost" to={backTo}>
-              Challenge list
-            </Link>
-          </>
-        )}
+        <button className="btn btn--primary" onClick={onNext}>
+          {isFinal ? 'Open the exit' : nextLabel ?? 'Continue'} <ArrowRight size={16} />
+        </button>
+        <Link className="btn btn--ghost" to={backTo}>
+          {practice ? 'Practice menu' : 'All challenges'}
+        </Link>
       </div>
     </section>
   );

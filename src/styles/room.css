@@ -97,7 +97,7 @@
   filter: drop-shadow(0 0 6px var(--glow));
 }
 .room-scene .screen {
-  fill: #050a16;
+  fill: #f4f3ef;
   stroke: var(--line-2);
   stroke-width: 1.5;
 }
@@ -122,7 +122,7 @@
   filter: drop-shadow(0 0 4px var(--green));
 }
 .room-scene .slot {
-  fill: #050a16;
+  fill: #f4f3ef;
 }
 .room-scene .knob {
   fill: var(--c);
@@ -180,7 +180,7 @@
   fill: var(--green);
 }
 .room-scene .door {
-  fill: #0e1730;
+  fill: #ffffff;
   stroke: #2e3d66;
   stroke-width: 2;
 }
@@ -191,7 +191,7 @@
   fill: rgba(190, 255, 220, 0.9);
 }
 .room-scene .exit-text {
-  fill: #06301c;
+  fill: #e8f6ee;
   font: 800 40px var(--font-mono);
   letter-spacing: 0.2em;
 }

@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useGame } from '@/stores/gameStore';
 import { parseWorkshopQuery } from '@/services/workshopUrl';
 import { ROUTES } from '@/challenges';
-import { nextChallenge } from '@/stores/progress';
+import { continuePath } from '@/stores/progress';
 import { sanitizeNickname } from '@/stores/save';
 
 export default function Join() {
@@ -53,8 +53,7 @@ export default function Join() {
   const join = () => {
     startGame({ nickname: sanitizeNickname(nick) || 'Player', mode: 'workshop', workshop: cfg });
     const fresh = useGame.getState().save;
-    const next = fresh ? nextChallenge(fresh) : null;
-    navigate(next ? `/play/${next.id}` : '/play');
+    navigate(fresh ? continuePath(fresh) : '/play/intro/1');
   };
 
   return (
@@ -80,7 +79,7 @@ export default function Join() {
           <p>
             You already joined this workshop as <strong>{save.nickname}</strong>.
           </p>
-          <Link className="btn btn--primary" to="/play">
+          <Link className="btn btn--primary" to={continuePath(save)}>
             Continue
           </Link>
         </div>

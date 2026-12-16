@@ -52,6 +52,8 @@ export interface SaveData {
   createdAt: number;
   updatedAt: number;
   introSeen: boolean;
+  /** Act numbers whose concept intro has been completed (1–5). */
+  actIntros: number[];
   /** Imported saves are flagged as self-reported. */
   imported?: boolean;
   /** Final escape sequence has been viewed. */
@@ -77,6 +79,7 @@ export function newSave(init: { nickname: string; mode: Mode; workshop?: Worksho
     createdAt: now,
     updatedAt: now,
     introSeen: false,
+    actIntros: [],
   };
 }
 
@@ -160,6 +163,9 @@ export function parseSave(raw: unknown): SaveData | null {
     createdAt: num(raw.createdAt, 0, 8.64e15, Date.now()),
     updatedAt: num(raw.updatedAt, 0, 8.64e15, Date.now()),
     introSeen: raw.introSeen === true,
+    actIntros: Array.isArray(raw.actIntros)
+      ? raw.actIntros.filter((n): n is number => typeof n === 'number' && n >= 1 && n <= 5)
+      : [],
     imported: raw.imported === true,
     escapeViewed: raw.escapeViewed === true,
   };
