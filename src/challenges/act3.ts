@@ -254,7 +254,7 @@ export const ACT3: Challenge[] = [
     deeper: 'Each state represents a piece of information the machine remembers about the input so far.',
     realWorld:
       'Protocol designers check state machines carefully: a single wrong transition can be a security flaw.',
-    minutes: 5,
+    minutes: 2,
     prerequisites: ['c15'],
     workshop: true,
     bonus: false,

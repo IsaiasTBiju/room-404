@@ -279,6 +279,7 @@ function Shell({
           <span className="chip">{TOPIC_LABEL[c.topic]}</span>
         </div>
         <h1 className="challenge-goal">{c.objective}</h1>
+        {c.narrative && <p className="challenge-mission">{c.narrative}</p>}
         <p className="challenge-how-inline">
           {c.instructions.map((t, i) => (
             <span key={i}>
@@ -407,6 +408,11 @@ function Shell({
                 </span>
               )}
               <p style={{ margin: 0 }}>{c.success}</p>
+              {c.milestone && (
+                <p className="challenge-milestone" style={{ margin: 0 }}>
+                  {c.milestone}
+                </p>
+              )}
               <p className="muted" style={{ margin: 0 }}>
                 {c.explanation}
               </p>

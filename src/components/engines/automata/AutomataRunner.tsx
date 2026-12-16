@@ -78,7 +78,7 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
 
   const visited = useMemo(() => new Set(trace.active.flatMap((s) => [...s])), [trace]);
   const playedEnough =
-    presses.length >= 4 && new Set(run(m, presses).active.flatMap((s) => [...s])).size >= 2;
+    presses.length >= 3 && new Set(run(m, presses).active.flatMap((s) => [...s])).size >= 2;
 
   const pred = inst.predictions[round];
   useEffect(() => {
@@ -104,16 +104,20 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
       sfx.error();
       setMsg({
         kind: 'bad',
-        text: 'Not that state. Find the arrow labelled with the next input, starting from the highlighted state.',
+        text: 'Not that state. From the highlighted state, follow the arrow labelled with the next input.',
       });
     }
   };
 
   const acceptingNow = m.states.some((s) => s.accepting && active.has(s.id));
+  const rule = describeLanguage(inst.language);
 
   return (
-    <div className="stack">
-      <Stepper steps={['Play with it', 'Predict']} current={finished ? 2 : stage === 'play' ? 0 : 1} />
+    <div className="stack" style={{ gap: 8 }}>
+      <p className="challenge-mission" style={{ margin: 0 }}>
+        This machine accepts binary strings that <strong>{rule}</strong>.
+      </p>
+      <Stepper steps={['Play', 'Predict']} current={finished ? 2 : stage === 'play' ? 0 : 1} />
       <AutomatonEditor
         automaton={m}
         commit={() => undefined}
@@ -121,26 +125,27 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={active}
         lastEdges={last}
         verdict={null}
-        height={260}
+        height={168}
+        showTable={false}
       />
       {stage === 'play' ? (
-        <div className="stack">
+        <div className="stack" style={{ gap: 6 }}>
           <p style={{ margin: 0 }}>
-            Press the input buttons and watch the highlighted state move. The arrow with no source marks the
-            start; a double circle is an <strong>accepting</strong> state.
+            Press 0 or 1 and watch the highlighted state move. Start = arrow from nowhere. Accepting = double
+            circle.
           </p>
           <div className="row">
             <button
               className="btn btn--lg"
               onClick={() => setPresses((p) => p + '0')}
-              disabled={presses.length >= 20}
+              disabled={presses.length >= 12}
             >
               Press 0
             </button>
             <button
               className="btn btn--lg"
               onClick={() => setPresses((p) => p + '1')}
-              disabled={presses.length >= 20}
+              disabled={presses.length >= 12}
             >
               Press 1
             </button>
@@ -149,30 +154,30 @@ function Explore({ seed, onComplete }: RunnerProps<AutomataSpec>) {
             </button>
           </div>
           <p className="small" style={{ margin: 0 }} aria-live="polite">
-            Inputs so far: <span className="mono">{presses || '(none)'}</span>. Current state:{' '}
-            <strong className="mono">{[...active].join(', ')}</strong> {acceptingNow ? '(accepting)' : ''}.
-            States visited: {visited.size}.
+            Inputs: <span className="mono">{presses || '(none)'}</span> · state{' '}
+            <strong className="mono">{[...active].join(', ')}</strong>
+            {acceptingNow ? ' (accepting)' : ''} · visited {visited.size}
           </p>
           <div className="row">
             <button className="btn btn--primary" disabled={!playedEnough} onClick={() => setStage('predict')}>
-              I am ready to predict
+              Ready to predict
             </button>
             {!playedEnough && (
-              <span className="small muted">Press at least four inputs and visit two different states.</span>
+              <span className="small muted">Press at least three inputs and visit two states.</span>
             )}
           </div>
         </div>
       ) : (
-        <div className="stack">
+        <div className="stack" style={{ gap: 6 }}>
           {pred && !finished && (
             <>
               <p style={{ margin: 0 }}>
                 <strong>
                   Prediction {round + 1} of {inst.predictions.length}.
                 </strong>{' '}
-                The machine has read <span className="mono">{pred.prefix || '(nothing)'}</span> and is in{' '}
-                <strong className="mono">{[...active].join(', ')}</strong>. If you now press{' '}
-                <strong className="mono">{pred.symbol}</strong>, which state will be active?
+                After <span className="mono">{pred.prefix || '(nothing)'}</span> the machine is in{' '}
+                <strong className="mono">{[...active].join(', ')}</strong>. Press{' '}
+                <strong className="mono">{pred.symbol}</strong> — which state next?
               </p>
               <div className="option-row" role="group" aria-label="Choose the next state">
                 {m.states.map((s) => (
@@ -238,7 +243,8 @@ function Accept({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={sim.view.active}
         lastEdges={sim.view.lastEdges}
         verdict={sim.view.verdict}
-        height={260}
+        height={168}
+        showTable={false}
       />
       <SimPanel sim={sim} />
       <div className="row">
@@ -312,7 +318,8 @@ function Repair({ seed, draft, saveDraft, onComplete }: RunnerProps<AutomataSpec
         active={sim.view.active}
         lastEdges={sim.view.lastEdges}
         verdict={sim.view.verdict}
-        height={300}
+        height={200}
+        showTable={false}
       />
       <SimPanel sim={sim} />
       <div className="row">
@@ -439,7 +446,8 @@ function NfaTrace({ seed, onComplete }: RunnerProps<AutomataSpec>) {
         active={showSteps ? sim.view.active : picked}
         lastEdges={showSteps ? sim.view.lastEdges : undefined}
         verdict={null}
-        height={260}
+        height={168}
+        showTable={false}
       />
       <p style={{ margin: 0 }}>
         Input string:{' '}
@@ -598,7 +606,7 @@ function Build({ seed, draft, saveDraft, onComplete, scaffold, setScaffold, spec
         lastEdges={sim.view.lastEdges}
         verdict={sim.view.verdict}
         maxStates={Math.max(12, req.maxStates ?? 0, a.states.length)}
-        height={320}
+        height={220}
       />
       <div className="row small muted">
         <span>

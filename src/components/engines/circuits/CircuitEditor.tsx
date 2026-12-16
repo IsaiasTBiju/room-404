@@ -53,8 +53,8 @@ export interface CircuitEditorProps {
   height?: number;
 }
 
-const MIN_W = 760;
-const MIN_H = 380;
+const MIN_W = 480;
+const MIN_H = 220;
 const nodeSize = (n: CircuitNode) => portLayout(n.kind);
 
 function sigClass(s: Signal): string {

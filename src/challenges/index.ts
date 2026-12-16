@@ -52,8 +52,8 @@ export const WORKSHOP_EXPRESS: readonly string[] = [
   'c24',
   'c25',
   'c26',
+  'c29',
   'c31',
-  'c32',
   'c38',
   'c40',
 ];
@@ -63,17 +63,17 @@ export type RouteId = 'standard' | 'express' | 'full';
 export const ROUTES: Record<RouteId, { label: string; description: string; ids: readonly string[] }> = {
   standard: {
     label: 'Standard workshop',
-    description: 'Curated route of about 27 core challenges covering all topics. Designed for 40-45 minutes.',
+    description: 'One escape mission: curated quick repairs covering every topic. About 35–40 minutes.',
     ids: WORKSHOP_STANDARD,
   },
   express: {
     label: 'Express workshop',
-    description: 'A shorter route of about 23 challenges for 25-30 minute sessions.',
+    description: 'Shorter mission route for 25–30 minute sessions.',
     ids: WORKSHOP_EXPRESS,
   },
   full: {
     label: 'All core challenges',
-    description: 'All 40 core challenges for long sessions or advanced groups.',
+    description: 'All 40 core challenges, including harder labs, for long sessions.',
     ids: CORE_CHALLENGES.map((c) => c.id),
   },
 };

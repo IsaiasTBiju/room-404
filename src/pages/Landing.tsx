@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
-import { continuePath, completedCore, totalScore } from '@/stores/progress';
-import { CORE_CHALLENGES } from '@/challenges';
+import { continuePath, completedInRoute, routeIds, totalScore } from '@/stores/progress';
 import { sanitizeNickname } from '@/stores/save';
+import { randomId } from '@/utils/rng';
 
 export function Landing() {
   const save = useGame((s) => s.save);
@@ -19,7 +19,18 @@ export function Landing() {
       setConfirm(true);
       return;
     }
-    startGame({ nickname: sanitizeNickname(save?.nickname ?? '') || 'Player', mode: 'full' });
+    // Solo play uses the curated workshop route: one short coherent escape mission.
+    startGame({
+      nickname: sanitizeNickname(save?.nickname ?? '') || 'Player',
+      mode: 'workshop',
+      workshop: {
+        seed: randomId(6),
+        minutes: 40,
+        route: 'standard',
+        bonus: false,
+        extras: false,
+      },
+    });
     const fresh = useGame.getState().save;
     navigate(fresh ? continuePath(fresh) : '/play/intro/1');
   };
@@ -42,9 +53,8 @@ export function Landing() {
       <p className="landing-sub">Exit Not Found</p>
 
       <p className="prose-lead">
-        You wake up inside a computer that has crashed. The lights are out and the exit is locked. To escape,
-        you will learn how computers think — starting with simple logic gates — then use those ideas to repair
-        the system.
+        You wake inside a crashed computer. Restore power, chase memory fragments that spell a secret phrase,
+        unlock the exit — short repairs, one continuous mission.
       </p>
 
       <div className="landing-actions">
@@ -69,7 +79,8 @@ export function Landing() {
 
       {save && !confirm && (
         <p className="small muted">
-          {save.nickname}: {completedCore(save)}/{CORE_CHALLENGES.length} challenges · {totalScore(save)} points
+          {save.nickname}: {completedInRoute(save)}/{routeIds(save).length} challenges · {totalScore(save)}{' '}
+          points
         </p>
       )}
 

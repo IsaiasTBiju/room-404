@@ -31,9 +31,11 @@ export interface AutomatonEditorProps {
   showTable?: boolean;
 }
 
-const R = 27;
-const MIN_W = 760;
-const MIN_H = 340;
+const R = 24;
+const MIN_W_EDIT = 520;
+const MIN_H_EDIT = 240;
+const MIN_W_VIEW = 300;
+const MIN_H_VIEW = 140;
 
 function dirTo(a: Pt, b: Pt): Pt {
   const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -86,14 +88,16 @@ export function AutomatonEditor(props: AutomatonEditorProps) {
   };
   const groups = useMemo(() => groupEdges(a), [a]);
   const world = useMemo(() => {
-    let w = MIN_W;
-    let h = MIN_H;
+    const minW = readOnly ? MIN_W_VIEW : MIN_W_EDIT;
+    const minH = readOnly ? MIN_H_VIEW : MIN_H_EDIT;
+    let w = minW;
+    let h = minH;
     for (const s of a.states) {
-      w = Math.max(w, s.x + 110);
-      h = Math.max(h, s.y + 100);
+      w = Math.max(w, s.x + 72);
+      h = Math.max(h, s.y + 64);
     }
     return { w, h };
-  }, [a.states]);
+  }, [a.states, readOnly]);
 
   const toWorld = (e: { clientX: number; clientY: number }): Pt => {
     const ctm = svgRef.current?.getScreenCTM();

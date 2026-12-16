@@ -114,15 +114,44 @@ const BASIC_DEFS: MissingDef[] = [
   },
 ];
 
-const SEC_OPTS: GateType[] = ['AND', 'OR', 'XOR'];
+/** Easy compound missing-gate puzzles (≤3 inputs, ≤2 empty sockets). */
+const SEC_OPTS: GateType[] = ['AND', 'OR'];
 
 const SECURITY_DEFS: MissingDef[] = [
   {
-    title: 'Vault lock',
-    text: 'The vault opens when exactly one of two keycards (A or B) is used and the lockdown switch (C) is off.',
+    title: 'Beacon',
+    text: 'The beacon lights when switch A is ON and switch B is OFF.',
+    template: {
+      inputs: ['A', 'B'],
+      output: 'Beacon',
+      outSrc: 'g1',
+      gates: [
+        { id: 'n', in: ['B'], kind: 'NOT' },
+        { id: 'g1', in: ['A', 'n'], options: SEC_OPTS },
+      ],
+    },
+    fn: ([a, b]) => [a! && !b!],
+  },
+  {
+    title: 'Safety lamp',
+    text: 'The lamp turns on when sensor A is OFF or sensor B is ON.',
+    template: {
+      inputs: ['A', 'B'],
+      output: 'Lamp',
+      outSrc: 'g1',
+      gates: [
+        { id: 'n', in: ['A'], kind: 'NOT' },
+        { id: 'g1', in: ['n', 'B'], options: SEC_OPTS },
+      ],
+    },
+    fn: ([a, b]) => [!a! || b!],
+  },
+  {
+    title: 'Emergency override',
+    text: 'The override fires when button A or button B is pressed, and only while lock C is OFF.',
     template: {
       inputs: ['A', 'B', 'C'],
-      output: 'Vault',
+      output: 'Override',
       outSrc: 's2',
       gates: [
         { id: 'n', in: ['C'], kind: 'NOT' },
@@ -130,51 +159,7 @@ const SECURITY_DEFS: MissingDef[] = [
         { id: 's2', in: ['s1', 'n'], options: SEC_OPTS },
       ],
     },
-    fn: ([a, b, c]) => [a! !== b! && !c!],
-  },
-  {
-    title: 'Alarm panel',
-    text: 'The alarm sounds if both door sensors (A and B) trigger together, or if the panic button (C) is pressed.',
-    template: {
-      inputs: ['A', 'B', 'C'],
-      output: 'Alarm',
-      outSrc: 's2',
-      gates: [
-        { id: 's1', in: ['A', 'B'], options: SEC_OPTS },
-        { id: 's2', in: ['s1', 'C'], options: SEC_OPTS },
-      ],
-    },
-    fn: ([a, b, c]) => [(a! && b!) || c!],
-  },
-  {
-    title: 'Airlock',
-    text: 'The airlock opens if at least one inside button (A or B) is pressed and exactly one of the door sensors (C, D) is blocked.',
-    template: {
-      inputs: ['A', 'B', 'C', 'D'],
-      output: 'Airlock',
-      outSrc: 's3',
-      gates: [
-        { id: 's1', in: ['A', 'B'], options: SEC_OPTS },
-        { id: 's2', in: ['C', 'D'], options: SEC_OPTS },
-        { id: 's3', in: ['s1', 's2'], options: SEC_OPTS },
-      ],
-    },
-    fn: ([a, b, c, d]) => [(a! || b!) && c! !== d!],
-  },
-  {
-    title: 'Pump control',
-    text: 'The pump runs if the tank is not full (A is off) and the pump is enabled (B), or if the manual override (C) is on.',
-    template: {
-      inputs: ['A', 'B', 'C'],
-      output: 'Pump',
-      outSrc: 's2',
-      gates: [
-        { id: 'n', in: ['A'], kind: 'NOT' },
-        { id: 's1', in: ['n', 'B'], options: SEC_OPTS },
-        { id: 's2', in: ['s1', 'C'], options: SEC_OPTS },
-      ],
-    },
-    fn: ([a, b, c]) => [(!a! && b!) || c!],
+    fn: ([a, b, c]) => [(a! || b!) && !c!],
   },
 ];
 
@@ -371,11 +356,11 @@ export type BuildKind =
   | 'fullAdder'
   | 'optimise';
 
+/** Two-input only — free-build with three inputs was too slow for a classroom demo. */
 const TWO_GATE_DEFS: { text: string; fn: CircuitRequirement['fn'] }[] = [
   { text: 'The beacon lights when A is on and B is off.', fn: ([a, b]) => [a! && !b!] },
-  { text: 'The beacon lights when A and B are on, or when C is on.', fn: ([a, b, c]) => [(a! && b!) || c!] },
-  { text: 'The beacon lights when A or B is on, and C is on.', fn: ([a, b, c]) => [(a! || b!) && c!] },
   { text: 'The beacon lights when A is off or B is on.', fn: ([a, b]) => [!a! || b!] },
+  { text: 'The beacon lights when A and B are different.', fn: ([a, b]) => [a! !== b!] },
 ];
 
 const OPTIMISE_DEFS: { name: string; par: number; template: CircuitTemplate }[] = [

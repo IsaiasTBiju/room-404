@@ -119,11 +119,10 @@ describe('challenge definitions', () => {
     const topics = new Set(chosen.map((c) => c.topic));
     expect(topics.size).toBe(6);
     const has = (id: string) => WORKSHOP_STANDARD.includes(id);
-    // construction: circuit, DFA, NFA
+    // construction: guided circuit sockets + DFA; NFA build (c32) is an optional lab
     expect(has('c25') || has('c26')).toBe(true);
     expect(has('c31')).toBe(true);
-    expect(has('c32')).toBe(true);
-    expect(has('c24') && has('c14')).toBe(true); // DFA + NFA simulation
+    expect(has('c24') && has('c14')).toBe(true); // DFA explore + NFA simulation
     expect(has('c04') && has('c05') && has('c08')).toBe(true);
     expect(has('c06') && has('c13') && has('c29') && has('c38')).toBe(true);
     expect(has('c40')).toBe(true);
@@ -368,7 +367,7 @@ describe('automata challenges', () => {
       switch (spec.kind) {
         case 'explore': {
           const e = generateExplore(s);
-          expect(e.predictions).toHaveLength(3);
+          expect(e.predictions).toHaveLength(2);
           let some = false;
           for (const w of stringsUpTo(5)) if (accepts(e.machine, w)) some = true;
           expect(some).toBe(true);

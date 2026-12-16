@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 test('landing → concepts → first challenge', async ({ page }) => {
   await page.goto('./#/');
   await expect(page.getByRole('heading', { name: /ROOM/i })).toBeVisible();
-  await expect(page.getByText(/You wake up inside a computer/i)).toBeVisible();
+  await expect(page.getByText(/crashed computer/i)).toBeVisible();
   await page.getByRole('button', { name: /Play the game/i }).click();
 
   await expect(page.getByText(/Act 1 of 5/i)).toBeVisible();
-  await expect(page.getByRole('heading', { name: /What is a logic gate/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Your mission/i })).toBeVisible();
 
   const next = page.getByRole('button', { name: /Next idea/i });
   while (await next.isVisible().catch(() => false)) {

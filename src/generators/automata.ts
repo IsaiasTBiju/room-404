@@ -12,19 +12,16 @@ import { compareLanguages, dropDeadState, minimize } from '@/engines/automata/op
 import { accepts, run } from '@/engines/automata/simulate';
 import { Rng } from '@/utils/rng';
 
-/** Minimal DFA for a language, laid out for display. Optionally drops the dead state. */
+/** Minimal DFA for a language, laid out compactly for one-screen demos. */
 export function displayDfa(spec: LanguageSpec, dropDead = true): Automaton {
   const m = minimize(languageToAutomaton(spec))!;
-  return autoLayout(dropDead ? dropDeadState(m) : m);
+  return autoLayout(dropDead ? dropDeadState(m) : m, 110, 85, 48, 55);
 }
 
 // -------------------------------------------------------------- explore (c14)
 
-const EXPLORE_POOL: LanguageSpec[] = [
-  { kind: 'endsWith', suffixes: ['1'] },
-  { kind: 'contains', sub: '11' },
-  { kind: 'endsWith', suffixes: ['10'] },
-];
+/** One clear language so predictions are unambiguous for a quick classroom demo. */
+const EXPLORE_LANGUAGE: LanguageSpec = { kind: 'endsWith', suffixes: ['1'] };
 
 export interface ExploreInstance {
   machine: Automaton;
@@ -33,27 +30,23 @@ export interface ExploreInstance {
   predictions: { prefix: string; symbol: Sym }[];
 }
 
-export function generateExplore(seed: string): ExploreInstance {
-  const rng = new Rng(seed);
-  const language = rng.pick(EXPLORE_POOL);
-  const machine = displayDfa(language, false);
-  const predictions: { prefix: string; symbol: Sym }[] = [];
-  for (let i = 0; i < 3; i++) {
-    const len = rng.int(0, 2) + i;
-    let prefix = '';
-    for (let k = 0; k < len; k++) prefix += rng.pick(['0', '1']);
-    predictions.push({ prefix, symbol: rng.pick(['0', '1']) as Sym });
-  }
+export function generateExplore(_seed: string): ExploreInstance {
+  const language = EXPLORE_LANGUAGE;
+  const machine = displayDfa(language, true);
+  // Two clear state-changing predictions (empty→1 and 1→0).
+  const predictions: { prefix: string; symbol: Sym }[] = [
+    { prefix: '', symbol: '1' },
+    { prefix: '1', symbol: '0' },
+  ];
   return { machine, language, predictions };
 }
 
 // -------------------------------------------------------------- accept (c15)
 
 const ACCEPT_POOL: LanguageSpec[] = [
-  { kind: 'endsWith', suffixes: ['01'] },
-  { kind: 'contains', sub: '11' },
-  { kind: 'startsWith', prefix: '10' },
-  { kind: 'count', symbol: '1', mod: 3, rem: 2 },
+  { kind: 'endsWith', suffixes: ['1'] },
+  { kind: 'startsWith', prefix: '1' },
+  { kind: 'endsWith', suffixes: ['0'] },
 ];
 
 export interface AcceptInstance {
@@ -69,11 +62,9 @@ export function generateAccept(seed: string): AcceptInstance {
 // -------------------------------------------------------------- repair (c23)
 
 const REPAIR_POOL: LanguageSpec[] = [
-  { kind: 'endsWith', suffixes: ['01'] },
-  { kind: 'endsWith', suffixes: ['10'] },
-  { kind: 'contains', sub: '11' },
-  { kind: 'contains', sub: '00' },
-  { kind: 'count', symbol: '0', mod: 2, rem: 1 },
+  { kind: 'endsWith', suffixes: ['1'] },
+  { kind: 'endsWith', suffixes: ['0'] },
+  { kind: 'startsWith', prefix: '1' },
 ];
 
 export interface RepairInstance {
@@ -90,19 +81,17 @@ export function generateRepair(seed: string): RepairInstance {
     const good = minimize(languageToAutomaton(language))!;
     const broken = cloneAutomaton(good);
     broken.states.forEach((s) => (s.locked = true));
-    const edits = rng.int(1, 2);
-    for (let e = 0; e < edits; e++) {
-      const t = rng.pick(broken.transitions) as ATransition;
-      if (rng.chance(0.5)) {
-        broken.transitions = broken.transitions.filter((x) => x.id !== t.id); // missing transition
-      } else {
-        const others = broken.states.filter((s) => s.id !== t.to);
-        t.to = rng.pick(others).id; // wrong destination
-      }
+    // One clear bug only — quick to spot in a demo.
+    const t = rng.pick(broken.transitions) as ATransition;
+    if (rng.chance(0.5)) {
+      broken.transitions = broken.transitions.filter((x) => x.id !== t.id);
+    } else {
+      const others = broken.states.filter((s) => s.id !== t.to);
+      t.to = rng.pick(others).id;
     }
     if (compareLanguages(broken, good).status !== 'different') continue;
-    const examples = pickExamples(language, rng, 5);
-    return { language, broken: autoLayout(broken), examples };
+    const examples = pickExamples(language, rng, 4);
+    return { language, broken: autoLayout(broken, 110, 85, 48, 55), examples };
   }
   throw new Error('Repair generation failed');
 }
