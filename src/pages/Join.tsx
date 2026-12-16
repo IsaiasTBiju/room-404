@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useGame } from '@/stores/gameStore';
 import { parseWorkshopQuery } from '@/services/workshopUrl';
 import { ROUTES } from '@/challenges';
+import { nextChallenge } from '@/stores/progress';
 import { sanitizeNickname } from '@/stores/save';
 
 export default function Join() {
@@ -51,7 +52,9 @@ export default function Join() {
   const route = ROUTES[cfg.route];
   const join = () => {
     startGame({ nickname: sanitizeNickname(nick) || 'Player', mode: 'workshop', workshop: cfg });
-    navigate('/play');
+    const fresh = useGame.getState().save;
+    const next = fresh ? nextChallenge(fresh) : null;
+    navigate(next ? `/play/${next.id}` : '/play');
   };
 
   return (

@@ -214,6 +214,120 @@
   justify-content: center;
   padding: 14px 8px;
 }
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.phase-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font: 700 0.85rem var(--font-mono);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.phase-tab.is-active {
+  color: var(--cyan);
+  border-color: var(--cyan-dim);
+  box-shadow: var(--glow-cyan);
+}
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+}
+.lesson--demo .lesson-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.lesson--demo .lesson-points {
+  font-size: 1.15rem;
+}
+.lesson-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+}
+.lesson-points {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lesson-example {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+}
+.lesson-example p {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.lesson-tip {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+.gate-rule {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgba(43, 227, 255, 0.35);
+  border-radius: var(--radius);
+  background: rgba(43, 227, 255, 0.06);
+}
+.gate-rule strong {
+  color: var(--cyan);
+  font-size: 1.1rem;
+}
+.explore-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.explore-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 110px;
+}
+.explore-col--gate {
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.explore-arrow {
+  font: 700 1.6rem var(--font-mono);
+  color: var(--cyan-dim);
+  padding: 0 4px;
+}
+@media (max-width: 640px) {
+  .explore-arrow {
+    width: 100%;
+    text-align: center;
+    transform: rotate(90deg);
+  }
+}
 .mystery-gate {
   min-width: 150px;
   min-height: 110px;

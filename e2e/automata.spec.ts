@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('automaton editor', () => {
   test('builds the ends-with-1 DFA using the transition table and verifies it', async ({ page }) => {
-    await page.goto('./#/practice/c31');
+    await page.goto('./#/practice/c31?play=1');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Build a DFA');
     await page.getByRole('button', { name: 'State', exact: true }).click();
     await page.getByRole('button', { name: 'State', exact: true }).click();
@@ -20,7 +20,7 @@ test.describe('automaton editor', () => {
   });
 
   test('rejects a wrong machine with a counterexample', async ({ page }) => {
-    await page.goto('./#/practice/c31');
+    await page.goto('./#/practice/c31?play=1');
     await page.getByRole('button', { name: 'State', exact: true }).click();
     await page.getByRole('button', { name: 'Check my machine' }).click();
     await expect(
@@ -30,7 +30,7 @@ test.describe('automaton editor', () => {
   });
 
   test('draws an arrow by dragging between states', async ({ page }) => {
-    await page.goto('./#/practice/c31');
+    await page.goto('./#/practice/c31?play=1');
     await page.getByRole('button', { name: 'State', exact: true }).click();
     await page.getByRole('button', { name: 'State', exact: true }).click();
     const q1 = page.getByRole('button', { name: /^State q1/ });

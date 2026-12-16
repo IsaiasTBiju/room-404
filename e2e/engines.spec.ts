@@ -7,7 +7,7 @@ import { DIGITS } from '../src/engines/pixels/glyphs';
  */
 
 async function open(page: Page, id: string) {
-  await page.goto(`./#/practice/${id}`);
+  await page.goto(`./#/practice/${id}?play=1`);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByText('loading subsystem')).toHaveCount(0);
 }

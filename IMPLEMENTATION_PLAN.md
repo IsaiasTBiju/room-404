@@ -60,6 +60,12 @@ Living progress log for ROOM 404. Read this first when resuming in a new context
 - Local facilitator leaderboard is recreational / self-reported only (by design).
 - GitHub Actions emit Node 20 deprecation warnings from upstream action runtimes (non-blocking).
 
+### Simplification + teach-first pass (2026-12-16)
+- Fixed puzzles: every challenge uses seed `fixed|<id>` — same content for every player, reset does not re-roll.
+- Linear play: start/join jumps to the next challenge; big Continue CTA; practice advances to next id.
+- Logic explore redesigned: named gate + plain-English rule, switches → gate → light, one-screen goal.
+- Concept-first: every challenge opens on Learn (lesson card) then Try; `?demo=1` enlarges lesson for projector; `?play=1` skips to puzzle.
+
 ## Next steps
 - Optional polish from classroom playtests (pacing, copy, mobile editor ergonomics).
 - Keep repository private if answer inspection by students is a concern (see SECURITY.md).

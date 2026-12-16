@@ -12,16 +12,17 @@ Suggested length: **40–45 minutes** (configurable on the Facilitator dashboard
 
 ## Opening (~3 minutes)
 
-- Introduce ROOM 404: restore the machine by solving computing puzzles.
-- Students scan the QR, enter a nickname and enter the room.
-- Emphasise: hints exist, experimentation is encouraged, scores are for fun.
+- Introduce ROOM 404: restore the machine by learning ideas, then trying them.
+- Students scan the QR, enter a nickname and start challenge 1.
+- Emphasise: each challenge opens on a **lesson**, then a **fixed puzzle**; hints exist; scores are for fun.
 
 ## Gameplay (~remaining time minus 5 minutes)
 
-- Circulate. Point struggling students to Hint 1–3 and Practice / sandboxes if needed.
+- **Demo pattern:** open a challenge on the projector (add `?demo=1` for larger lesson text) → teach the concept → “Start the puzzle” → solve once with the class → let students continue.
+- Circulate. Point struggling students back to the Learn tab or Hint 1–3.
 - Faster students can attempt extras/bonus when enabled.
-- Use projector theme cards to narrate milestones (logic → binary → search → graphs → automata → construction).
-- Remember: timers on student devices are **not** live-synced with the projector. A shared start time in the URL only approximates alignment.
+- Use projector theme cards for milestones (logic → binary → search → graphs → automata → construction).
+- Timers on student devices are **not** live-synced with the projector.
 
 ## Closing (~5 minutes)
 

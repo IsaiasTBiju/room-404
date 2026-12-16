@@ -1,14 +1,23 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, BookOpen, Check, Lightbulb, RotateCcw, SkipForward } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
-import { FINAL_CHALLENGE_ID, getChallenge } from '@/challenges';
+import { ALL_CHALLENGES, FINAL_CHALLENGE_ID, getChallenge } from '@/challenges';
 import { TOPIC_LABEL, type Challenge } from '@/types/challenge';
-import { availability, instanceSeed, isDone, nextChallenge, pointsFor } from '@/stores/progress';
+import {
+  availability,
+  fixedChallengeSeed,
+  instanceSeed,
+  isDone,
+  nextChallenge,
+  pointsFor,
+} from '@/stores/progress';
 import { Runner } from '@/components/game/Runner';
+import { LessonStep } from '@/components/game/LessonStep';
 import type { CompleteInfo } from '@/components/game/runnerTypes';
-import { randomId } from '@/utils/rng';
 import { sfx } from '@/services/audio';
+
+type Phase = 'learn' | 'play';
 
 interface Props {
   practice?: boolean;
@@ -52,13 +61,12 @@ function GameShell({ challenge }: { challenge: Challenge }) {
     return () => useGame.getState().setCurrent(null);
   }, [id, setCurrent]);
 
-  const attempt = save?.attempts[id] ?? 0;
-  const seed = save ? instanceSeed(save, id) : '';
+  const seed = save ? instanceSeed(save, id) : fixedChallengeSeed(id);
   const draft = save?.drafts[id];
   const hintsUsed = save?.hints[id] ?? 0;
   const done = save ? isDone(save, id) : false;
   const scaffold = save?.scaffold.includes(id) ?? false;
-  const nextId = result && save ? nextChallenge(save)?.id : undefined;
+  const nextId = save ? nextChallenge(save)?.id : undefined;
 
   const onComplete = useCallback(
     (info?: CompleteInfo) => {
@@ -128,7 +136,7 @@ function GameShell({ challenge }: { challenge: Challenge }) {
       }
     >
       <Runner
-        key={`${id}:${attempt}`}
+        key={id}
         challenge={challenge}
         seed={seed}
         draft={draft}
@@ -145,23 +153,27 @@ function GameShell({ challenge }: { challenge: Challenge }) {
 /* ------------------------------------------------------------------ practice */
 
 function PracticeShell({ challenge }: { challenge: Challenge }) {
+  const navigate = useNavigate();
   const id = challenge.id;
-  const [attempt, setAttempt] = useState(0);
-  const [base] = useState(() => randomId(8));
+  const [resetKey, setResetKey] = useState(0);
   const [hints, setHints] = useState(0);
   const [scaffold, setScaffold] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
-  const seed = useMemo(() => `${base}.${id}.${attempt}`, [base, id, attempt]);
+  const seed = fixedChallengeSeed(id);
   const noop = useCallback(() => undefined, []);
   const onComplete = useCallback((info?: CompleteInfo) => {
     sfx.success();
     setResult({ points: 0, first: false, clue: info?.clue });
   }, []);
+  const nextPractice = useMemo(() => {
+    const i = ALL_CHALLENGES.findIndex((c) => c.id === id);
+    return i >= 0 && i + 1 < ALL_CHALLENGES.length ? ALL_CHALLENGES[i + 1] : null;
+  }, [id]);
 
   useEffect(() => {
     setHints(0);
     setResult(null);
-    setAttempt(0);
+    setResetKey(0);
   }, [id]);
 
   return (
@@ -172,7 +184,7 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
       onNewInstance={() => {
         setResult(null);
         setHints(0);
-        setAttempt((a) => a + 1);
+        setResetKey((k) => k + 1);
       }}
       backTo="/practice"
       practice
@@ -185,14 +197,18 @@ function PracticeShell({ challenge }: { challenge: Challenge }) {
             result={result}
             hintsUsed={hints}
             practice
+            nextTitle={nextPractice?.title}
             backTo="/practice"
-            onNext={() => setResult(null)}
+            onNext={() => {
+              if (nextPractice) navigate(`/practice/${nextPractice.id}`);
+              else setResult(null);
+            }}
           />
         ) : null
       }
     >
       <Runner
-        key={`${id}:${attempt}`}
+        key={`${id}:${resetKey}`}
         challenge={challenge}
         seed={seed}
         draft={undefined}
@@ -234,13 +250,22 @@ function Shell({
   completion,
   children,
 }: ShellProps) {
+  const [params] = useSearchParams();
+  const demo = params.get('demo') === '1';
+  const skipLesson = params.get('play') === '1' || done;
+  const [phase, setPhase] = useState<Phase>(() => (skipLesson ? 'play' : 'learn'));
   const hints = c.hints.filter((h): h is string => !!h);
   const [confirmNew, setConfirmNew] = useState(false);
+
+  useEffect(() => {
+    setPhase(skipLesson ? 'play' : 'learn');
+  }, [c.id, skipLesson]);
+
   return (
     <div className="page page--wide stack">
       <div className="row row--between">
         <Link className="btn btn--sm btn--ghost" to={backTo}>
-          <ArrowLeft size={16} /> {practice ? 'Practice menu' : 'Back to the room'}
+          <ArrowLeft size={16} /> {practice ? 'Practice menu' : 'Challenge list'}
         </Link>
         <div className="row">
           <span className="chip chip--cyan">{TOPIC_LABEL[c.topic]}</span>
@@ -264,90 +289,112 @@ function Shell({
         </p>
       </header>
 
+      <div className="phase-tabs" role="tablist" aria-label="Learn then try">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={phase === 'learn'}
+          className={`phase-tab${phase === 'learn' ? ' is-active' : ''}`}
+          onClick={() => setPhase('learn')}
+        >
+          <BookOpen size={16} /> 1. Learn the concept
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={phase === 'play'}
+          className={`phase-tab${phase === 'play' ? ' is-active' : ''}`}
+          onClick={() => setPhase('play')}
+        >
+          2. Try the puzzle
+        </button>
+      </div>
+
       {completion}
 
-      <div className="challenge-layout">
-        <section className="panel workspace" aria-label="Workspace">
-          {children}
-        </section>
+      {phase === 'learn' ? (
+        <div className="panel panel--glow">
+          <LessonStep challenge={c} demo={demo} onStart={() => setPhase('play')} />
+        </div>
+      ) : (
+        <div className="challenge-layout">
+          <section className="panel workspace" aria-label="Workspace">
+            {children}
+          </section>
 
-        <aside className="stack" aria-label="Challenge help">
-          <div className="panel stack">
-            <div className="panel-title">Objective</div>
-            <p className="objective" style={{ margin: 0 }}>
-              {c.objective}
-            </p>
-            <ul className="instructions">
-              {c.instructions.map((t, i) => (
-                <li key={i}>{t}</li>
-              ))}
-            </ul>
-            <p className="small muted" style={{ margin: 0 }}>
-              <strong>You will learn:</strong> {c.learningObjective}
-            </p>
-          </div>
-
-          <div className="panel stack">
-            <div className="panel-title">
-              <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
+          <aside className="stack" aria-label="Challenge help">
+            <div className="panel stack">
+              <div className="panel-title">Objective</div>
+              <p className="objective" style={{ margin: 0 }}>
+                {c.objective}
+              </p>
+              <ul className="instructions">
+                {c.instructions.map((t, i) => (
+                  <li key={i}>{t}</li>
+                ))}
+              </ul>
             </div>
-            {hints.slice(0, hintsUsed).map((h, i) => (
-              <div className="hint" key={i}>
-                <b>HINT {i + 1}</b>
-                <div>{h}</div>
+
+            <div className="panel stack">
+              <div className="panel-title">
+                <Lightbulb size={14} /> Hints ({hintsUsed}/{hints.length})
               </div>
-            ))}
-            {hintsUsed < hints.length ? (
-              <button className="btn btn--sm" onClick={onHint}>
-                Show hint {hintsUsed + 1}
-              </button>
-            ) : (
-              <p className="small muted" style={{ margin: 0 }}>
-                No more hints. Try the workspace feedback and the instructions.
-              </p>
-            )}
-            {!practice && (
-              <p className="small muted" style={{ margin: 0 }}>
-                Hints are free to use. Solving without them earns a few extra points.
-              </p>
-            )}
-          </div>
-
-          <div className="panel stack">
-            <div className="panel-title">Options</div>
-            <div className="row">
-              {confirmNew ? (
-                <>
-                  <button
-                    className="btn btn--sm btn--danger"
-                    onClick={() => {
-                      setConfirmNew(false);
-                      onNewInstance();
-                    }}
-                  >
-                    Yes, start over
-                  </button>
-                  <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
-                    Cancel
-                  </button>
-                </>
+              {hints.slice(0, hintsUsed).map((h, i) => (
+                <div className="hint" key={i}>
+                  <b>HINT {i + 1}</b>
+                  <div>{h}</div>
+                </div>
+              ))}
+              {hintsUsed < hints.length ? (
+                <button className="btn btn--sm" onClick={onHint}>
+                  Show hint {hintsUsed + 1}
+                </button>
               ) : (
-                <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
-                  <RotateCcw size={14} /> New version / reset
-                </button>
-              )}
-              {onSkip && (
-                <button className="btn btn--sm btn--ghost" onClick={onSkip}>
-                  <SkipForward size={14} /> Skip for now
-                </button>
+                <p className="small muted" style={{ margin: 0 }}>
+                  No more hints.
+                </p>
               )}
             </div>
-            <p className="small muted" style={{ margin: 0 }}>
-              A reset gives a freshly generated puzzle and clears your workspace.
-            </p>
-          </div>
-        </aside>
-      </div>
+
+            <div className="panel stack">
+              <div className="panel-title">Options</div>
+              <div className="row">
+                <button className="btn btn--sm btn--ghost" onClick={() => setPhase('learn')}>
+                  <BookOpen size={14} /> Back to lesson
+                </button>
+                {confirmNew ? (
+                  <>
+                    <button
+                      className="btn btn--sm btn--danger"
+                      onClick={() => {
+                        setConfirmNew(false);
+                        onNewInstance();
+                      }}
+                    >
+                      Yes, reset
+                    </button>
+                    <button className="btn btn--sm btn--ghost" onClick={() => setConfirmNew(false)}>
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <button className="btn btn--sm" onClick={() => setConfirmNew(true)}>
+                    <RotateCcw size={14} /> Reset puzzle
+                  </button>
+                )}
+                {onSkip && (
+                  <button className="btn btn--sm btn--ghost" onClick={onSkip}>
+                    <SkipForward size={14} /> Skip
+                  </button>
+                )}
+              </div>
+              <p className="small muted" style={{ margin: 0 }}>
+                Reset clears your work. The puzzle stays the same.
+              </p>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
@@ -411,21 +458,21 @@ function Completion({
       <div className="row">
         {practice ? (
           <>
-            <Link className="btn btn--primary" to={backTo}>
-              Back to practice
-            </Link>
-            <button className="btn btn--ghost" onClick={onNext}>
-              Keep this workspace
+            <button className="btn btn--primary" onClick={onNext}>
+              {nextTitle ? `Next: ${nextTitle}` : 'Done'} <ArrowRight size={16} />
             </button>
+            <Link className="btn btn--ghost" to={backTo}>
+              Practice menu
+            </Link>
           </>
         ) : (
           <>
             <button className="btn btn--primary" onClick={onNext}>
-              {isFinal ? 'Open the exit' : nextTitle ? `Next: ${nextTitle}` : 'Back to the room'}{' '}
+              {isFinal ? 'Open the exit' : nextTitle ? `Next: ${nextTitle}` : 'Challenge list'}{' '}
               <ArrowRight size={16} />
             </button>
             <Link className="btn btn--ghost" to={backTo}>
-              Back to the room
+              Challenge list
             </Link>
           </>
         )}

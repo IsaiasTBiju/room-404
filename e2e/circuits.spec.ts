@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('circuit editor', () => {
   test('builds NOT from NAND by clicking ports, and tests it', async ({ page }) => {
-    await page.goto('./#/practice/c27');
+    await page.goto('./#/practice/c27?play=1');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Restricted Toolbox');
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     await page.getByRole('button', { name: 'Switch A output' }).click();
@@ -17,7 +17,7 @@ test.describe('circuit editor', () => {
   });
 
   test('reports a counterexample for an incomplete circuit', async ({ page }) => {
-    await page.goto('./#/practice/c27');
+    await page.goto('./#/practice/c27?play=1');
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     await page.getByRole('button', { name: 'Test the circuit' }).click();
     await expect(
@@ -30,7 +30,7 @@ test.describe('circuit editor', () => {
   });
 
   test('drag wiring works with the pointer', async ({ page }) => {
-    await page.goto('./#/practice/c27');
+    await page.goto('./#/practice/c27?play=1');
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     const from = page.getByRole('button', { name: 'Switch A output' });
     const to = page.getByRole('button', { name: 'NAND gate input 1' });
@@ -45,7 +45,7 @@ test.describe('circuit editor', () => {
   });
 
   test('undo removes the last change', async ({ page }) => {
-    await page.goto('./#/practice/c27');
+    await page.goto('./#/practice/c27?play=1');
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     await expect(page.getByRole('group', { name: /NAND gate/ })).toHaveCount(1);
     await page.getByRole('button', { name: 'Undo' }).click();

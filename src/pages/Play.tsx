@@ -82,15 +82,37 @@ export default function Play() {
             screen reads <span className="mono">Error 404: Exit not found</span>.
           </p>
           <p>
-            Click an object in the room to restore it. Every system is repaired by solving a computing puzzle:
-            logic gates, binary, pixels, searching, graphs and state machines. Hints are available if you get
-            stuck, and nothing here is graded.
+            Work through the challenges in order. Each one teaches a computing idea — logic gates, binary,
+            pixels, searching, graphs and state machines. Hints are available; nothing is graded.
           </p>
-          <button className="btn btn--primary" onClick={markIntroSeen} autoFocus>
-            Enter the room
+          <button
+            className="btn btn--primary"
+            onClick={() => {
+              markIntroSeen();
+            }}
+            autoFocus
+          >
+            Got it
           </button>
         </div>
       </Dialog>
+
+      {next && (
+        <div className="panel panel--glow row" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <div>
+            <div className="panel-title">Up next</div>
+            <p style={{ margin: 0 }}>
+              Challenge {String(next.number).padStart(2, '0')}: <strong>{next.title}</strong>
+            </p>
+            <p className="small muted" style={{ margin: 0 }}>
+              {TOPIC_LABEL[next.topic]} · fixed puzzle · same every time
+            </p>
+          </div>
+          <Link className="btn btn--primary btn--lg" to={`/play/${next.id}`}>
+            Continue <ChevronRight size={18} />
+          </Link>
+        </div>
+      )}
 
       <div className="grid-main">
         <div className="stack">

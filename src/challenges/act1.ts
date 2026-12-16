@@ -11,17 +11,17 @@ export const ACT1: Challenge[] = [
     difficulty: 1,
     narrative:
       'The lights are dead. A small relay controls the emergency power, but it will not switch on by itself.',
-    objective: 'Play with the two switches, then turn the power light ON.',
-    learningObjective: 'Discover that an AND gate outputs 1 only when both inputs are 1.',
+    objective: 'Turn Emergency power ON using the two switches.',
+    learningObjective: 'An AND gate outputs 1 only when both inputs are 1.',
     instructions: [
-      'Click a switch to flip it between 0 (off) and 1 (on).',
-      'Try every combination. The table records what you have seen.',
-      'Then make the power light glow.',
+      'Read the rule at the top: AND needs both switches ON.',
+      'Tap Switch A and Switch B to flip them between 0 and 1.',
+      'When the light shows 1, press “Lock it in”.',
     ],
     hints: [
-      'Look at the table. Which rows make the light glow?',
-      'The light only glows in one row of the table. What are the switches doing in that row?',
-      'Switch both inputs on at the same time.',
+      'AND means both. One switch alone is not enough.',
+      'Look at the truth table as you try combinations — the glowing row is the one you want.',
+      'Set both Switch A and Switch B to 1.',
     ],
     success: 'Emergency power restored. A hum fills the room.',
     explanation:
@@ -54,17 +54,17 @@ export const ACT1: Challenge[] = [
     difficulty: 1,
     narrative:
       'A backup generator can run from solar panels or from a battery. It needs at least one of them.',
-    objective: 'Try the combinations, then start the generator.',
-    learningObjective: 'Discover that an OR gate outputs 1 when at least one input is 1.',
+    objective: 'Turn the Backup generator ON.',
+    learningObjective: 'An OR gate outputs 1 when at least one input is 1.',
     instructions: [
-      'Flip the two power sources and watch the generator light.',
-      'Fill in every row of the table by experimenting.',
-      'Then start the generator.',
+      'Read the OR rule: at least one switch ON is enough.',
+      'Flip Solar panel and/or Battery.',
+      'When the generator light is ON, lock it in.',
     ],
     hints: [
-      'Compare this table with the AND gate from before. Which rows are different?',
-      'The generator needs only one source of power, not both.',
-      'Turn on just one switch.',
+      'OR is different from AND — you do not need both sources.',
+      'Try turning on only the Solar panel.',
+      'Or only the Battery. Either works.',
     ],
     success: 'Backup generator online.',
     explanation:

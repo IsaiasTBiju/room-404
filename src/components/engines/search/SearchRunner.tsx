@@ -43,7 +43,8 @@ export default function SearchRunner({ challenge, seed, draft, saveDraft, onComp
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  const target = useMemo(() => generateSearch(`${seed}#${attempt}`, n).target, [seed, attempt, n]);
+  // Fixed puzzle: same target every time for this challenge (retry does not re-roll).
+  const target = useMemo(() => generateSearch(seed, n).target, [seed, n]);
   const state = useMemo(() => replay(n, target, guesses), [n, target, guesses]);
   const result = outcome(state, limit);
   const left = limit - state.guesses.length;

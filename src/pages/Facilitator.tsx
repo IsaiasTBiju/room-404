@@ -24,15 +24,6 @@ import { joinUrl, projectorUrl } from '@/services/workshopUrl';
 import type { WorkshopConfig } from '@/stores/save';
 import { randomId } from '@/utils/rng';
 
-const THEMES = [
-  'Logic gates restore power',
-  'Binary registers store numbers',
-  'Pixels rebuild the display',
-  'Binary search finds files',
-  'Graphs route messages',
-  'Automata authenticate access',
-] as const;
-
 function defaultConfig(): WorkshopConfig {
   return {
     seed: randomId(6),
@@ -232,21 +223,19 @@ export default function Facilitator() {
           <li>
             Route: <strong>{route.label}</strong> — {route.ids.length} challenges · {active.minutes} minutes
           </li>
-          <li>Suggested pacing: ~3 min intro, remaining time for play, ~5 min educational reveal.</li>
+          <li>
+            <strong>Teach then play:</strong> each challenge opens on a short concept lesson. Project it, explain,
+            then press “Start the puzzle” and solve it with the class. Puzzles are fixed — same every time.
+          </li>
+          <li>Suggested pacing: ~3 min intro, remaining time for learn→try cycles, ~5 min closing reveal.</li>
           <li>Struggling students can use up to three progressive hints; hints never block progress.</li>
           <li>
-            Themes to highlight on the projector:{' '}
-            {THEMES.map((t, i) => (
-              <span key={t}>
-                {i ? ' · ' : ''}
-                {t}
-              </span>
-            ))}
+            Demo the first lesson large:{' '}
+            <Link to="/practice/c01?demo=1">Challenge 01 lesson (demo)</Link>
           </li>
           <li>
-            Preview any challenge in{' '}
-            <Link to="/practice">Practice mode</Link> or experiment in the{' '}
-            <Link to="/sandbox/circuit">circuit</Link> / <Link to="/sandbox/automata">automata</Link> labs.
+            Free practice: <Link to="/practice">all challenges</Link>,{' '}
+            <Link to="/sandbox/circuit">circuit lab</Link>, <Link to="/sandbox/automata">automata lab</Link>.
           </li>
         </ul>
       </section>

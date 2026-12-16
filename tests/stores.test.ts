@@ -129,15 +129,15 @@ describe('save data', () => {
 });
 
 describe('progression rules', () => {
-  it('starts with only Act I available and opens Act II at 75%', () => {
+  it('opens Act II only after every Act I challenge is finished', () => {
     const s = newSave({ nickname: 'T', mode: 'full' });
     const act1 = CORE_CHALLENGES.filter((c) => c.act === 1);
     expect(act1).toHaveLength(8);
     expect(actOpen(s, 2)).toBe(false);
     expect(availability(s, getChallenge('c09')!).available).toBe(false);
-    for (const c of act1.slice(0, 5)) complete(s, c.id);
+    for (const c of act1.slice(0, 7)) complete(s, c.id);
     expect(actOpen(s, 2)).toBe(false);
-    complete(s, act1[5]!.id);
+    complete(s, act1[7]!.id);
     expect(actOpen(s, 2)).toBe(true);
   });
 

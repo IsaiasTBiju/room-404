@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Cpu, Network, Presentation, Workflow } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
-import { completedCore, totalScore } from '@/stores/progress';
+import { completedCore, nextChallenge, totalScore } from '@/stores/progress';
 import { CORE_CHALLENGES } from '@/challenges';
 
 function HeroCircuit() {
@@ -50,14 +50,20 @@ export function Landing() {
         </h1>
         <p className="hero-tag">To escape the machine, you must learn to think like one.</p>
         <p className="muted" style={{ maxWidth: 640 }}>
-          You are trapped inside a malfunctioning computer. Restore its power, information and navigation
-          systems by solving real computer science puzzles: logic gates, binary, pixels, searching, graphs and
-          finite automata. No account, no install, no experience needed.
+          A high-school escape room for computer science. Each challenge teaches a concept first, then lets
+          you try it — logic gates, binary, pixels, searching, graphs and automata. Fixed puzzles, no
+          accounts, no install.
         </p>
         <div className="row" style={{ marginTop: 18 }}>
           {save ? (
             <>
-              <Link className="btn btn--primary btn--lg" to="/play">
+              <Link
+                className="btn btn--primary btn--lg"
+                to={(() => {
+                  const next = nextChallenge(save);
+                  return next ? `/play/${next.id}` : '/play';
+                })()}
+              >
                 Continue as {save.nickname} <ArrowRight size={18} />
               </Link>
               <Link className="btn btn--lg" to="/modes">
@@ -84,17 +90,17 @@ export function Landing() {
 
       <section className="grid-3" style={{ marginTop: 28 }} aria-label="About the game">
         <div className="panel">
-          <div className="panel-title">50 challenges</div>
+          <div className="panel-title">Concept → puzzle</div>
           <p className="small muted">
-            Five acts take you from flipping a switch to building circuits and finite automata from scratch.
-            Easy to learn, difficult to master.
+            Every challenge starts with a short lesson you can project. Then students apply the idea in a fixed
+            puzzle that does not change between devices.
           </p>
         </div>
         <div className="panel">
-          <div className="panel-title">Three modes</div>
+          <div className="panel-title">Classroom ready</div>
           <p className="small muted">
-            Workshop for a 40-45 minute session, Full Escape for the complete story, and Practice to replay or
-            experiment with any topic.
+            Workshop mode for ~45 minutes, Full Escape for everything, Practice to demo any topic. Facilitator
+            QR codes need no backend.
           </p>
         </div>
         <div className="panel">

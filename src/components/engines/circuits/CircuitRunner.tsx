@@ -22,7 +22,6 @@ import {
   slotIds,
   type MissingRound,
 } from '@/generators/circuits';
-import { Rng } from '@/utils/rng';
 import { sfx } from '@/services/audio';
 import { CircuitEditor } from './CircuitEditor';
 import { Checklist, Feedback, GateGlyph, Stepper, TruthTable, type TableRow } from '../common';
@@ -75,8 +74,11 @@ const isExploreDraft = (d: unknown): d is ExploreDraft => {
   );
 };
 
-function Explore({ challenge, seed, draft, saveDraft, onComplete, spec }: Sub<'explore'>) {
+/** Simple one-screen gate demo: named gate, plain-English rule, switches → gate → light. */
+function Explore({ challenge, draft, saveDraft, onComplete, spec }: Sub<'explore'>) {
   const arity = inputArity(spec.gate);
+  const info = GATE_INFO[spec.gate];
+  const names = spec.inputNames;
   const initial = readDraft(draft, isExploreDraft);
   const [vals, setVals] = useState<(0 | 1)[]>(() => Array<0 | 1>(arity).fill(0));
   const [seen, setSeen] = useState<string[]>(() => {
@@ -84,224 +86,128 @@ function Explore({ challenge, seed, draft, saveDraft, onComplete, spec }: Sub<'e
     const s = (initial?.seen ?? []).filter((x) => x.length === arity);
     return s.includes(start) ? s : [start, ...s];
   });
-  const [stage, setStage] = useState<ExploreDraft['stage']>(initial?.stage ?? 'experiment');
-  const [round, setRound] = useState(initial?.round ?? 0);
-  const [msg, setMsg] = useState<{ kind: 'ok' | 'bad' | 'info'; text: string } | null>(null);
   const [done, setDone] = useState(false);
 
   const rows = useMemo(() => allInputRows(arity), [arity]);
-  const need = Math.min(3, rows.length);
   const out = evalGate(spec.gate, vals[0]!, vals[1] ?? 0);
   const key = vals.join('');
-  const names = spec.inputNames;
-
-  // predictions use a seeded order of rows
-  const order = useMemo(() => new Rng(`${seed}.predict`).shuffle(rows.map((_, i) => i)), [seed, rows]);
-  const rounds = spec.predictRounds;
-  const predictRow = rows[order[round % order.length]!]!;
+  const goalMet = out === spec.goal;
 
   useEffect(() => {
-    saveDraft({ seen, stage, round } satisfies ExploreDraft);
-  }, [seen, stage, round, saveDraft]);
+    saveDraft({ seen, stage: 'experiment', round: 0 } satisfies ExploreDraft);
+  }, [seen, saveDraft]);
 
   const setSwitch = (i: number) => {
-    if (stage === 'predict' || done) return;
+    if (done) return;
     const next = vals.map((v, j) => (j === i ? ((v ^ 1) as 0 | 1) : v)) as (0 | 1)[];
     setVals(next);
-    const k = next.join('');
-    setSeen((s) => (s.includes(k) ? s : [...s, k]));
+    setSeen((s) => {
+      const k = next.join('');
+      return s.includes(k) ? s : [...s, k];
+    });
     sfx.click();
   };
-  const seenAll = seen;
 
   const tableRows: TableRow[] = rows.map((r) => {
     const k = r.join('');
-    const known = seenAll.includes(k);
     return {
       inputs: r,
       actual: [evalGate(spec.gate, r[0]!, r[1] ?? 0)],
-      hidden: !known,
-      active: stage !== 'predict' && k === key,
+      hidden: !seen.includes(k),
+      active: k === key,
     };
   });
 
-  const canContinue = seenAll.length >= need;
-  const steps = rounds > 0 ? ['Experiment', 'Predict', 'Goal'] : ['Experiment', 'Goal'];
-  const stepIndex = stage === 'experiment' ? 0 : stage === 'predict' ? 1 : steps.length - 1;
-
-  const predict = (guess: 0 | 1) => {
-    const truth = evalGate(spec.gate, predictRow[0]!, predictRow[1] ?? 0);
-    if (guess === truth) {
-      sfx.success();
-      if (round + 1 >= rounds) {
-        setStage('goal');
-        setRound(0);
-        setMsg({ kind: 'ok', text: 'All predictions correct. You understand this component.' });
-      } else {
-        setRound(round + 1);
-        setMsg({ kind: 'ok', text: 'Correct! Next one.' });
-      }
-    } else {
-      sfx.error();
-      const known = seenAll.includes(predictRow.join(''));
-      setMsg({
-        kind: 'bad',
-        text: known
-          ? 'Not quite. You already saw this combination in the table. Look it up.'
-          : 'Not quite. You have not tried this combination yet. Go back and test it, then return.',
-      });
-    }
-  };
-
   const confirm = () => {
-    if (out !== spec.goal) return;
+    if (!goalMet || done) return;
     setDone(true);
     sfx.success();
     onComplete();
   };
 
   return (
-    <div className="stack">
-      <Stepper steps={steps} current={done ? steps.length : stepIndex} />
-      <div className="explore-box" aria-label="Component under test">
-        <div className="stack" style={{ alignItems: 'center' }}>
-          {Array.from({ length: arity }, (_, i) => {
-            const v = stage === 'predict' ? predictRow[i]! : vals[i]!;
-            return (
-              <button
-                key={i}
-                className="switch"
-                aria-pressed={v === 1}
-                disabled={stage === 'predict' || done}
-                onClick={() => setSwitch(i)}
-              >
-                {v}
-                <small>{names[i] ?? `Input ${i + 1}`}</small>
-              </button>
-            );
-          })}
+    <div className="stack explore-simple">
+      <div className="gate-rule" role="note">
+        <strong className="mono">{info.name}</strong>
+        <span>{info.rule}</span>
+        <span className="muted small">In plain words: {info.short}.</span>
+      </div>
+
+      <div className="explore-flow" aria-label="Component under test">
+        <div className="explore-col">
+          <span className="hud-label">Inputs — tap to flip</span>
+          {Array.from({ length: arity }, (_, i) => (
+            <button
+              key={i}
+              className="switch"
+              aria-pressed={vals[i] === 1}
+              disabled={done}
+              onClick={() => setSwitch(i)}
+            >
+              {vals[i]}
+              <small>{names[i] ?? `Input ${i + 1}`}</small>
+            </button>
+          ))}
         </div>
-        <div className="wire-h" aria-hidden="true" />
-        {done ? (
-          <div className="stack" style={{ alignItems: 'center', gap: 4 }}>
-            <GateGlyph kind={spec.gate} size={90} />
-            <strong className="mono">{spec.gate}</strong>
-          </div>
-        ) : (
-          <div className="mystery-gate" aria-label="Unknown component">
-            ?
-          </div>
-        )}
-        <div
-          className={`wire-h${stage !== 'predict' && out === 1 ? ' wire-h--on' : ''}`}
-          aria-hidden="true"
-        />
-        <div className="stack" style={{ alignItems: 'center', gap: 4 }}>
+
+        <div className="explore-arrow" aria-hidden="true">
+          →
+        </div>
+
+        <div className="explore-col explore-col--gate">
+          <span className="hud-label">Gate</span>
+          <GateGlyph kind={spec.gate} size={100} />
+          <strong className="mono">{spec.gate}</strong>
+        </div>
+
+        <div className="explore-arrow" aria-hidden="true">
+          →
+        </div>
+
+        <div className="explore-col">
+          <span className="hud-label">Output</span>
           <div
-            className={`bulb ${stage !== 'predict' && out === 1 ? 'bulb--on' : ''} ${stage === 'predict' ? 'bulb--unknown' : ''}`}
+            className={`bulb${out === 1 ? ' bulb--on' : ''}`}
             role="img"
-            aria-label={`${spec.outputName}: ${stage === 'predict' ? 'unknown' : out === 1 ? 'on' : 'off'}`}
+            aria-label={`${spec.outputName}: ${out === 1 ? 'on' : 'off'}`}
           >
-            {stage === 'predict' ? '?' : out}
+            {out}
           </div>
-          <small className="muted">{spec.outputName}</small>
+          <small>{spec.outputName}</small>
         </div>
       </div>
 
-      {stage === 'experiment' && (
-        <>
-          <p className="muted" style={{ margin: 0 }}>
-            Flip the switches and watch the output. Every combination you try is recorded below. Try at least{' '}
-            {need} different ones.
-          </p>
-          <TruthTable
-            inputs={names.slice(0, arity)}
-            outputs={[spec.outputName]}
-            rows={tableRows}
-            caption="Observed behaviour"
-          />
-          <div className="row">
-            <button
-              className="btn btn--primary"
-              disabled={!canContinue}
-              onClick={() => {
-                setMsg(null);
-                setStage(rounds > 0 ? 'predict' : 'goal');
-              }}
-            >
-              {rounds > 0 ? 'I am ready to predict' : 'I understand how it works'}
-            </button>
-            {!canContinue && (
-              <span className="small muted">
-                {seenAll.length} of {need} combinations tried
-              </span>
-            )}
-          </div>
-        </>
-      )}
+      <p style={{ margin: 0 }}>
+        <strong>Your job:</strong> flip the switch{arity > 1 ? 'es' : ''} until{' '}
+        <strong>{spec.outputName}</strong> is <strong>{spec.goal === 1 ? 'ON (1)' : 'OFF (0)'}</strong>, then
+        press the button below.
+      </p>
 
-      {stage === 'predict' && (
-        <div className="stack">
-          <p style={{ margin: 0 }}>
-            <strong>
-              Prediction {round + 1} of {rounds}.
-            </strong>{' '}
-            With the inputs set as shown (
-            {names
-              .slice(0, arity)
-              .map((n, i) => `${n} = ${predictRow[i]}`)
-              .join(', ')}
-            ), will {spec.outputName} be on?
-          </p>
-          <div className="row">
-            <button className="btn btn--lg" onClick={() => predict(1)}>
-              ON (1)
-            </button>
-            <button className="btn btn--lg" onClick={() => predict(0)}>
-              OFF (0)
-            </button>
-            <button className="btn btn--ghost" onClick={() => setStage('experiment')}>
-              Back to experimenting
-            </button>
-          </div>
-          <TruthTable
-            inputs={names.slice(0, arity)}
-            outputs={[spec.outputName]}
-            rows={tableRows}
-            caption="Your observations"
-          />
-        </div>
-      )}
+      <TruthTable
+        inputs={names.slice(0, arity)}
+        outputs={[spec.outputName]}
+        rows={tableRows}
+        caption="Truth table — fills in as you try combinations"
+      />
 
-      {stage === 'goal' && !done && (
-        <div className="stack">
-          <p style={{ margin: 0 }}>
-            <strong>Goal:</strong> set the switches so {spec.outputName} is{' '}
-            <strong>{spec.goal === 1 ? 'ON' : 'OFF'}</strong>, then confirm.
-          </p>
-          <div className="row">
-            <button className="btn btn--primary" disabled={out !== spec.goal} onClick={confirm}>
-              Confirm
-            </button>
-            <button className="btn btn--ghost" onClick={() => setStage('experiment')}>
-              Back to experimenting
-            </button>
-          </div>
-          <TruthTable
-            inputs={names.slice(0, arity)}
-            outputs={[spec.outputName]}
-            rows={tableRows}
-            caption="Your observations"
-          />
+      {!done && (
+        <div className="row" style={{ alignItems: 'center' }}>
+          <button className="btn btn--primary btn--lg" disabled={!goalMet} onClick={confirm}>
+            {goalMet ? 'Lock it in — light is correct' : `Make ${spec.outputName} ${spec.goal === 1 ? 'ON' : 'OFF'}`}
+          </button>
+          {!goalMet && (
+            <span className="small muted">
+              Right now the light is {out === 1 ? 'ON' : 'OFF'}. Keep flipping.
+            </span>
+          )}
         </div>
       )}
 
       {done && (
         <Feedback kind="ok">
-          The hidden component was a {spec.gate} gate. {GATE_INFO[spec.gate].rule}
+          Done. A {spec.gate} gate works like this: {info.rule}
         </Feedback>
       )}
-      {msg && !done && <Feedback kind={msg.kind}>{msg.text}</Feedback>}
       <span className="sr-only">{challenge.title}</span>
     </div>
   );

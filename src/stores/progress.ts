@@ -37,19 +37,17 @@ function prerequisiteMet(save: SaveData, id: string): boolean {
   return !routeIds(save).includes(id);
 }
 
-/** Share of the previous act that must be settled before the next act opens. */
-export const ACT_OPEN_FRACTION = 0.75;
-
 function settled(save: SaveData, id: string): boolean {
   return isDone(save, id) || (save.mode === 'workshop' && save.skipped.includes(id));
 }
 
+/** Acts open in order once prior route challenges are settled (simple linear unlock). */
 export function actOpen(save: SaveData, act: number): boolean {
   if (act <= 1) return true;
   const prev = coreOfAct(act - 1).filter((c) => routeIds(save).includes(c.id));
   if (prev.length === 0) return true;
-  const done = prev.filter((c) => settled(save, c.id)).length;
-  return done >= Math.ceil(prev.length * ACT_OPEN_FRACTION);
+  // Require the previous act's route challenges to be finished before the next opens.
+  return prev.every((c) => settled(save, c.id));
 }
 
 export interface Availability {
@@ -194,12 +192,17 @@ export function topicsEncountered(save: SaveData): Topic[] {
   return [...set];
 }
 
-export function playerSeed(save: Pick<SaveData, 'playerId' | 'workshop' | 'mode'>): string {
-  return save.mode === 'workshop' && save.workshop ? `${save.workshop.seed}.${save.playerId}` : save.playerId;
+/**
+ * Every player gets the same fixed puzzle for a challenge.
+ * Seeds are stable identifiers for generators — not per-player randomisation.
+ */
+export function instanceSeed(_save: SaveData, challengeId: string): string {
+  return challengeSeed('fixed', challengeId, 0);
 }
 
-export function instanceSeed(save: SaveData, challengeId: string): string {
-  return challengeSeed(playerSeed(save), challengeId, save.attempts[challengeId] ?? 0);
+/** Stable seed for practice / sandboxes (same as in-game). */
+export function fixedChallengeSeed(challengeId: string): string {
+  return challengeSeed('fixed', challengeId, 0);
 }
 
 export function recoveredClues(save: SaveData): { id: string; title: string; text: string }[] {

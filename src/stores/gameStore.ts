@@ -112,14 +112,15 @@ export const useGame = create<GameState>((set, get) => ({
     set({ save: touch(save, { drafts }) });
   },
 
+  /** Reset workspace for this challenge. Puzzle content stays the same (fixed). */
   newInstance: (id) => {
     const { save } = get();
     if (!save) return;
     const drafts = { ...save.drafts };
     delete drafts[id];
-    set({
-      save: touch(save, { attempts: { ...save.attempts, [id]: (save.attempts[id] ?? 0) + 1 }, drafts }),
-    });
+    const hints = { ...save.hints };
+    delete hints[id];
+    set({ save: touch(save, { drafts, hints }) });
   },
 
   setScaffold: (id, on) => {

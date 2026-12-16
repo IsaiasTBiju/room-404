@@ -4,7 +4,7 @@ import { BookOpen, Clock, Infinity as InfinityIcon, Play } from 'lucide-react';
 import { useGame } from '@/stores/gameStore';
 import { ROUTES } from '@/challenges';
 import { randomId } from '@/utils/rng';
-import { completedCore, totalScore } from '@/stores/progress';
+import { completedCore, nextChallenge, totalScore } from '@/stores/progress';
 import { sanitizeNickname } from '@/stores/save';
 
 export default function ModeSelect() {
@@ -27,7 +27,10 @@ export default function ModeSelect() {
         workshop: { seed: randomId(6), minutes: 45, route: 'standard', bonus: true, extras: true },
       });
     } else startGame({ nickname, mode });
-    navigate('/play');
+    // Jump straight into the first (or next) challenge — linear play.
+    const fresh = useGame.getState().save;
+    const next = fresh ? nextChallenge(fresh) : null;
+    navigate(next ? `/play/${next.id}` : '/play');
   };
 
   return (
@@ -45,8 +48,14 @@ export default function ModeSelect() {
               </span>
             )}
           </p>
-          <Link className="btn btn--primary" to="/play">
-            <Play size={16} /> Continue game
+          <Link
+            className="btn btn--primary"
+            to={(() => {
+              const next = nextChallenge(save);
+              return next ? `/play/${next.id}` : '/play';
+            })()}
+          >
+            <Play size={16} /> Continue
           </Link>
         </div>
       )}

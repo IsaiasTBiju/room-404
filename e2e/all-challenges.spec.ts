@@ -10,7 +10,7 @@ test('all 50 challenges render a working workspace', async ({ page }) => {
   });
   for (let n = 1; n <= 50; n++) {
     const id = `c${String(n).padStart(2, '0')}`;
-    await page.goto(`./#/practice/${id}`);
+    await page.goto(`./#/practice/${id}?play=1`);
     await expect(page.getByRole('heading', { level: 1 }), id).toBeVisible();
     const ws = page.getByRole('region', { name: 'Workspace' });
     await expect(ws, id).toBeVisible();
