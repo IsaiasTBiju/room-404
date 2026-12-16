@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 test.describe('circuit editor', () => {
   test('builds NOT from NAND by clicking ports, and tests it', async ({ page }) => {
     await page.goto('./#/practice/c27?play=1');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Restricted Toolbox');
+    await expect(page.getByText(/Challenge 27 · Restricted Toolbox/i)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/NAND/i);
     await page.getByRole('button', { name: 'NAND', exact: true }).click();
     await page.getByRole('button', { name: 'Switch A output' }).click();
     await page.getByRole('button', { name: 'NAND gate input 1' }).click();
