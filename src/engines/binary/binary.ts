@@ -12,7 +12,8 @@ export function bitsToValue(bits: readonly Bit[]): number {
 }
 
 export function valueToBits(value: number, width: number): Bit[] {
-  if (!Number.isInteger(value) || value < 0 || value >= 2 ** width) throw new RangeError('Value does not fit');
+  if (!Number.isInteger(value) || value < 0 || value >= 2 ** width)
+    throw new RangeError('Value does not fit');
   return Array.from({ length: width }, (_, i) => ((value >> (width - 1 - i)) & 1) as Bit);
 }
 

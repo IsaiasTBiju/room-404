@@ -42,7 +42,8 @@ export function minimalGateCount(
         for (const a of sigs) if (rec([...sigs, apply(g, a, 0)], used + 1)) return true;
       } else {
         for (let i = 0; i < sigs.length; i++)
-          for (let j = i; j < sigs.length; j++) if (rec([...sigs, apply(g, sigs[i]!, sigs[j]!)], used + 1)) return true;
+          for (let j = i; j < sigs.length; j++)
+            if (rec([...sigs, apply(g, sigs[i]!, sigs[j]!)], used + 1)) return true;
       }
     }
     return false;
@@ -56,7 +57,8 @@ export function minimalGateCount(
           for (const a of sigs) if (recK([...sigs, apply(g, a, 0)], used + 1)) return true;
         } else {
           for (let i = 0; i < sigs.length; i++)
-            for (let j = i; j < sigs.length; j++) if (recK([...sigs, apply(g, sigs[i]!, sigs[j]!)], used + 1)) return true;
+            for (let j = i; j < sigs.length; j++)
+              if (recK([...sigs, apply(g, sigs[i]!, sigs[j]!)], used + 1)) return true;
         }
       }
       return false;

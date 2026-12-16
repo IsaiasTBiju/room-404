@@ -155,7 +155,12 @@ describe('validation by behaviour', () => {
       outputs: [{ label: 'Q', src: 'n' }],
       gates: [{ id: 'n', kind: 'NOT', in: ['A'] }],
     });
-    const req: CircuitRequirement = { inputs: ['A'], outputs: ['Q'], fn: ([a]) => [!a], allowedGates: ['NAND'] };
+    const req: CircuitRequirement = {
+      inputs: ['A'],
+      outputs: ['Q'],
+      fn: ([a]) => [!a],
+      allowedGates: ['NAND'],
+    };
     const res = checkCircuit(notViaAnd, req);
     expect(res.ok).toBe(false);
     expect(res.status).toBe('rules');
@@ -175,7 +180,12 @@ describe('validation by behaviour', () => {
         { id: 'o', kind: 'OR', in: ['a', 'B'] },
       ],
     });
-    const req: CircuitRequirement = { inputs: ['A', 'B'], outputs: ['Q'], fn: ([_a, b]) => [b!], maxGates: 1 };
+    const req: CircuitRequirement = {
+      inputs: ['A', 'B'],
+      outputs: ['Q'],
+      fn: ([_a, b]) => [b!],
+      maxGates: 1,
+    };
     const res = checkCircuit(c, req);
     expect(res.ok).toBe(false);
     expect(res.messages.join(' ')).toMatch(/Too many gates/);

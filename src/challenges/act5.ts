@@ -23,8 +23,10 @@ export const ACT5: Challenge[] = [
       'For a row such as A=1, B=0, C=1, detect it with A AND (NOT B) AND C.',
     ],
     success: 'Logic synthesised.',
-    explanation: 'You turned a truth table into hardware. A systematic way is to detect each 1-row with ANDs and OR them together (sum of products), though shorter circuits often exist.',
-    deeper: 'Finding the smallest circuit for a table is a hard problem. Designers use algebra and automated tools to shrink circuits.',
+    explanation:
+      'You turned a truth table into hardware. A systematic way is to detect each 1-row with ANDs and OR them together (sum of products), though shorter circuits often exist.',
+    deeper:
+      'Finding the smallest circuit for a table is a hard problem. Designers use algebra and automated tools to shrink circuits.',
     realWorld: 'This is how digital designers turn specifications into chips.',
     minutes: 8,
     prerequisites: ['c26'],
@@ -40,7 +42,8 @@ export const ACT5: Challenge[] = [
     system: 'workstation',
     act: 5,
     difficulty: 5,
-    narrative: 'The processor cannot add. Rebuild its smallest adding unit: a half-adder that adds two single bits.',
+    narrative:
+      'The processor cannot add. Rebuild its smallest adding unit: a half-adder that adds two single bits.',
     objective: 'Build a circuit with outputs Sum and Carry that adds bits A and B.',
     learningObjective: 'Build a half-adder from logic gates.',
     instructions: [
@@ -54,8 +57,10 @@ export const ACT5: Challenge[] = [
       'Each output needs only one gate, and both gates share the same two inputs.',
     ],
     success: 'Half-adder built. The processor can add.',
-    explanation: 'A half-adder adds two bits. The Sum is A XOR B and the Carry is A AND B. A processor chains adders to add large numbers.',
-    deeper: 'A full adder also takes a carry-in. Chaining full adders gives a circuit that adds numbers of any width.',
+    explanation:
+      'A half-adder adds two bits. The Sum is A XOR B and the Carry is A AND B. A processor chains adders to add large numbers.',
+    deeper:
+      'A full adder also takes a carry-in. Chaining full adders gives a circuit that adds numbers of any width.',
     realWorld: 'The arithmetic unit in every CPU is built from adders like this.',
     minutes: 8,
     prerequisites: ['c26', 'c28'],
@@ -85,14 +90,20 @@ export const ACT5: Challenge[] = [
       'Letters start at 01000001 (A) and count upwards by one.',
     ],
     success: 'Message decoded.',
-    explanation: 'ASCII assigns a number to each character, and computers store that number in binary. This is how text is stored in memory and files.',
-    deeper: 'Unicode extends this idea to cover every language and emoji, using more bytes per character where needed.',
+    explanation:
+      'ASCII assigns a number to each character, and computers store that number in binary. This is how text is stored in memory and files.',
+    deeper:
+      'Unicode extends this idea to cover every language and emoji, using more bytes per character where needed.',
     realWorld: 'Every text message, web page and document is stored as numbers like these.',
     minutes: 5,
     prerequisites: ['c12'],
     workshop: false,
     bonus: false,
-    spec: { engine: 'binary', kind: 'ascii', words: ['KEY', 'OPEN', 'EXIT', 'DOOR', 'CODE', 'BYTE', 'LOGIC', 'ESCAPE'] },
+    spec: {
+      engine: 'binary',
+      kind: 'ascii',
+      words: ['KEY', 'OPEN', 'EXIT', 'DOOR', 'CODE', 'BYTE', 'LOGIC', 'ESCAPE'],
+    },
   },
   {
     id: 'c36',
@@ -116,7 +127,8 @@ export const ACT5: Challenge[] = [
       'Check the preview: it should look like a clear digit.',
     ],
     success: 'Image decoded. Access clue captured.',
-    explanation: 'Images are stored as grids of numbers. Here each row was one byte. Decoding is just reading the bits and lighting pixels.',
+    explanation:
+      'Images are stored as grids of numbers. Here each row was one byte. Decoding is just reading the bits and lighting pixels.',
     deeper: 'Fonts, icons and QR codes all work this way: a pattern of ones and zeroes arranged in a grid.',
     realWorld: 'Screens redraw millions of pixels many times per second from data like this.',
     minutes: 6,
@@ -147,8 +159,10 @@ export const ACT5: Challenge[] = [
       'Each guess halves the interval, so after about 20 guesses just one record is left.',
     ],
     success: 'Record found. A million records, twenty guesses.',
-    explanation: 'Binary search needs at most 20 comparisons for a million records, because 2²⁰ is just over a million. Linear search could need a million.',
-    deeper: 'Binary search takes O(log n) time; linear search takes O(n). That gap is why algorithms matter more than faster hardware.',
+    explanation:
+      'Binary search needs at most 20 comparisons for a million records, because 2²⁰ is just over a million. Linear search could need a million.',
+    deeper:
+      'Binary search takes O(log n) time; linear search takes O(n). That gap is why algorithms matter more than faster hardware.',
     realWorld: 'Search engines and databases would be unusably slow without logarithmic searching.',
     minutes: 6,
     prerequisites: ['c22'],
@@ -164,7 +178,8 @@ export const ACT5: Challenge[] = [
     system: 'network',
     act: 5,
     difficulty: 5,
-    narrative: 'The exit door’s controller sits at the far end of a one-way, costly network. Find the best route.',
+    narrative:
+      'The exit door’s controller sits at the far end of a one-way, costly network. Find the best route.',
     objective: 'Find the minimum-cost route that obeys every arrow.',
     learningObjective: 'Combine direction and weight: find the shortest path in a weighted directed graph.',
     instructions: [
@@ -178,14 +193,20 @@ export const ACT5: Challenge[] = [
       'Keep a running total for each candidate route. Abandon any route whose total already exceeds your best.',
     ],
     success: 'Optimal route locked in.',
-    explanation: 'Weighted directed graphs combine one-way links and costs. Dijkstra’s algorithm still finds the cheapest route, as long as no cost is negative.',
+    explanation:
+      'Weighted directed graphs combine one-way links and costs. Dijkstra’s algorithm still finds the cheapest route, as long as no cost is negative.',
     deeper: 'Real maps are huge weighted directed graphs: one-way streets, road lengths and speed limits.',
     realWorld: 'Navigation apps solve this problem millions of times per day.',
     minutes: 6,
     prerequisites: ['c30', 'c13'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'graph', kind: 'route', goal: 'cheapest', gen: { nodes: 8, directed: true, weighted: true, minFewest: 3, requireDistinct: true, maxEdges: 14 } },
+    spec: {
+      engine: 'graph',
+      kind: 'route',
+      goal: 'cheapest',
+      gen: { nodes: 8, directed: true, weighted: true, minFewest: 3, requireDistinct: true, maxEdges: 14 },
+    },
   },
   {
     id: 'c39',
@@ -195,7 +216,8 @@ export const ACT5: Challenge[] = [
     system: 'auth',
     act: 5,
     difficulty: 5,
-    narrative: 'The exit lock listens for a specific ending pattern. The recogniser must be rebuilt with almost no help.',
+    narrative:
+      'The exit lock listens for a specific ending pattern. The recogniser must be rebuilt with almost no help.',
     objective: 'Build a DFA that accepts every binary string ending in 01.',
     learningObjective: 'Design a DFA where states remember recent history.',
     instructions: [
@@ -209,14 +231,21 @@ export const ACT5: Challenge[] = [
       'After a 0 comes a new chance. After a 1 you must decide what you can still hope for.',
     ],
     success: 'Recogniser online.',
-    explanation: 'Each state stands for a piece of memory: "no progress", "just read 0" and "just read 01". Every transition updates that memory.',
-    deeper: 'This is the idea behind string-search algorithms such as KMP, which build such a machine for any pattern.',
+    explanation:
+      'Each state stands for a piece of memory: "no progress", "just read 0" and "just read 01". Every transition updates that memory.',
+    deeper:
+      'This is the idea behind string-search algorithms such as KMP, which build such a machine for any pattern.',
     realWorld: 'Network intrusion detection scans traffic for patterns using automata.',
     minutes: 10,
     prerequisites: ['c31'],
     workshop: false,
     bonus: false,
-    spec: { engine: 'automata', kind: 'build', mode: 'DFA', language: { kind: 'endsWith', suffixes: ['01'] } },
+    spec: {
+      engine: 'automata',
+      kind: 'build',
+      mode: 'DFA',
+      language: { kind: 'endsWith', suffixes: ['01'] },
+    },
   },
   {
     id: 'c40',
@@ -226,7 +255,8 @@ export const ACT5: Challenge[] = [
     system: 'exit',
     act: 5,
     difficulty: 5,
-    narrative: 'This is the final lock. The authentication machine must recognise any string that ends in 00 or 11. Then, the recovered fragments will open the exit.',
+    narrative:
+      'This is the final lock. The authentication machine must recognise any string that ends in 00 or 11. Then, the recovered fragments will open the exit.',
     objective: 'Build an NFA for strings ending in 00 or 11, then authenticate to open the exit.',
     learningObjective: 'Design an NFA that uses branching to recognise one of several endings.',
     instructions: [
@@ -240,7 +270,8 @@ export const ACT5: Challenge[] = [
       'Each branch must read exactly two matching symbols and then be in an accepting state.',
     ],
     success: 'Authentication complete. The exit opens.',
-    explanation: 'The NFA "guesses" where the final two symbols begin. If any guess works, the string is accepted. A DFA would need to track more history explicitly.',
+    explanation:
+      'The NFA "guesses" where the final two symbols begin. If any guess works, the string is accepted. A DFA would need to track more history explicitly.',
     deeper: 'Every NFA has an equivalent DFA (subset construction), but the DFA may need many more states.',
     realWorld: 'Regular-expression engines compile patterns such as (00|11)$ into automata just like this.',
     minutes: 12,

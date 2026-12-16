@@ -69,7 +69,9 @@ export function inspectRoute(g: Graph, route: string[]): RouteInfo {
       const reverse = g.directed && g.edges.some((x) => !x.failed && x.a === to && x.b === from);
       return {
         valid: false,
-        reason: reverse ? 'That connection only works in the opposite direction.' : 'Those two computers are not connected.',
+        reason: reverse
+          ? 'That connection only works in the opposite direction.'
+          : 'Those two computers are not connected.',
         edges,
         cost,
         hops: edges.length,
@@ -77,7 +79,14 @@ export function inspectRoute(g: Graph, route: string[]): RouteInfo {
       };
     }
     if (seen.has(to)) {
-      return { valid: false, reason: 'A route cannot visit the same computer twice.', edges, cost, hops: edges.length, badStep: i };
+      return {
+        valid: false,
+        reason: 'A route cannot visit the same computer twice.',
+        edges,
+        cost,
+        hops: edges.length,
+        badStep: i,
+      };
     }
     seen.add(to);
     edges.push(e);
@@ -163,12 +172,25 @@ export interface RouteVerdict {
 }
 
 /** Validate an actually-submitted route against a goal. Optimality is computed from the graph here. */
-export function checkRoute(g: Graph, route: string[], start: string, end: string, goal: RouteGoal): RouteVerdict {
-  if (route[0] !== start) return { ok: false, message: 'The route must begin at the start computer.', cost: 0, hops: 0 };
+export function checkRoute(
+  g: Graph,
+  route: string[],
+  start: string,
+  end: string,
+  goal: RouteGoal,
+): RouteVerdict {
+  if (route[0] !== start)
+    return { ok: false, message: 'The route must begin at the start computer.', cost: 0, hops: 0 };
   const info = inspectRoute(g, route);
-  if (!info.valid) return { ok: false, message: info.reason ?? 'Invalid route.', cost: info.cost, hops: info.hops };
+  if (!info.valid)
+    return { ok: false, message: info.reason ?? 'Invalid route.', cost: info.cost, hops: info.hops };
   if (route[route.length - 1] !== end) {
-    return { ok: false, message: 'The route has not reached the destination yet.', cost: info.cost, hops: info.hops };
+    return {
+      ok: false,
+      message: 'The route has not reached the destination yet.',
+      cost: info.cost,
+      hops: info.hops,
+    };
   }
   if (goal === 'fewest') {
     const best = fewestEdges(g, start, end);

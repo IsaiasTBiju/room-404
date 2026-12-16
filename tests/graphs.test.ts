@@ -52,7 +52,10 @@ describe('directed edges', () => {
     expect(fewestEdges(g, 'S', 'T')).toBe(3);
   });
   it('reports disconnected graphs as unreachable', () => {
-    const d = makeGraph([['S', 'A'], ['B', 'T']]);
+    const d = makeGraph([
+      ['S', 'A'],
+      ['B', 'T'],
+    ]);
     expect(fewestEdges(d, 'S', 'T')).toBe(Infinity);
     expect(bestRoute(d, 'S', 'T', 'fewest')).toBeNull();
   });
@@ -88,7 +91,15 @@ describe('shortest paths', () => {
     expect(checkRoute(g, ['A', 'B', 'T'], 'S', 'T', 'any').ok).toBe(false);
   });
   it('fewest-edges goal accepts all shortest routes', () => {
-    const u = makeGraph([['S', 'A'], ['S', 'B'], ['A', 'T'], ['B', 'T'], ['S', 'C'], ['C', 'D'], ['D', 'T']]);
+    const u = makeGraph([
+      ['S', 'A'],
+      ['S', 'B'],
+      ['A', 'T'],
+      ['B', 'T'],
+      ['S', 'C'],
+      ['C', 'D'],
+      ['D', 'T'],
+    ]);
     expect(checkRoute(u, ['S', 'A', 'T'], 'S', 'T', 'fewest').ok).toBe(true);
     expect(checkRoute(u, ['S', 'B', 'T'], 'S', 'T', 'fewest').ok).toBe(true);
     expect(checkRoute(u, ['S', 'C', 'D', 'T'], 'S', 'T', 'fewest').ok).toBe(false);
@@ -103,9 +114,18 @@ describe('generated graphs are solvable and meet constraints', () => {
   const cases: { name: string; o: GraphGenOptions }[] = [
     { name: 'small undirected', o: { nodes: 5, directed: false, weighted: false, minFewest: 2 } },
     { name: 'unweighted shortest', o: { nodes: 6, directed: false, weighted: false, minFewest: 3 } },
-    { name: 'directed', o: { nodes: 6, directed: true, weighted: false, minFewest: 3, requireDirectionMatters: true } },
-    { name: 'weighted distinct', o: { nodes: 6, directed: false, weighted: true, minFewest: 2, requireDistinct: true } },
-    { name: 'weighted directed', o: { nodes: 8, directed: true, weighted: true, minFewest: 3, requireDistinct: true } },
+    {
+      name: 'directed',
+      o: { nodes: 6, directed: true, weighted: false, minFewest: 3, requireDirectionMatters: true },
+    },
+    {
+      name: 'weighted distinct',
+      o: { nodes: 6, directed: false, weighted: true, minFewest: 2, requireDistinct: true },
+    },
+    {
+      name: 'weighted directed',
+      o: { nodes: 8, directed: true, weighted: true, minFewest: 3, requireDistinct: true },
+    },
   ];
   for (const { name, o } of cases) {
     it(name, () => {
@@ -117,7 +137,8 @@ describe('generated graphs are solvable and meet constraints', () => {
         expect(graph.nodes.length).toBe(o.nodes);
         const route = bestRoute(graph, start, end, o.weighted ? 'cheapest' : 'fewest')!;
         expect(checkRoute(graph, route, start, end, o.weighted ? 'cheapest' : 'fewest').ok).toBe(true);
-        if (o.requireDistinct) expect(cheapestAmongFewest(graph, start, end)).toBeGreaterThan(cheapestCost(graph, start, end));
+        if (o.requireDistinct)
+          expect(cheapestAmongFewest(graph, start, end)).toBeGreaterThan(cheapestCost(graph, start, end));
         if (o.requireDirectionMatters) {
           expect(fewestEdges({ ...graph, directed: false }, start, end)).toBeLessThan(fewest);
         }

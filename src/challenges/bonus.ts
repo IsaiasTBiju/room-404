@@ -12,16 +12,23 @@ export const BONUS: Challenge[] = [
     narrative: 'Bonus lab: the parts store holds only NAND gates. Can you still build an AND gate?',
     objective: 'Build AND using only NAND gates.',
     learningObjective: 'Use NAND followed by NOT-from-NAND to form AND.',
-    instructions: ['Use only NAND gates.', 'Inputs are A and B; the output must behave like AND.', 'Run tests to check.'],
+    instructions: [
+      'Use only NAND gates.',
+      'Inputs are A and B; the output must behave like AND.',
+      'Run tests to check.',
+    ],
     hints: [
       'NAND is the opposite of AND. How can you undo an opposite?',
       'You already know how to turn a NAND into a NOT.',
       'Use two NAND gates in a chain.',
     ],
     success: 'AND built from NAND.',
-    explanation: 'NAND is "NOT AND". Passing its output through a NAND-made inverter cancels the NOT and leaves AND.',
-    deeper: 'This shows NAND can reproduce AND. Together with NOT and OR (next bonus) it proves NAND is universal.',
-    realWorld: 'Standard-cell libraries sometimes rely heavily on NAND because it is small and fast in silicon.',
+    explanation:
+      'NAND is "NOT AND". Passing its output through a NAND-made inverter cancels the NOT and leaves AND.',
+    deeper:
+      'This shows NAND can reproduce AND. Together with NOT and OR (next bonus) it proves NAND is universal.',
+    realWorld:
+      'Standard-cell libraries sometimes rely heavily on NAND because it is small and fast in silicon.',
     minutes: 5,
     prerequisites: ['c27'],
     workshop: false,
@@ -46,8 +53,10 @@ export const BONUS: Challenge[] = [
       'Invert each input, then combine the results with one more NAND.',
     ],
     success: 'OR built from NAND.',
-    explanation: 'De Morgan’s law says A OR B equals NOT(NOT A AND NOT B). The final NAND does the AND-then-NOT in one gate.',
-    deeper: 'De Morgan’s laws let you swap AND and OR by inverting inputs and outputs. They are used in nearly every circuit optimiser.',
+    explanation:
+      'De Morgan’s law says A OR B equals NOT(NOT A AND NOT B). The final NAND does the AND-then-NOT in one gate.',
+    deeper:
+      'De Morgan’s laws let you swap AND and OR by inverting inputs and outputs. They are used in nearly every circuit optimiser.',
     realWorld: 'Compilers and circuit tools use De Morgan transformations automatically.',
     minutes: 6,
     prerequisites: ['c41'],
@@ -77,7 +86,8 @@ export const BONUS: Challenge[] = [
       'Check the gate list: is there a single gate with this exact table?',
     ],
     success: 'Circuit optimised.',
-    explanation: 'Fewer gates means a smaller, cheaper and often faster circuit. Boolean algebra shows when two circuits are equivalent.',
+    explanation:
+      'Fewer gates means a smaller, cheaper and often faster circuit. Boolean algebra shows when two circuits are equivalent.',
     deeper: 'Equivalent circuits can differ hugely in size. Tools search for small ones automatically.',
     realWorld: 'Smaller circuits use less power and fit more computing onto a chip.',
     minutes: 8,
@@ -94,7 +104,8 @@ export const BONUS: Challenge[] = [
     system: 'workstation',
     act: 5,
     difficulty: 5,
-    narrative: 'Bonus lab: a half-adder cannot accept a carry from the previous column. Build the full adder.',
+    narrative:
+      'Bonus lab: a half-adder cannot accept a carry from the previous column. Build the full adder.',
     objective: 'Build a circuit with inputs A, B, Carry In and outputs Sum, Carry Out.',
     learningObjective: 'Extend the half-adder to add three bits.',
     instructions: [
@@ -108,7 +119,8 @@ export const BONUS: Challenge[] = [
       'Carry Out is 1 if either half-adder produced a carry.',
     ],
     success: 'Full adder built.',
-    explanation: 'A full adder adds three bits. Chain several of them and you can add numbers of any size: this is the heart of the CPU’s arithmetic unit.',
+    explanation:
+      'A full adder adds three bits. Chain several of them and you can add numbers of any size: this is the heart of the CPU’s arithmetic unit.',
     deeper: 'A "ripple-carry adder" passes each carry to the next column, exactly as you did by hand.',
     realWorld: 'A 64-bit processor contains adders that add 64 columns at once.',
     minutes: 12,
@@ -139,8 +151,10 @@ export const BONUS: Challenge[] = [
       'Overflow means the carry out of the leftmost column was 1.',
     ],
     success: 'Overflow detected correctly.',
-    explanation: 'When a sum needs more bits than the register has, the top bit is lost. The stored value wraps around, and an overflow condition occurs.',
-    deeper: 'Overflow bugs have crashed rockets and corrupted games. Programmers must always consider the width of their numbers.',
+    explanation:
+      'When a sum needs more bits than the register has, the top bit is lost. The stored value wraps around, and an overflow condition occurs.',
+    deeper:
+      'Overflow bugs have crashed rockets and corrupted games. Programmers must always consider the width of their numbers.',
     realWorld: 'The Ariane 5 rocket exploded in 1996 partly because of a number conversion overflow.',
     minutes: 6,
     prerequisites: ['c28'],
@@ -170,7 +184,8 @@ export const BONUS: Challenge[] = [
       'If the first bit is 0, the number is below 128.',
     ],
     success: 'Colour decoded.',
-    explanation: 'A 24-bit colour is three 8-bit channels. Decoding means turning each byte into a number from 0 to 255.',
+    explanation:
+      'A 24-bit colour is three 8-bit channels. Decoding means turning each byte into a number from 0 to 255.',
     deeper: 'Hex colour codes such as #FF8000 are the same idea: each pair of hex digits is one byte.',
     realWorld: 'Web colours and image files store colours exactly like this.',
     minutes: 6,
@@ -201,14 +216,20 @@ export const BONUS: Challenge[] = [
       'Compare at least two alternative routes before choosing.',
     ],
     success: 'Rerouted successfully.',
-    explanation: 'Real networks change constantly. Routing algorithms rerun when links fail, and find the best remaining path.',
-    deeper: 'Network resilience depends on having alternative routes. A single point of failure has no alternative.',
+    explanation:
+      'Real networks change constantly. Routing algorithms rerun when links fail, and find the best remaining path.',
+    deeper:
+      'Network resilience depends on having alternative routes. A single point of failure has no alternative.',
     realWorld: 'When a submarine cable breaks, internet traffic is rerouted automatically.',
     minutes: 6,
     prerequisites: ['c38'],
     workshop: false,
     bonus: true,
-    spec: { engine: 'graph', kind: 'disruption', gen: { nodes: 7, directed: true, weighted: true, minFewest: 3 } },
+    spec: {
+      engine: 'graph',
+      kind: 'disruption',
+      gen: { nodes: 7, directed: true, weighted: true, minFewest: 3 },
+    },
   },
   {
     id: 'c48',
@@ -228,8 +249,10 @@ export const BONUS: Challenge[] = [
       'Three states can be enough: nothing yet, just saw a 1, and found 11.',
     ],
     success: 'Pattern detector online.',
-    explanation: 'Once the pattern has been found, the machine stays in an accepting state forever. Before that, states track partial progress.',
-    deeper: 'This is a "contains" pattern. A trap state that never leaves is typical for "has appeared" conditions.',
+    explanation:
+      'Once the pattern has been found, the machine stays in an accepting state forever. Before that, states track partial progress.',
+    deeper:
+      'This is a "contains" pattern. A trap state that never leaves is typical for "has appeared" conditions.',
     realWorld: 'Antivirus scanners search files for known byte patterns using automata.',
     minutes: 8,
     prerequisites: ['c31'],
@@ -246,9 +269,14 @@ export const BONUS: Challenge[] = [
     act: 5,
     difficulty: 5,
     narrative: 'Bonus lab: a parity check verifies whether a signal contains an even number of 1s.',
-    objective: 'Build a DFA that accepts every binary string with an even number of 1s (including the empty string).',
+    objective:
+      'Build a DFA that accepts every binary string with an even number of 1s (including the empty string).',
     learningObjective: 'Design a counting DFA that stores parity.',
-    instructions: ['Zero is even, so the empty string must be accepted.', 'Reading a 1 flips the parity.', 'Reading a 0 changes nothing.'],
+    instructions: [
+      'Zero is even, so the empty string must be accepted.',
+      'Reading a 1 flips the parity.',
+      'Reading a 0 changes nothing.',
+    ],
     hints: [
       'You only need to remember one thing: even or odd so far.',
       'Two states are enough.',
@@ -262,7 +290,12 @@ export const BONUS: Challenge[] = [
     prerequisites: ['c31'],
     workshop: false,
     bonus: true,
-    spec: { engine: 'automata', kind: 'build', mode: 'DFA', language: { kind: 'count', symbol: '1', mod: 2, rem: 0 } },
+    spec: {
+      engine: 'automata',
+      kind: 'build',
+      mode: 'DFA',
+      language: { kind: 'count', symbol: '1', mod: 2, rem: 0 },
+    },
   },
   {
     id: 'c50',
@@ -286,8 +319,10 @@ export const BONUS: Challenge[] = [
       'Redirect arrows from a duplicate to its twin, then delete the duplicate.',
     ],
     success: 'Machine optimised.',
-    explanation: 'Equivalent states can be merged without changing the language. Every DFA has a unique smallest equivalent machine.',
-    deeper: 'DFA minimisation repeatedly splits groups of states that behave differently, until no further splitting is possible.',
+    explanation:
+      'Equivalent states can be merged without changing the language. Every DFA has a unique smallest equivalent machine.',
+    deeper:
+      'DFA minimisation repeatedly splits groups of states that behave differently, until no further splitting is possible.',
     realWorld: 'Compilers minimise the state machines they generate to keep programs small and fast.',
     minutes: 10,
     prerequisites: ['c39'],

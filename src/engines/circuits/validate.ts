@@ -1,11 +1,4 @@
-import {
-  type Circuit,
-  type GateType,
-  type Signal,
-  countByKind,
-  countGates,
-  isGate,
-} from './model';
+import { type Circuit, type GateType, type Signal, countByKind, countGates, isGate } from './model';
 import { inputNodes, outputNodes, simulate } from './simulate';
 
 /**
@@ -126,14 +119,20 @@ export function checkCircuit(circuit: Circuit, req: CircuitRequirement): Circuit
     if (status === 'invalid') {
       messages.push('Some outputs are not fully connected. Every gate input needs a wire.');
     } else {
-      messages.push(`${rows.filter((r) => !r.pass).length} of ${rows.length} input combinations give the wrong output.`);
+      messages.push(
+        `${rows.filter((r) => !r.pass).length} of ${rows.length} input combinations give the wrong output.`,
+      );
     }
   }
   if (req.allowedGates) {
-    const bad = (Object.keys(kinds) as GateType[]).filter((k) => kinds[k] > 0 && !req.allowedGates!.includes(k));
+    const bad = (Object.keys(kinds) as GateType[]).filter(
+      (k) => kinds[k] > 0 && !req.allowedGates!.includes(k),
+    );
     if (bad.length) {
       status = status === 'ok' ? 'rules' : status;
-      messages.push(`Not allowed in this challenge: ${bad.join(', ')}. Allowed gates: ${req.allowedGates.join(', ')}.`);
+      messages.push(
+        `Not allowed in this challenge: ${bad.join(', ')}. Allowed gates: ${req.allowedGates.join(', ')}.`,
+      );
     }
   }
   if (req.maxGates !== undefined && gateCount > req.maxGates) {
@@ -161,7 +160,9 @@ export function describeRow(
 }
 
 /** Build the required truth table for display. */
-export function requiredTable(req: Pick<CircuitRequirement, 'inputs' | 'fn'>): { inputs: (0 | 1)[]; outputs: (0 | 1)[] }[] {
+export function requiredTable(
+  req: Pick<CircuitRequirement, 'inputs' | 'fn'>,
+): { inputs: (0 | 1)[]; outputs: (0 | 1)[] }[] {
   return allInputRows(req.inputs.length).map((bits) => ({
     inputs: bits,
     outputs: req.fn(bits.map((b) => b === 1)).map((b) => (b ? 1 : 0) as 0 | 1),

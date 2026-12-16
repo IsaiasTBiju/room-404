@@ -39,7 +39,8 @@ export function remaining(s: SearchState): number {
  */
 export function applyGuess(s: SearchState, value: number, target: number): SearchState {
   if (s.found) return s;
-  if (!Number.isInteger(value) || value < 1 || value > s.n) throw new RangeError('Guess is outside the records');
+  if (!Number.isInteger(value) || value < 1 || value > s.n)
+    throw new RangeError('Guess is outside the records');
   let { lo, hi } = s;
   let feedback: Feedback;
   if (value === target) feedback = 'found';

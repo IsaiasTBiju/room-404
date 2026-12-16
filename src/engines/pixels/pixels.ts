@@ -40,7 +40,10 @@ export function rowsToGrid(rows: string[], size: number): Grid | null {
 }
 
 export function gridsEqual(a: Grid, b: Grid): boolean {
-  return a.length === b.length && a.every((row, y) => row.length === b[y]!.length && row.every((v, x) => v === b[y]![x]));
+  return (
+    a.length === b.length &&
+    a.every((row, y) => row.length === b[y]!.length && row.every((v, x) => v === b[y]![x]))
+  );
 }
 
 export function diffCount(a: Grid, b: Grid): number {
@@ -71,7 +74,8 @@ export interface Rgb {
   b: number;
 }
 
-export const clampChannel = (v: number): number => Math.max(0, Math.min(255, Math.round(Number.isFinite(v) ? v : 0)));
+export const clampChannel = (v: number): number =>
+  Math.max(0, Math.min(255, Math.round(Number.isFinite(v) ? v : 0)));
 
 export function rgbEqual(a: Rgb, b: Rgb): boolean {
   return a.r === b.r && a.g === b.g && a.b === b.b;

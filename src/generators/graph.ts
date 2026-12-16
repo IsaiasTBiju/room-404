@@ -108,7 +108,10 @@ function attempt(rng: Rng, o: GraphGenOptions, labels: string[]): GeneratedGraph
   for (let i = 0; i < layerIds.length - 1; i++) {
     for (const u of layerIds[i]!) add(u, rng.pick(layerIds[i + 1]!));
     for (const v of layerIds[i + 1]!) {
-      if (!raw.some((e) => e.b === v || e.a === v) || !raw.some((e) => (e.b === v && layerIds[i]!.includes(e.a)))) {
+      if (
+        !raw.some((e) => e.b === v || e.a === v) ||
+        !raw.some((e) => e.b === v && layerIds[i]!.includes(e.a))
+      ) {
         add(rng.pick(layerIds[i]!), v);
       }
     }
@@ -120,7 +123,8 @@ function attempt(rng: Rng, o: GraphGenOptions, labels: string[]): GeneratedGraph
     for (const u of layerIds[i]!) for (const v of layerIds[i + 2]!) if (rng.chance(0.15)) add(u, v);
   }
   if (!o.directed) {
-    for (const ids of layerIds) for (let k = 0; k + 1 < ids.length; k++) if (rng.chance(0.2)) add(ids[k]!, ids[k + 1]!);
+    for (const ids of layerIds)
+      for (let k = 0; k + 1 < ids.length; k++) if (rng.chance(0.2)) add(ids[k]!, ids[k + 1]!);
   }
   const maxW = o.maxWeight ?? 9;
   const edges: GEdge[] = raw.map((e, i) => {
@@ -129,7 +133,11 @@ function attempt(rng: Rng, o: GraphGenOptions, labels: string[]): GeneratedGraph
     if (o.directed && rng.chance(0.22)) [a, b] = [b, a];
     return { id: `e${i}`, a, b, w: o.weighted ? rng.int(1, maxW) : 1 };
   });
-  return { graph: { nodes, edges, directed: o.directed, weighted: o.weighted }, start: layerIds[0]![0]!, end: layerIds[layerIds.length - 1]![0]! };
+  return {
+    graph: { nodes, edges, directed: o.directed, weighted: o.weighted },
+    start: layerIds[0]![0]!,
+    end: layerIds[layerIds.length - 1]![0]!,
+  };
 }
 
 function acceptable(g: GeneratedGraph, o: GraphGenOptions, strictLayout: boolean): boolean {
@@ -187,7 +195,10 @@ export function generateDisruption(seed: string, o: GraphGenOptions): DisruptedG
     const idx = rng.int(0, route.length - 2);
     const e = findEdge(g.graph, route[idx]!, route[idx + 1]!);
     if (!e) continue;
-    const graph: Graph = { ...g.graph, edges: g.graph.edges.map((x) => (x.id === e.id ? { ...x, failed: true } : x)) };
+    const graph: Graph = {
+      ...g.graph,
+      edges: g.graph.edges.map((x) => (x.id === e.id ? { ...x, failed: true } : x)),
+    };
     const before = cheapestCost(g.graph, g.start, g.end);
     const after = cheapestCost(graph, g.start, g.end);
     if (!isFinite(after) || after <= before) continue; // must have a route, and the failure must matter

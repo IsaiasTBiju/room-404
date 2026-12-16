@@ -87,7 +87,9 @@ describe('language builders agree with predicates (exhaustive up to length 9)', 
     expect(minimize(languageToAutomaton({ kind: 'endsWith', suffixes: ['1'] }))!.states).toHaveLength(2);
     expect(minimize(languageToAutomaton({ kind: 'endsWith', suffixes: ['01'] }))!.states).toHaveLength(3);
     expect(minimize(languageToAutomaton({ kind: 'contains', sub: '11' }))!.states).toHaveLength(3);
-    expect(minimize(languageToAutomaton({ kind: 'count', symbol: '1', mod: 2, rem: 0 }))!.states).toHaveLength(2);
+    expect(
+      minimize(languageToAutomaton({ kind: 'count', symbol: '1', mod: 2, rem: 0 }))!.states,
+    ).toHaveLength(2);
   });
   it('dropDeadState leaves an equivalent incomplete DFA', () => {
     const full = minimize(languageToAutomaton({ kind: 'startsWith', prefix: '10' }))!;
@@ -149,11 +151,15 @@ describe('validation', () => {
     const res = checkAutomaton(endsIn1, { mode: 'DFA', language: { kind: 'endsWith', suffixes: ['0'] } });
     expect(res.ok).toBe(false);
     expect(res.counterexample).toBeDefined();
-    expect(res.counterexample!.shouldAccept).toBe(matches({ kind: 'endsWith', suffixes: ['0'] }, res.counterexample!.input));
+    expect(res.counterexample!.shouldAccept).toBe(
+      matches({ kind: 'endsWith', suffixes: ['0'] }, res.counterexample!.input),
+    );
   });
   it('requires a start state', () => {
     const noStart = { ...endsIn1, start: null };
-    expect(checkAutomaton(noStart, { mode: 'DFA', language: { kind: 'endsWith', suffixes: ['1'] } }).status).toBe('invalid');
+    expect(
+      checkAutomaton(noStart, { mode: 'DFA', language: { kind: 'endsWith', suffixes: ['1'] } }).status,
+    ).toBe('invalid');
   });
   it('rejects nondeterministic transitions in DFA mode', () => {
     const nd = mk('a', ['b'], ['a0a', 'a1b', 'a1a', 'b0a', 'b1b']);
@@ -175,7 +181,9 @@ describe('meaningful nondeterminism', () => {
   const deterministic = mk('s', ['f'], ['s0a', 'a0f', 'a1f']);
   it('accepts a machine with essential branches', () => {
     expect(meaningfulNondeterminism(branching).ok).toBe(true);
-    expect(checkAutomaton(branching, { mode: 'NFA', language: lang, requireNondeterminism: true }).ok).toBe(true);
+    expect(checkAutomaton(branching, { mode: 'NFA', language: lang, requireNondeterminism: true }).ok).toBe(
+      true,
+    );
   });
   it('does not accept a purely deterministic machine just because it is in NFA mode', () => {
     const res = checkAutomaton(deterministic, { mode: 'NFA', language: lang, requireNondeterminism: true });
@@ -190,12 +198,18 @@ describe('meaningful nondeterminism', () => {
   });
   it('wrong language fails even with branching', () => {
     const wrong = mk('s', ['f'], ['s0a', 's0b', 'a0f', 'b0f']);
-    expect(checkAutomaton(wrong, { mode: 'NFA', language: lang, requireNondeterminism: true }).ok).toBe(false);
+    expect(checkAutomaton(wrong, { mode: 'NFA', language: lang, requireNondeterminism: true }).ok).toBe(
+      false,
+    );
   });
   it('ends-in-00-or-11 NFA built by guessing is accepted', () => {
     // standard guess construction: q0 loops, on 0 may go to p0 then 0 -> acc; on 1 may go to p1 then 1 -> acc
     const nfa = mk('q', ['f'], ['q0q', 'q1q', 'q0x', 'q1y', 'x0f', 'y1f']);
-    const res = checkAutomaton(nfa, { mode: 'NFA', language: { kind: 'endsWith', suffixes: ['00', '11'] }, requireNondeterminism: true });
+    const res = checkAutomaton(nfa, {
+      mode: 'NFA',
+      language: { kind: 'endsWith', suffixes: ['00', '11'] },
+      requireNondeterminism: true,
+    });
     expect(res.ok).toBe(true);
   });
 });

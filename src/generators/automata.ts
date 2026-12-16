@@ -1,10 +1,10 @@
+import { type ATransition, type Automaton, type Sym, cloneAutomaton } from '@/engines/automata/model';
 import {
-  type ATransition,
-  type Automaton,
-  type Sym,
-  cloneAutomaton,
-} from '@/engines/automata/model';
-import { type LanguageSpec, describeLanguage, languageToAutomaton, matches } from '@/engines/automata/language';
+  type LanguageSpec,
+  describeLanguage,
+  languageToAutomaton,
+  matches,
+} from '@/engines/automata/language';
 import type { AutomataSpec } from '@/types/challenge';
 import type { AutomatonRequirement } from '@/engines/automata/validate';
 import { autoLayout } from '@/engines/automata/layout';
@@ -107,7 +107,11 @@ export function generateRepair(seed: string): RepairInstance {
   throw new Error('Repair generation failed');
 }
 
-export function pickExamples(language: LanguageSpec, rng: Rng, count: number): { input: string; accept: boolean }[] {
+export function pickExamples(
+  language: LanguageSpec,
+  rng: Rng,
+  count: number,
+): { input: string; accept: boolean }[] {
   const pool: string[] = [];
   for (let len = 1; len <= 5; len++) {
     for (let v = 0; v < 1 << len; v++) pool.push(v.toString(2).padStart(len, '0'));
@@ -149,7 +153,8 @@ export function generateTrace(seed: string): TraceInstance {
     const s = mk(want);
     if (s) strings.push(s);
   }
-  for (const fallback of ['01011', '10100', '00110']) if (strings.length < 3 && !strings.includes(fallback)) strings.push(fallback);
+  for (const fallback of ['01011', '10100', '00110'])
+    if (strings.length < 3 && !strings.includes(fallback)) strings.push(fallback);
   return { machine, strings: rng.shuffle(strings) };
 }
 
@@ -225,7 +230,9 @@ export function generateAutomataBuild(
   let maxStates: number | undefined;
   if (spec.maxStates === 'min') maxStates = minimal;
   else if (typeof spec.maxStates === 'number') maxStates = spec.maxStates;
-  const starter = spec.optimise ? redundantDfa(spec.language, seed, 3) : { states: [], start: null, transitions: [] };
+  const starter = spec.optimise
+    ? redundantDfa(spec.language, seed, 3)
+    : { states: [], start: null, transitions: [] };
   const nfaSize = languageToAutomaton(spec.language).states.length;
   return {
     requirement: {

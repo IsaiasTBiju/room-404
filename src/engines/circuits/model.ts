@@ -73,7 +73,7 @@ export function evalGate(kind: GateType, a: 0 | 1, b: 0 | 1 = 0): 0 | 1 {
     case 'NOR':
       return ((a | b) ^ 1) as 0 | 1;
     case 'XNOR':
-      return ((a ^ b) ^ 1) as 0 | 1;
+      return (a ^ b ^ 1) as 0 | 1;
   }
 }
 

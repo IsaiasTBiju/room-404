@@ -24,7 +24,8 @@ export const ACT3: Challenge[] = [
     ],
     success: 'Cooling relay corrected.',
     explanation: 'NAND means NOT-AND. It outputs 0 only when both inputs are 1, and 1 in every other case.',
-    deeper: 'NAND is a "universal" gate: any other gate or circuit can be built using NAND gates alone. You will try this in the engineering workshop.',
+    deeper:
+      'NAND is a "universal" gate: any other gate or circuit can be built using NAND gates alone. You will try this in the engineering workshop.',
     realWorld: 'Flash memory in phones and SSDs is literally named after NAND gates.',
     minutes: 3,
     prerequisites: ['c11'],
@@ -48,7 +49,8 @@ export const ACT3: Challenge[] = [
     system: 'power',
     act: 3,
     difficulty: 3,
-    narrative: 'The silent alarm must trigger only when BOTH motion sensors are inactive: nothing should be moving.',
+    narrative:
+      'The silent alarm must trigger only when BOTH motion sensors are inactive: nothing should be moving.',
     objective: 'Work out the rule and trigger the alarm when both inputs are off.',
     learningObjective: 'Discover NOR: the inverse of OR.',
     instructions: [
@@ -63,8 +65,10 @@ export const ACT3: Challenge[] = [
     ],
     success: 'Silent alarm armed.',
     explanation: 'NOR means NOT-OR. It outputs 1 only when both inputs are 0.',
-    deeper: 'NOR is also a universal gate. The Apollo guidance computer was built almost entirely from NOR gates.',
-    realWorld: 'Many early computers, including the one that guided Apollo to the Moon, were built from NOR gates.',
+    deeper:
+      'NOR is also a universal gate. The Apollo guidance computer was built almost entirely from NOR gates.',
+    realWorld:
+      'Many early computers, including the one that guided Apollo to the Moon, were built from NOR gates.',
     minutes: 3,
     prerequisites: ['c17'],
     workshop: true,
@@ -87,7 +91,8 @@ export const ACT3: Challenge[] = [
     system: 'power',
     act: 3,
     difficulty: 3,
-    narrative: 'Two redundant sensors must agree before the system trusts a reading. The comparator should light up when both signals match.',
+    narrative:
+      'Two redundant sensors must agree before the system trusts a reading. The comparator should light up when both signals match.',
     objective: 'Make the signals match, and predict when the comparator is on.',
     learningObjective: 'Discover XNOR: the inverse of XOR, which detects equal inputs.',
     instructions: [
@@ -101,8 +106,10 @@ export const ACT3: Challenge[] = [
       'Set both switches to the same value.',
     ],
     success: 'Comparator calibrated.',
-    explanation: 'XNOR means NOT-XOR. It outputs 1 when its inputs match, so it works as an equality checker for single bits.',
-    deeper: 'To compare two multi-bit numbers, compute XNOR on each pair of bits, then AND all the results together.',
+    explanation:
+      'XNOR means NOT-XOR. It outputs 1 when its inputs match, so it works as an equality checker for single bits.',
+    deeper:
+      'To compare two multi-bit numbers, compute XNOR on each pair of bits, then AND all the results together.',
     realWorld: 'Memory caches and error checkers use equality comparators on every memory access.',
     minutes: 3,
     prerequisites: ['c18'],
@@ -126,7 +133,8 @@ export const ACT3: Challenge[] = [
     system: 'workstation',
     act: 3,
     difficulty: 3,
-    narrative: 'A compound circuit has been corrupted. One part is wrong, and the circuit no longer matches its specification.',
+    narrative:
+      'A compound circuit has been corrupted. One part is wrong, and the circuit no longer matches its specification.',
     objective: 'Inspect the failing tests and repair the circuit.',
     learningObjective: 'Debug a circuit by comparing its behaviour with a specification.',
     instructions: [
@@ -140,9 +148,12 @@ export const ACT3: Challenge[] = [
       'Exactly one component is responsible. Check each gate’s rule against what it should do.',
     ],
     success: 'Circuit repaired. All tests pass.',
-    explanation: 'Debugging means comparing what happens with what should happen, then narrowing down where they first differ.',
-    deeper: 'Engineers use truth tables and test benches. Finding a bug is faster when you can see the first row that fails.',
-    realWorld: 'Chip makers spend more time verifying designs than creating them. A bug in silicon cannot be patched.',
+    explanation:
+      'Debugging means comparing what happens with what should happen, then narrowing down where they first differ.',
+    deeper:
+      'Engineers use truth tables and test benches. Finding a bug is faster when you can see the first row that fails.',
+    realWorld:
+      'Chip makers spend more time verifying designs than creating them. A bug in silicon cannot be patched.',
     minutes: 6,
     prerequisites: ['c16'],
     workshop: false,
@@ -157,7 +168,8 @@ export const ACT3: Challenge[] = [
     system: 'display',
     act: 3,
     difficulty: 3,
-    narrative: 'The display can show colours again, but every colour must be mixed from red, green and blue light.',
+    narrative:
+      'The display can show colours again, but every colour must be mixed from red, green and blue light.',
     objective: 'Reproduce each target colour using the RGB controls.',
     learningObjective: 'Understand additive colour: every pixel colour is three numbers from 0 to 255.',
     instructions: [
@@ -171,7 +183,8 @@ export const ACT3: Challenge[] = [
       'Round 3 needs only to be close. The target levels are written next to the swatch.',
     ],
     success: 'Colour channels recovered.',
-    explanation: 'Screens mix red, green and blue light. Each channel is stored as a number from 0 to 255, so one pixel needs three numbers.',
+    explanation:
+      'Screens mix red, green and blue light. Each channel is stored as a number from 0 to 255, so one pixel needs three numbers.',
     deeper: 'With 256 levels per channel there are 256³ ≈ 16.7 million possible colours.',
     realWorld: 'Photos, web pages and games all store colours as RGB numbers.',
     minutes: 4,
@@ -188,7 +201,8 @@ export const ACT3: Challenge[] = [
     system: 'archive',
     act: 3,
     difficulty: 3,
-    narrative: 'The archive now holds 100 records. You have only seven comparisons before the security lock engages.',
+    narrative:
+      'The archive now holds 100 records. You have only seven comparisons before the security lock engages.',
     objective: 'Locate the hidden record within seven guesses.',
     learningObjective: 'Apply binary search to a bigger archive and track the remaining interval.',
     instructions: [
@@ -203,7 +217,8 @@ export const ACT3: Challenge[] = [
     ],
     success: 'Record found within the limit.',
     explanation: 'With 100 records, binary search needs at most 7 guesses, because 2⁷ = 128 is at least 100.',
-    deeper: 'The worst case for n records is ⌊log₂ n⌋ + 1 comparisons. Doubling the archive adds only one more guess.',
+    deeper:
+      'The worst case for n records is ⌊log₂ n⌋ + 1 comparisons. Doubling the archive adds only one more guess.',
     realWorld: 'Looking up a contact in a sorted phone book works in the same way.',
     minutes: 4,
     prerequisites: ['c08'],
@@ -219,7 +234,8 @@ export const ACT3: Challenge[] = [
     system: 'auth',
     act: 3,
     difficulty: 3,
-    narrative: 'The authentication machine is damaged: some transitions are missing or point to the wrong state.',
+    narrative:
+      'The authentication machine is damaged: some transitions are missing or point to the wrong state.',
     objective: 'Repair the transitions so the machine accepts exactly the required strings.',
     learningObjective: 'Repair a DFA so its language matches a requirement.',
     instructions: [
@@ -233,9 +249,11 @@ export const ACT3: Challenge[] = [
       'Think about what each state remembers, then decide where each symbol should lead.',
     ],
     success: 'State machine repaired.',
-    explanation: 'A DFA is correct if it accepts exactly the right strings. Repairing means tracing examples to find which transition sends a string to the wrong place.',
+    explanation:
+      'A DFA is correct if it accepts exactly the right strings. Repairing means tracing examples to find which transition sends a string to the wrong place.',
     deeper: 'Each state represents a piece of information the machine remembers about the input so far.',
-    realWorld: 'Protocol designers check state machines carefully: a single wrong transition can be a security flaw.',
+    realWorld:
+      'Protocol designers check state machines carefully: a single wrong transition can be a security flaw.',
     minutes: 5,
     prerequisites: ['c15'],
     workshop: true,
@@ -250,9 +268,11 @@ export const ACT3: Challenge[] = [
     system: 'auth',
     act: 3,
     difficulty: 3,
-    narrative: 'A second authentication machine is different: on some inputs it can take more than one transition at once.',
+    narrative:
+      'A second authentication machine is different: on some inputs it can take more than one transition at once.',
     objective: 'Step through the inputs, identify the active states, and decide if each string is accepted.',
-    learningObjective: 'Understand NFAs: multiple active states, and acceptance if any path ends in an accepting state.',
+    learningObjective:
+      'Understand NFAs: multiple active states, and acceptance if any path ends in an accepting state.',
     instructions: [
       'Press Next symbol to consume the input one symbol at a time.',
       'Several states can be active at once. Each is a different possible path.',
@@ -266,7 +286,8 @@ export const ACT3: Challenge[] = [
     success: 'Branching understood. Engineering workstations are now accessible.',
     explanation:
       'A nondeterministic finite automaton (NFA) can have several active states. It accepts if at least one valid path ends in an accepting state after all the input is consumed.',
-    deeper: 'NFAs recognise exactly the same languages as DFAs, but are often much smaller and easier to design. Any NFA can be converted to a DFA by tracking the set of active states.',
+    deeper:
+      'NFAs recognise exactly the same languages as DFAs, but are often much smaller and easier to design. Any NFA can be converted to a DFA by tracking the set of active states.',
     realWorld: 'Regular-expression engines used in search and text editors are based on NFAs.',
     minutes: 6,
     prerequisites: ['c23'],

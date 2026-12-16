@@ -27,15 +27,35 @@ export function coreOfAct(act: number): Challenge[] {
 export const FINAL_CHALLENGE_ID = 'c40';
 
 /** Curated route ids (about 27 of the 40 core challenges). */
-export const WORKSHOP_STANDARD: readonly string[] = CORE_CHALLENGES.filter((c) => c.workshop).map((c) => c.id);
+export const WORKSHOP_STANDARD: readonly string[] = CORE_CHALLENGES.filter((c) => c.workshop).map(
+  (c) => c.id,
+);
 
 /** Shorter route for ~25-minute sessions. */
 export const WORKSHOP_EXPRESS: readonly string[] = [
-  'c01', 'c02', 'c04', 'c05', 'c06', 'c07', 'c08',
-  'c09', 'c10', 'c13', 'c14', 'c15', 'c16',
-  'c17', 'c19', 'c23', 'c24',
-  'c25', 'c26', 'c31', 'c32',
-  'c38', 'c40',
+  'c01',
+  'c02',
+  'c04',
+  'c05',
+  'c06',
+  'c07',
+  'c08',
+  'c09',
+  'c10',
+  'c13',
+  'c14',
+  'c15',
+  'c16',
+  'c17',
+  'c19',
+  'c23',
+  'c24',
+  'c25',
+  'c26',
+  'c31',
+  'c32',
+  'c38',
+  'c40',
 ];
 
 export type RouteId = 'standard' | 'express' | 'full';

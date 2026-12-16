@@ -1,11 +1,10 @@
+import { ALL_GATES, type Circuit, type GateType, evalGate, inputArity } from '@/engines/circuits/model';
 import {
-  ALL_GATES,
-  type Circuit,
-  type GateType,
-  evalGate,
-  inputArity,
-} from '@/engines/circuits/model';
-import { type CircuitTemplate, type TemplateGate, blankWorkspace, buildFromTemplate } from '@/engines/circuits/template';
+  type CircuitTemplate,
+  type TemplateGate,
+  blankWorkspace,
+  buildFromTemplate,
+} from '@/engines/circuits/template';
 import { type CircuitRequirement, allInputRows, checkCircuit } from '@/engines/circuits/validate';
 import { Rng } from '@/utils/rng';
 
@@ -32,7 +31,10 @@ export function slotIds(t: SlotTemplate): string[] {
   return t.gates.filter((g) => g.kind === undefined).map((g) => g.id);
 }
 
-export function templateWith(t: SlotTemplate, choice: Record<string, GateType | undefined>): CircuitTemplate | null {
+export function templateWith(
+  t: SlotTemplate,
+  choice: Record<string, GateType | undefined>,
+): CircuitTemplate | null {
   const gates: TemplateGate[] = [];
   for (const g of t.gates) {
     const kind = g.kind ?? choice[g.id];
@@ -50,7 +52,10 @@ export function circuitWith(t: SlotTemplate, choice: Record<string, GateType | u
 const TWO_INPUT: GateType[] = ['AND', 'OR', 'XOR', 'NAND', 'NOR', 'XNOR'];
 
 /** All slot assignments that make the circuit satisfy fn (used for generation and tests). */
-export function satisfyingAssignments(t: SlotTemplate, fn: CircuitRequirement['fn']): Record<string, GateType>[] {
+export function satisfyingAssignments(
+  t: SlotTemplate,
+  fn: CircuitRequirement['fn'],
+): Record<string, GateType>[] {
   const slots = t.gates.filter((g) => g.kind === undefined);
   const results: Record<string, GateType>[] = [];
   const rec = (i: number, cur: Record<string, GateType>) => {
@@ -176,13 +181,21 @@ const SECURITY_DEFS: MissingDef[] = [
 function pickExampleRows(def: MissingDef, rng: Rng): number[] {
   const n = def.template.inputs.length;
   const total = 1 << n;
-  if (n > 2) return rng.shuffle([...Array(total).keys()]).slice(0, Math.min(5, total - 1)).sort((a, b) => a - b);
+  if (n > 2)
+    return rng
+      .shuffle([...Array(total).keys()])
+      .slice(0, Math.min(5, total - 1))
+      .sort((a, b) => a - b);
   // For AND/OR: ensure the rows that tell AND and OR apart are visible
   const hidden = rng.pick([0, 3]);
   return [...Array(total).keys()].filter((i) => i !== hidden);
 }
 
-export function generateMissingRounds(seed: string, family: 'basic' | 'security', rounds: number): MissingRound[] {
+export function generateMissingRounds(
+  seed: string,
+  family: 'basic' | 'security',
+  rounds: number,
+): MissingRound[] {
   const rng = new Rng(seed);
   const defs = family === 'basic' ? rng.shuffle(BASIC_DEFS) : rng.shuffle(SECURITY_DEFS);
   return defs.slice(0, rounds).map((d) => ({
@@ -280,7 +293,11 @@ export function generateDebug(seed: string): DebugInstance {
   const rng = new Rng(seed);
   for (let guard = 0; guard < 50; guard++) {
     const def = rng.pick(DEBUG_DEFS);
-    const req: CircuitRequirement = { inputs: def.template.inputs, outputs: [def.template.output], fn: def.fn };
+    const req: CircuitRequirement = {
+      inputs: def.template.inputs,
+      outputs: [def.template.output],
+      fn: def.fn,
+    };
     const good = satisfyingAssignments(def.template, def.fn);
     if (good.length === 0) continue;
     const base = rng.pick(good);
@@ -311,7 +328,9 @@ export function generateDebug(seed: string): DebugInstance {
         g.in.forEach((src, port) => {
           for (const alt of available) {
             if (alt === src) continue;
-            const gates = tpl.gates.map((x) => (x.id === g.id ? { ...x, in: x.in.map((s, p) => (p === port ? alt : s)) } : x));
+            const gates = tpl.gates.map((x) =>
+              x.id === g.id ? { ...x, in: x.in.map((s, p) => (p === port ? alt : s)) } : x,
+            );
             const c = buildFromTemplate({ ...tpl, gates }, true);
             if (!checkCircuit(c, req).ok) options.push(gates);
           }
@@ -433,7 +452,11 @@ function tableText(inputs: string[]): string {
 export function circuitFunction(c: Circuit, inputs: string[], outputs: string[]): CircuitRequirement['fn'] {
   const table = new Map<string, boolean[]>();
   const ev = checkCircuit(c, { inputs, outputs, fn: () => outputs.map(() => false) });
-  for (const row of ev.rows) table.set(row.inputs.join(''), row.actual.map((a) => a === 1));
+  for (const row of ev.rows)
+    table.set(
+      row.inputs.join(''),
+      row.actual.map((a) => a === 1),
+    );
   return (bits) => table.get(bits.map((b) => (b ? '1' : '0')).join('')) ?? outputs.map(() => false);
 }
 
@@ -459,7 +482,11 @@ export function generateBuild(seed: string, kind: BuildKind): BuildInstance {
           'The output activates when either A or B is active, provided C is inactive.',
           'Build any circuit that behaves this way. You choose the gates and the wiring.',
         ],
-        requirement: { inputs: ['A', 'B', 'C'], outputs: ['Override'], fn: ([a, b, c]) => [(a! || b!) && !c!] },
+        requirement: {
+          inputs: ['A', 'B', 'C'],
+          outputs: ['Override'],
+          fn: ([a, b, c]) => [(a! || b!) && !c!],
+        },
         start: blankWorkspace(['A', 'B', 'C'], ['Override']),
         showTable: true,
         toolboxGates: [...ALL_GATES],
@@ -468,7 +495,13 @@ export function generateBuild(seed: string, kind: BuildKind): BuildInstance {
       return {
         title: 'NOT from NAND',
         description: ['Build a NOT gate. Only NAND gates are allowed.'],
-        requirement: { inputs: ['A'], outputs: ['Q'], fn: ([a]) => [!a!], allowedGates: ['NAND'], minGates: 1 },
+        requirement: {
+          inputs: ['A'],
+          outputs: ['Q'],
+          fn: ([a]) => [!a!],
+          allowedGates: ['NAND'],
+          minGates: 1,
+        },
         start: blankWorkspace(['A'], ['Q']),
         showTable: true,
         toolboxGates: ['NAND'],
@@ -477,7 +510,13 @@ export function generateBuild(seed: string, kind: BuildKind): BuildInstance {
       return {
         title: 'AND from NAND',
         description: ['Build an AND gate. Only NAND gates are allowed.'],
-        requirement: { inputs: ['A', 'B'], outputs: ['Q'], fn: ([a, b]) => [a! && b!], allowedGates: ['NAND'], minGates: 1 },
+        requirement: {
+          inputs: ['A', 'B'],
+          outputs: ['Q'],
+          fn: ([a, b]) => [a! && b!],
+          allowedGates: ['NAND'],
+          minGates: 1,
+        },
         start: blankWorkspace(['A', 'B'], ['Q']),
         showTable: true,
         toolboxGates: ['NAND'],
@@ -486,7 +525,13 @@ export function generateBuild(seed: string, kind: BuildKind): BuildInstance {
       return {
         title: 'OR from NAND',
         description: ['Build an OR gate. Only NAND gates are allowed.'],
-        requirement: { inputs: ['A', 'B'], outputs: ['Q'], fn: ([a, b]) => [a! || b!], allowedGates: ['NAND'], minGates: 1 },
+        requirement: {
+          inputs: ['A', 'B'],
+          outputs: ['Q'],
+          fn: ([a, b]) => [a! || b!],
+          allowedGates: ['NAND'],
+          minGates: 1,
+        },
         start: blankWorkspace(['A', 'B'], ['Q']),
         showTable: true,
         toolboxGates: ['NAND'],
@@ -510,7 +555,10 @@ export function generateBuild(seed: string, kind: BuildKind): BuildInstance {
     case 'fullAdder':
       return {
         title: 'Full adder',
-        description: ['Add three bits: A, B and Carry In.', 'Sum is the right-hand digit; Carry Out is the left-hand digit.'],
+        description: [
+          'Add three bits: A, B and Carry In.',
+          'Sum is the right-hand digit; Carry Out is the left-hand digit.',
+        ],
         requirement: {
           inputs: ['A', 'B', 'Cin'],
           outputs: ['Sum', 'Cout'],

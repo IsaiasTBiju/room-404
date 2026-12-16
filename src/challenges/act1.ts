@@ -9,7 +9,8 @@ export const ACT1: Challenge[] = [
     system: 'power',
     act: 1,
     difficulty: 1,
-    narrative: 'The lights are dead. A small relay controls the emergency power, but it will not switch on by itself.',
+    narrative:
+      'The lights are dead. A small relay controls the emergency power, but it will not switch on by itself.',
     objective: 'Play with the two switches, then turn the power light ON.',
     learningObjective: 'Discover that an AND gate outputs 1 only when both inputs are 1.',
     instructions: [
@@ -27,7 +28,8 @@ export const ACT1: Challenge[] = [
       'This component is an AND gate: the output is 1 only when BOTH inputs are 1. Every other combination gives 0.',
     deeper:
       'Logic gates are the building blocks of every processor. A gate looks at its input wires (1 = high voltage, 0 = low voltage) and sets its output wire using a fixed rule. The rule can be written as a truth table.',
-    realWorld: 'Processors contain billions of tiny gates like this one, switching billions of times per second.',
+    realWorld:
+      'Processors contain billions of tiny gates like this one, switching billions of times per second.',
     minutes: 2,
     prerequisites: [],
     workshop: true,
@@ -50,7 +52,8 @@ export const ACT1: Challenge[] = [
     system: 'power',
     act: 1,
     difficulty: 1,
-    narrative: 'A backup generator can run from solar panels or from a battery. It needs at least one of them.',
+    narrative:
+      'A backup generator can run from solar panels or from a battery. It needs at least one of them.',
     objective: 'Try the combinations, then start the generator.',
     learningObjective: 'Discover that an OR gate outputs 1 when at least one input is 1.',
     instructions: [
@@ -64,7 +67,8 @@ export const ACT1: Challenge[] = [
       'Turn on just one switch.',
     ],
     success: 'Backup generator online.',
-    explanation: 'This is an OR gate: the output is 1 when at least one input is 1. It only stays 0 when both inputs are 0.',
+    explanation:
+      'This is an OR gate: the output is 1 when at least one input is 1. It only stays 0 when both inputs are 0.',
     deeper:
       'OR is "inclusive": if both inputs are 1 the output is still 1. Later you will meet XOR, which is "exclusive" and behaves differently in that one row.',
     realWorld: 'Alarm systems often use OR: sound the alarm if the door OR the window sensor triggers.',
@@ -90,7 +94,8 @@ export const ACT1: Challenge[] = [
     system: 'power',
     act: 1,
     difficulty: 1,
-    narrative: 'A gate has been ripped out of the power controller. Examples of how it should behave are still in the logs.',
+    narrative:
+      'A gate has been ripped out of the power controller. Examples of how it should behave are still in the logs.',
     objective: 'Choose the gate that makes the circuit behave as required.',
     learningObjective: 'Choose between AND and OR by checking behaviour against examples.',
     instructions: [
@@ -106,8 +111,10 @@ export const ACT1: Challenge[] = [
     success: 'Component identified. Behaviour verified for every input combination.',
     explanation:
       'You chose a gate by checking its behaviour. The game tested all four input combinations, because a gate is defined by its complete truth table.',
-    deeper: 'Engineers verify circuits by exhaustive testing when they are small. With n inputs there are 2^n combinations.',
-    realWorld: 'Chip designers use automated tools that test thousands of input patterns before manufacturing.',
+    deeper:
+      'Engineers verify circuits by exhaustive testing when they are small. With n inputs there are 2^n combinations.',
+    realWorld:
+      'Chip designers use automated tools that test thousands of input patterns before manufacturing.',
     minutes: 3,
     prerequisites: ['c02'],
     workshop: false,
@@ -122,7 +129,8 @@ export const ACT1: Challenge[] = [
     system: 'terminal',
     act: 1,
     difficulty: 1,
-    narrative: 'The power register stores a number using four switches. It has been wiped, and must be set to the voltage level shown.',
+    narrative:
+      'The power register stores a number using four switches. It has been wiped, and must be set to the voltage level shown.',
     objective: 'Set the four binary switches so the register shows the target number.',
     learningObjective: 'Understand that each binary digit has a positional weight of 8, 4, 2 or 1.',
     instructions: [
@@ -155,7 +163,8 @@ export const ACT1: Challenge[] = [
     system: 'display',
     act: 1,
     difficulty: 1,
-    narrative: 'The display terminal shows static. A backup image is stored in memory as a grid of 0s and 1s.',
+    narrative:
+      'The display terminal shows static. A backup image is stored in memory as a grid of 0s and 1s.',
     objective: 'Light the right pixels to rebuild the stored image.',
     learningObjective: 'Understand that a picture can be stored as a grid of 0s (dark) and 1s (lit).',
     instructions: [
@@ -169,8 +178,10 @@ export const ACT1: Challenge[] = [
       'The numbers under your grid should match the picture: 1 where the picture is lit.',
     ],
     success: 'Display restored.',
-    explanation: 'A black-and-white image is just a grid of bits. Each pixel is 0 (dark) or 1 (lit), and the computer stores the grid row by row.',
-    deeper: 'Greyscale and colour images use more bits per pixel. A photograph is the same idea with millions of pixels.',
+    explanation:
+      'A black-and-white image is just a grid of bits. Each pixel is 0 (dark) or 1 (lit), and the computer stores the grid row by row.',
+    deeper:
+      'Greyscale and colour images use more bits per pixel. A photograph is the same idea with millions of pixels.',
     realWorld: 'Your phone screen is a grid of millions of pixels, each set by numbers stored in memory.',
     minutes: 3,
     prerequisites: ['c04'],
@@ -186,7 +197,8 @@ export const ACT1: Challenge[] = [
     system: 'network',
     act: 1,
     difficulty: 1,
-    narrative: 'The machine’s computers are connected by cables, but the map is damaged. A message must reach the destination.',
+    narrative:
+      'The machine’s computers are connected by cables, but the map is damaged. A message must reach the destination.',
     objective: 'Build a route of connected computers from the START to the DESTINATION.',
     learningObjective: 'Learn the words node (computer), edge (connection) and path (a route of edges).',
     instructions: [
@@ -202,13 +214,19 @@ export const ACT1: Challenge[] = [
     success: 'Route established. Messages can flow again.',
     explanation:
       'A graph is a set of nodes joined by edges. A path is a sequence of nodes where every neighbouring pair is connected by an edge.',
-    deeper: 'Graphs model friendships, roads, websites and computer networks. Almost everything with connections can be drawn as a graph.',
+    deeper:
+      'Graphs model friendships, roads, websites and computer networks. Almost everything with connections can be drawn as a graph.',
     realWorld: 'The internet is a gigantic graph of computers and routers.',
     minutes: 2,
     prerequisites: [],
     workshop: true,
     bonus: false,
-    spec: { engine: 'graph', kind: 'route', goal: 'any', gen: { nodes: 5, directed: false, weighted: false, minFewest: 2 } },
+    spec: {
+      engine: 'graph',
+      kind: 'route',
+      goal: 'any',
+      gen: { nodes: 5, directed: false, weighted: false, minFewest: 2 },
+    },
   },
   {
     id: 'c07',
@@ -218,7 +236,8 @@ export const ACT1: Challenge[] = [
     system: 'network',
     act: 1,
     difficulty: 1,
-    narrative: 'Every connection a message uses delays it. The urgent transmission must travel through as few connections as possible.',
+    narrative:
+      'Every connection a message uses delays it. The urgent transmission must travel through as few connections as possible.',
     objective: 'Find a route with the fewest possible connections.',
     learningObjective: 'Find the shortest path in an unweighted graph: the route with the fewest edges.',
     instructions: [
@@ -234,13 +253,19 @@ export const ACT1: Challenge[] = [
     success: 'Fastest route found. Transmission sent.',
     explanation:
       'The shortest path in an unweighted graph has the fewest edges. Computers find it with breadth-first search, which explores neighbours layer by layer.',
-    deeper: 'Breadth-first search guarantees the first time it reaches a node is along a shortest path, because it never explores a longer route before a shorter one.',
+    deeper:
+      'Breadth-first search guarantees the first time it reaches a node is along a shortest path, because it never explores a longer route before a shorter one.',
     realWorld: 'Social networks use shortest paths to show how many "steps" separate two people.',
     minutes: 3,
     prerequisites: ['c06'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'graph', kind: 'route', goal: 'fewest', gen: { nodes: 6, directed: false, weighted: false, minFewest: 3 } },
+    spec: {
+      engine: 'graph',
+      kind: 'route',
+      goal: 'fewest',
+      gen: { nodes: 6, directed: false, weighted: false, minFewest: 3 },
+    },
   },
   {
     id: 'c08',
@@ -250,7 +275,8 @@ export const ACT1: Challenge[] = [
     system: 'archive',
     act: 1,
     difficulty: 1,
-    narrative: 'The main computer needs a lost file. The archive holds 16 records in sorted order. Each guess tells you whether to go higher or lower.',
+    narrative:
+      'The main computer needs a lost file. The archive holds 16 records in sorted order. Each guess tells you whether to go higher or lower.',
     objective: 'Find the hidden record number.',
     learningObjective: 'Discover that guessing the middle halves the search space each time.',
     instructions: [
@@ -266,7 +292,8 @@ export const ACT1: Challenge[] = [
     success: 'File recovered. The main computer comes online!',
     explanation:
       'Binary search repeatedly guesses the middle of the remaining records and discards half. For 16 records it needs at most 5 guesses.',
-    deeper: 'Each guess halves the problem: 16 → 8 → 4 → 2 → 1. The number of guesses grows like log₂ of the size, which is very slow growth.',
+    deeper:
+      'Each guess halves the problem: 16 → 8 → 4 → 2 → 1. The number of guesses grows like log₂ of the size, which is very slow growth.',
     realWorld: 'Databases and dictionaries use binary search to find entries without reading everything.',
     minutes: 4,
     prerequisites: [],

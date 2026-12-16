@@ -1,0 +1,7 @@
+/* Styles for puzzle engine workspaces. */
+.engine-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}

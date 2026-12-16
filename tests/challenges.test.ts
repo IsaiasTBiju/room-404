@@ -103,13 +103,18 @@ describe('challenge definitions', () => {
     }
   });
   it('bonus challenges depend on core concepts, never the reverse', () => {
-    for (const c of CORE_CHALLENGES) for (const p of c.prerequisites) expect(getChallenge(p)!.bonus).toBe(false);
+    for (const c of CORE_CHALLENGES)
+      for (const p of c.prerequisites) expect(getChallenge(p)!.bonus).toBe(false);
   });
   it('workshop route has 24-28 core challenges covering every topic', () => {
     expect(WORKSHOP_STANDARD.length).toBeGreaterThanOrEqual(24);
     expect(WORKSHOP_STANDARD.length).toBeLessThanOrEqual(28);
     const chosen = WORKSHOP_STANDARD.map((id) => getChallenge(id)!);
-    const gates = new Set(chosen.filter((c) => c.spec.engine === 'circuit' && c.spec.kind === 'explore').map((c) => (c.spec as { gate: string }).gate));
+    const gates = new Set(
+      chosen
+        .filter((c) => c.spec.engine === 'circuit' && c.spec.kind === 'explore')
+        .map((c) => (c.spec as { gate: string }).gate),
+    );
     expect([...gates].sort()).toEqual([...ALL_GATES].sort());
     const topics = new Set(chosen.map((c) => c.topic));
     expect(topics.size).toBe(6);
@@ -126,7 +131,9 @@ describe('challenge definitions', () => {
   });
   it('interleaves topics (no act is a single topic)', () => {
     for (let act = 1; act <= 5; act++) {
-      expect(new Set(CORE_CHALLENGES.filter((c) => c.act === act).map((c) => c.topic)).size).toBeGreaterThanOrEqual(3);
+      expect(
+        new Set(CORE_CHALLENGES.filter((c) => c.act === act).map((c) => c.topic)).size,
+      ).toBeGreaterThanOrEqual(3);
     }
   });
 });
@@ -211,9 +218,15 @@ describe('circuit challenges are solvable and validate by behaviour', () => {
   }
   it('NAND-only constructions pass restricted validation and reject other gates', () => {
     const b = generateBuild('x', 'nandNot');
-    const nandSol = synthesize({ inputs: b.requirement.inputs, outputs: b.requirement.outputs, fn: b.requirement.fn }, true);
+    const nandSol = synthesize(
+      { inputs: b.requirement.inputs, outputs: b.requirement.outputs, fn: b.requirement.fn },
+      true,
+    );
     expect(checkCircuit(nandSol, b.requirement).ok).toBe(true);
-    const plain = synthesize({ inputs: b.requirement.inputs, outputs: b.requirement.outputs, fn: b.requirement.fn }, false);
+    const plain = synthesize(
+      { inputs: b.requirement.inputs, outputs: b.requirement.outputs, fn: b.requirement.fn },
+      false,
+    );
     expect(checkCircuit(plain, b.requirement).status).toBe('rules');
   });
   it('wrong slot choices are rejected in missing-component rounds', () => {
@@ -228,7 +241,9 @@ describe('circuit challenges are solvable and validate by behaviour', () => {
 
 describe('binary and pixel challenges', () => {
   const byKind = (engine: string, kind?: string) =>
-    ALL_CHALLENGES.filter((c) => c.spec.engine === engine && (!kind || (c.spec as { kind?: string }).kind === kind));
+    ALL_CHALLENGES.filter(
+      (c) => c.spec.engine === engine && (!kind || (c.spec as { kind?: string }).kind === kind),
+    );
   for (const c of byKind('binary', 'setValue')) {
     const spec = c.spec as { min: number; max: number };
     check(c, (s) => {
@@ -363,18 +378,23 @@ describe('automata challenges', () => {
           const a = generateAccept(s);
           expect(accepts(a.machine, '')).toBe(false);
           let found = '';
-          for (const w of stringsUpTo(6)) if (accepts(a.machine, w)) {
-            found = w;
-            break;
-          }
+          for (const w of stringsUpTo(6))
+            if (accepts(a.machine, w)) {
+              found = w;
+              break;
+            }
           expect(found.length).toBeGreaterThan(0);
           break;
         }
         case 'repair': {
           const r = generateRepair(s);
           const fixed = minimize(languageToAutomaton(r.language))!;
-          expect(checkAutomaton(fixed, { mode: 'DFA', language: r.language, requireComplete: true }).ok).toBe(true);
-          expect(checkAutomaton(r.broken, { mode: 'DFA', language: r.language, requireComplete: true }).ok).toBe(false);
+          expect(checkAutomaton(fixed, { mode: 'DFA', language: r.language, requireComplete: true }).ok).toBe(
+            true,
+          );
+          expect(
+            checkAutomaton(r.broken, { mode: 'DFA', language: r.language, requireComplete: true }).ok,
+          ).toBe(false);
           expect(r.examples.length).toBeGreaterThanOrEqual(4);
           break;
         }
@@ -389,7 +409,10 @@ describe('automata challenges', () => {
         case 'build': {
           const inst = generateAutomataBuild(s, spec);
           // algorithmic fixture: build a valid machine from the language builder, never from a stored answer
-          const ref = spec.mode === 'DFA' ? minimize(languageToAutomaton(spec.language))! : languageToAutomaton(spec.language);
+          const ref =
+            spec.mode === 'DFA'
+              ? minimize(languageToAutomaton(spec.language))!
+              : languageToAutomaton(spec.language);
           const req = { ...inst.requirement, requireComplete: false };
           expect(checkAutomaton(ref, req).ok).toBe(true);
           if (spec.optimise) {
@@ -400,7 +423,9 @@ describe('automata challenges', () => {
             expect(checkAutomaton(inst.starter, req).ok).toBe(false);
           }
           if (spec.requireNondeterminism) {
-            expect(checkAutomaton(minimize(languageToAutomaton(spec.language))!, { ...req, mode: 'NFA' }).ok).toBe(false);
+            expect(
+              checkAutomaton(minimize(languageToAutomaton(spec.language))!, { ...req, mode: 'NFA' }).ok,
+            ).toBe(false);
           }
           break;
         }

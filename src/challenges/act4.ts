@@ -23,8 +23,10 @@ export const ACT4: Challenge[] = [
       'Write the output of each small piece, then feed those pieces into a final gate.',
     ],
     success: 'First workstation circuit built.',
-    explanation: 'You designed a circuit yourself. Any logically equivalent circuit passes, because the game checks behaviour, not shape.',
-    deeper: 'There are many different circuits for the same behaviour. Choosing a good one (fewer gates, less delay) is the art of digital design.',
+    explanation:
+      'You designed a circuit yourself. Any logically equivalent circuit passes, because the game checks behaviour, not shape.',
+    deeper:
+      'There are many different circuits for the same behaviour. Choosing a good one (fewer gates, less delay) is the art of digital design.',
     realWorld: 'Hardware engineers draw and test circuits in programs just like this.',
     minutes: 6,
     prerequisites: ['c16'],
@@ -40,7 +42,8 @@ export const ACT4: Challenge[] = [
     system: 'workstation',
     act: 4,
     difficulty: 4,
-    narrative: 'The emergency override should trigger if either of two panic buttons is pressed, but never while the maintenance lock is engaged.',
+    narrative:
+      'The emergency override should trigger if either of two panic buttons is pressed, but never while the maintenance lock is engaged.',
     objective: 'Build the override circuit.',
     learningObjective: 'Translate a plain-English rule into a compound circuit: (A OR B) AND NOT C.',
     instructions: [
@@ -54,8 +57,10 @@ export const ACT4: Challenge[] = [
       'You will need one gate for the "either A or B" part, a way to invert C, and one final gate to combine the two results.',
     ],
     success: 'Override circuit built.',
-    explanation: 'The expression (A OR B) AND NOT C turns the sentence into logic. Any equivalent circuit, such as one using NOR or NAND, is also valid.',
-    deeper: 'Boolean algebra lets you rewrite expressions. For example, NOT(A OR B) equals (NOT A) AND (NOT B).',
+    explanation:
+      'The expression (A OR B) AND NOT C turns the sentence into logic. Any equivalent circuit, such as one using NOR or NAND, is also valid.',
+    deeper:
+      'Boolean algebra lets you rewrite expressions. For example, NOT(A OR B) equals (NOT A) AND (NOT B).',
     realWorld: 'Safety interlocks in factories and cars use exactly this sort of rule.',
     minutes: 6,
     prerequisites: ['c25'],
@@ -71,7 +76,8 @@ export const ACT4: Challenge[] = [
     system: 'workstation',
     act: 4,
     difficulty: 4,
-    narrative: 'The toolbox is nearly empty. Only NAND gates remain. Surely a NOT gate can be made from them?',
+    narrative:
+      'The toolbox is nearly empty. Only NAND gates remain. Surely a NOT gate can be made from them?',
     objective: 'Build NOT using only NAND gates.',
     learningObjective: 'Learn that NAND is universal, starting with how to make NOT.',
     instructions: [
@@ -85,8 +91,10 @@ export const ACT4: Challenge[] = [
       'Look only at the NAND table rows where both inputs are equal. What do you notice?',
     ],
     success: 'NOT built from NAND.',
-    explanation: 'When both inputs of a NAND receive the same signal A, the output is NOT A. Because NAND can make NOT (and AND, and OR), every circuit can be built from NAND alone.',
-    deeper: 'A set of gates that can build every other gate is called "functionally complete". {NAND} and {NOR} are each functionally complete.',
+    explanation:
+      'When both inputs of a NAND receive the same signal A, the output is NOT A. Because NAND can make NOT (and AND, and OR), every circuit can be built from NAND alone.',
+    deeper:
+      'A set of gates that can build every other gate is called "functionally complete". {NAND} and {NOR} are each functionally complete.',
     realWorld: 'Chip manufacturers sometimes standardise on one gate type to simplify production.',
     minutes: 4,
     prerequisites: ['c26'],
@@ -102,7 +110,8 @@ export const ACT4: Challenge[] = [
     system: 'terminal',
     act: 4,
     difficulty: 4,
-    narrative: 'The processor’s arithmetic unit is broken. Before repairing its hardware, practise adding binary numbers by hand.',
+    narrative:
+      'The processor’s arithmetic unit is broken. Before repairing its hardware, practise adding binary numbers by hand.',
     objective: 'Add the two 4-bit numbers, including the carry bits.',
     learningObjective: 'Add unsigned binary numbers using carries.',
     instructions: [
@@ -116,8 +125,10 @@ export const ACT4: Challenge[] = [
       'Start at the rightmost column. Carries move left.',
     ],
     success: 'Binary addition solved.',
-    explanation: 'Binary addition works like decimal, except a column "overflows" at 2 instead of 10. The leftover moves to the next column as a carry.',
-    deeper: 'Sum bit = A XOR B XOR carry-in. Carry-out = at least two of the three inputs are 1. You will build this from gates next.',
+    explanation:
+      'Binary addition works like decimal, except a column "overflows" at 2 instead of 10. The leftover moves to the next column as a carry.',
+    deeper:
+      'Sum bit = A XOR B XOR carry-in. Carry-out = at least two of the three inputs are 1. You will build this from gates next.',
     realWorld: 'The arithmetic logic unit (ALU) inside every processor adds numbers this way.',
     minutes: 5,
     prerequisites: ['c12'],
@@ -133,7 +144,8 @@ export const ACT4: Challenge[] = [
     system: 'network',
     act: 4,
     difficulty: 4,
-    narrative: 'Each cable now has a cost: transmission time or energy. The total cost of a route is the sum of its edge costs.',
+    narrative:
+      'Each cable now has a cost: transmission time or energy. The total cost of a route is the sum of its edge costs.',
     objective: 'Work out the total cost of each route, then decide which one is better.',
     learningObjective: 'Understand weighted graphs and that fewer edges does not always mean lower cost.',
     instructions: [
@@ -147,14 +159,20 @@ export const ACT4: Challenge[] = [
       'Write the weights as a sum: for example 3 + 2 + 4.',
     ],
     success: 'Costs calculated correctly.',
-    explanation: 'In a weighted graph, each edge has a cost. A route’s cost is the sum of its edge weights, so the route with the fewest edges is not always the cheapest.',
-    deeper: 'Weights can represent distance, time, money or energy. Choosing the lowest-cost route is called the shortest-path problem.',
+    explanation:
+      'In a weighted graph, each edge has a cost. A route’s cost is the sum of its edge weights, so the route with the fewest edges is not always the cheapest.',
+    deeper:
+      'Weights can represent distance, time, money or energy. Choosing the lowest-cost route is called the shortest-path problem.',
     realWorld: 'Satellite navigation chooses routes by minimising travel time, not just the number of turns.',
     minutes: 5,
     prerequisites: ['c07'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'graph', kind: 'costQuiz', gen: { nodes: 6, directed: false, weighted: true, minFewest: 2, requireDistinct: true } },
+    spec: {
+      engine: 'graph',
+      kind: 'costQuiz',
+      gen: { nodes: 6, directed: false, weighted: true, minFewest: 2, requireDistinct: true },
+    },
   },
   {
     id: 'c30',
@@ -178,14 +196,21 @@ export const ACT4: Challenge[] = [
       'Look for edges with small weights, and avoid expensive edges even if they are shortcuts.',
     ],
     success: 'Cheapest route confirmed.',
-    explanation: 'Dijkstra’s algorithm finds the cheapest route by always extending the cheapest partial route first. The game checks your route’s cost with it.',
-    deeper: 'Dijkstra’s algorithm needs weights that are not negative. It is the foundation of many routing systems.',
+    explanation:
+      'Dijkstra’s algorithm finds the cheapest route by always extending the cheapest partial route first. The game checks your route’s cost with it.',
+    deeper:
+      'Dijkstra’s algorithm needs weights that are not negative. It is the foundation of many routing systems.',
     realWorld: 'Internet routers use shortest-path algorithms to choose how data travels.',
     minutes: 5,
     prerequisites: ['c29'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'graph', kind: 'route', goal: 'cheapest', gen: { nodes: 7, directed: false, weighted: true, minFewest: 3, requireDistinct: true } },
+    spec: {
+      engine: 'graph',
+      kind: 'route',
+      goal: 'cheapest',
+      gen: { nodes: 7, directed: false, weighted: true, minFewest: 3, requireDistinct: true },
+    },
   },
   {
     id: 'c31',
@@ -195,7 +220,8 @@ export const ACT4: Challenge[] = [
     system: 'workstation',
     act: 4,
     difficulty: 4,
-    narrative: 'The authentication module needs a new recogniser, and the blueprint is gone. You must design it from scratch.',
+    narrative:
+      'The authentication module needs a new recogniser, and the blueprint is gone. You must design it from scratch.',
     objective: 'Build a DFA that accepts every binary string that ends in 1.',
     learningObjective: 'Design a DFA from scratch.',
     instructions: [
@@ -209,14 +235,22 @@ export const ACT4: Challenge[] = [
       'Every state needs an arrow for 0 and an arrow for 1. Ask: after reading this symbol, what is true about the last symbol?',
     ],
     success: 'DFA built and verified.',
-    explanation: 'The game proved your machine accepts exactly the right language, using every possible string, not just a few tests.',
-    deeper: 'To verify, the game walks through your machine and the required language together and looks for any string they treat differently. If none exists, they are equivalent.',
+    explanation:
+      'The game proved your machine accepts exactly the right language, using every possible string, not just a few tests.',
+    deeper:
+      'To verify, the game walks through your machine and the required language together and looks for any string they treat differently. If none exists, they are equivalent.',
     realWorld: 'Lexers (the first stage of compilers) are built from DFAs.',
     minutes: 8,
     prerequisites: ['c23'],
     workshop: true,
     bonus: false,
-    spec: { engine: 'automata', kind: 'build', mode: 'DFA', language: { kind: 'endsWith', suffixes: ['1'] }, tutorial: true },
+    spec: {
+      engine: 'automata',
+      kind: 'build',
+      mode: 'DFA',
+      language: { kind: 'endsWith', suffixes: ['1'] },
+      tutorial: true,
+    },
   },
   {
     id: 'c32',
@@ -226,7 +260,8 @@ export const ACT4: Challenge[] = [
     system: 'workstation',
     act: 4,
     difficulty: 4,
-    narrative: 'The last authentication slot needs a machine that accepts exactly two codes. This time branching is allowed, and required.',
+    narrative:
+      'The last authentication slot needs a machine that accepts exactly two codes. This time branching is allowed, and required.',
     objective: 'Build an NFA that accepts exactly the strings 00 and 01, using a real branch.',
     learningObjective: 'Design an NFA that uses nondeterministic branching.',
     instructions: [
@@ -240,8 +275,10 @@ export const ACT4: Challenge[] = [
       'After the branch, each path needs one more transition into an accepting state, reading a different symbol.',
     ],
     success: 'NFA built. You now have engineering-level access.',
-    explanation: 'An NFA can try several paths at once. Here the machine guesses which code is being typed, and accepts if either guess works.',
-    deeper: 'The game checks that your branch is meaningful: removing either branch must change the accepted strings.',
+    explanation:
+      'An NFA can try several paths at once. Here the machine guesses which code is being typed, and accepts if either guess works.',
+    deeper:
+      'The game checks that your branch is meaningful: removing either branch must change the accepted strings.',
     realWorld: 'Pattern-matching engines use NFAs because branching naturally expresses "this OR that".',
     minutes: 8,
     prerequisites: ['c24', 'c31'],

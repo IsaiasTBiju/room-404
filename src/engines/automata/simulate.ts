@@ -20,7 +20,9 @@ export function isDeterministic(a: Automaton): boolean {
 export function missingTransitions(a: Automaton): MissingTransition[] {
   const have = new Set(a.transitions.map((t) => `${t.from}|${t.symbol}`));
   const out: MissingTransition[] = [];
-  for (const s of a.states) for (const sym of ['0', '1'] as Sym[]) if (!have.has(`${s.id}|${sym}`)) out.push({ state: s.id, symbol: sym });
+  for (const s of a.states)
+    for (const sym of ['0', '1'] as Sym[])
+      if (!have.has(`${s.id}|${sym}`)) out.push({ state: s.id, symbol: sym });
   return out;
 }
 

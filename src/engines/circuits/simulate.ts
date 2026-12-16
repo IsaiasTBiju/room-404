@@ -35,7 +35,11 @@ export function structuralIssues(c: Circuit): CircuitIssue[] {
       continue;
     }
     if (w.port < 0 || w.port >= inputArity(to.kind)) {
-      issues.push({ code: 'invalid-wire', message: `${to.kind} has no input port ${w.port + 1}.`, wireId: w.id });
+      issues.push({
+        code: 'invalid-wire',
+        message: `${to.kind} has no input port ${w.port + 1}.`,
+        wireId: w.id,
+      });
       continue;
     }
     if (w.from === w.to) {

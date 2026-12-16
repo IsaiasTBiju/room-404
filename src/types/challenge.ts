@@ -14,7 +14,8 @@ export const TOPIC_LABEL: Record<Topic, string> = {
 };
 
 /** Physical object in the room that a challenge restores. */
-export type SystemId = 'power' | 'terminal' | 'display' | 'archive' | 'network' | 'auth' | 'workstation' | 'exit';
+export type SystemId =
+  'power' | 'terminal' | 'display' | 'archive' | 'network' | 'auth' | 'workstation' | 'exit';
 
 export type Act = 1 | 2 | 3 | 4 | 5;
 export type Difficulty = 1 | 2 | 3 | 4 | 5;

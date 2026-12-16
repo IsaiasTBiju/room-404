@@ -81,7 +81,9 @@ export function newAutomatonId(prefix: string): string {
 }
 
 /** Group transitions between the same pair of states for display. */
-export function groupTransitions(a: Automaton): { from: string; to: string; symbols: Sym[]; ids: string[] }[] {
+export function groupTransitions(
+  a: Automaton,
+): { from: string; to: string; symbols: Sym[]; ids: string[] }[] {
   const map = new Map<string, { from: string; to: string; symbols: Sym[]; ids: string[] }>();
   for (const t of a.transitions) {
     const key = `${t.from}->${t.to}`;

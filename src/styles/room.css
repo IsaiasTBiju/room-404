@@ -1,0 +1,431 @@
+/* Landing hero, room scene, room page and misc page layouts. */
+
+/* ---------------------------------------------------------------- hero */
+.hero {
+  padding: 28px 0 8px;
+}
+.hero-title {
+  font-size: clamp(3rem, 11vw, 6.4rem);
+  line-height: 0.95;
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+}
+.hero-title span {
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+.hero-title small {
+  display: block;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.hero-tag {
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--text);
+  max-width: 640px;
+}
+.hero-circuit {
+  width: min(520px, 100%);
+  margin-top: 26px;
+  opacity: 0.9;
+}
+.flow-line {
+  animation: flow 1.2s linear infinite;
+}
+
+/* ---------------------------------------------------------------- room scene */
+.panel--flush {
+  padding: 0;
+  overflow: hidden;
+}
+.room-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.room-scene .obj {
+  cursor: pointer;
+  --c: #4b5a85;
+  --fill: #172140;
+  --glow: transparent;
+}
+.room-scene .obj--partial {
+  --c: var(--amber);
+  --fill: #1b2644;
+}
+.room-scene .obj--done {
+  --c: var(--green);
+  --fill: #162a3a;
+  --glow: rgba(61, 220, 151, 0.35);
+}
+.room-scene .obj--locked {
+  --c: #2c385c;
+  --fill: #111a30;
+}
+.room-scene .obj--broken {
+  --c: #7d8bb5;
+}
+.room-scene .obj--next {
+  --c: var(--cyan);
+}
+.room-scene .obj:hover,
+.room-scene .obj--selected {
+  --c: var(--cyan);
+}
+.room-scene .obj:focus-visible {
+  outline: none;
+}
+.room-scene .obj:focus-visible .body {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.room-scene .obj--next .body {
+  animation: objpulse 1.8s ease-in-out infinite;
+}
+@keyframes objpulse {
+  50% {
+    stroke-opacity: 0.35;
+  }
+}
+.room-scene .body {
+  fill: var(--fill);
+  stroke: var(--c);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px var(--glow));
+}
+.room-scene .screen {
+  fill: #050a16;
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+.room-scene .screen-text {
+  fill: var(--c);
+  font: 700 17px var(--font-mono);
+}
+.room-scene .label {
+  fill: #b8c5e6;
+  font: 700 12px var(--font-mono);
+  letter-spacing: 0.14em;
+}
+.room-scene .obj--selected .label,
+.room-scene .obj:hover .label {
+  fill: var(--cyan);
+}
+.room-scene .led {
+  fill: #26314f;
+}
+.room-scene .led--on {
+  fill: var(--green);
+  filter: drop-shadow(0 0 4px var(--green));
+}
+.room-scene .slot {
+  fill: #050a16;
+}
+.room-scene .knob {
+  fill: var(--c);
+  transition: y 0.3s;
+}
+.room-scene .drawer {
+  fill: #121c38;
+  stroke: #2e3d66;
+  stroke-width: 2;
+}
+.room-scene .handle {
+  fill: #3a4a74;
+}
+.room-scene .handle--on {
+  fill: var(--green);
+}
+.room-scene .line-on {
+  fill: var(--green);
+  opacity: 0.85;
+}
+.room-scene .line-off {
+  fill: #2a355a;
+}
+.room-scene .px {
+  fill: var(--amber);
+}
+.room-scene .px--done {
+  fill: var(--green);
+}
+.room-scene .edge {
+  stroke: #33436b;
+  stroke-width: 2;
+}
+.room-scene .edge--on {
+  stroke: var(--cyan);
+}
+.room-scene .node {
+  fill: #33436b;
+}
+.room-scene .node--on {
+  fill: var(--cyan);
+}
+.room-scene .trace {
+  fill: none;
+  stroke: #33436b;
+  stroke-width: 2.5;
+}
+.room-scene .trace--on {
+  stroke: var(--cyan);
+}
+.room-scene .key {
+  fill: #26314f;
+}
+.room-scene .key--on {
+  fill: var(--green);
+}
+.room-scene .door {
+  fill: #0e1730;
+  stroke: #2e3d66;
+  stroke-width: 2;
+}
+.room-scene .door--open {
+  fill: #dffaff;
+}
+.room-scene .exit-light {
+  fill: rgba(190, 255, 220, 0.9);
+}
+.room-scene .exit-text {
+  fill: #06301c;
+  font: 800 40px var(--font-mono);
+  letter-spacing: 0.2em;
+}
+.room-scene .seam {
+  stroke: #2e3d66;
+  stroke-width: 3;
+}
+.room-scene .seg {
+  fill: #26314f;
+}
+.room-scene .seg--on {
+  fill: var(--green);
+}
+.room-scene .lamp {
+  fill: #26314f;
+}
+.room-scene .lamp--on {
+  fill: #e9fbff;
+  filter: drop-shadow(0 0 8px #bff4ff);
+}
+
+/* ---------------------------------------------------------------- play page */
+.grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .grid-main {
+    grid-template-columns: 1fr;
+  }
+}
+.challenge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  min-height: 56px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--text);
+}
+a.cl-row:hover {
+  border-color: var(--cyan);
+}
+.cl-row--done {
+  border-color: rgba(61, 220, 151, 0.45);
+}
+.cl-row--locked {
+  opacity: 0.55;
+}
+.cl-num {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.cl-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.cl-state {
+  color: var(--green);
+  display: flex;
+}
+.cl-row--locked .cl-state {
+  color: var(--muted);
+}
+.stat-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stat-list dt {
+  color: var(--muted);
+}
+.stat-list dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+}
+.clue-list li {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--violet);
+  padding-left: 10px;
+}
+.badge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 0.74rem var(--font-mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+.badge--on {
+  color: var(--green);
+  border-color: rgba(61, 220, 151, 0.5);
+}
+
+/* ---------------------------------------------------------------- results / tables */
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.results-table th,
+.results-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.results-table th {
+  color: var(--cyan);
+  font: 700 0.74rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------- escape sequence */
+.escape-stage {
+  position: relative;
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+.escape-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, rgba(190, 255, 220, 0.5), transparent 60%);
+  animation: dawn 3s ease-out both;
+}
+@keyframes dawn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.escape-title {
+  position: relative;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+}
+.escape-title span {
+  color: var(--green);
+}
+.fade-in {
+  animation: fadein 0.8s ease-out both;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- projector */
+.projector {
+  min-height: 100vh;
+  padding: 3vh 4vw;
+  display: grid;
+  gap: 3vh;
+  grid-template-rows: auto 1fr auto;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+}
+.projector-clock {
+  font: 800 clamp(4rem, 16vw, 12rem) var(--font-mono);
+  line-height: 1;
+  text-align: center;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+}
+.projector-clock--late {
+  color: var(--amber);
+}
+.qr-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 8px;
+  display: inline-block;
+  line-height: 0;
+}
+.qr-box img,
+.qr-box canvas {
+  width: min(320px, 70vw);
+  height: auto;
+  image-rendering: pixelated;
+}

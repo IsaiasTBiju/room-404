@@ -7,13 +7,7 @@ import {
   wouldOverflow,
 } from '@/engines/binary/binary';
 import { DIGITS, digitGrid, iconGrid } from '@/engines/pixels/glyphs';
-import {
-  type Grid,
-  type Rgb,
-  NAMED_COLOURS,
-  channelToBinary,
-  gridToRows,
-} from '@/engines/pixels/pixels';
+import { type Grid, type Rgb, NAMED_COLOURS, channelToBinary, gridToRows } from '@/engines/pixels/pixels';
 import { Rng } from '@/utils/rng';
 import { worstCaseComparisons } from '@/engines/search/search';
 
@@ -140,7 +134,11 @@ export type RgbRound =
 export function generateRgbMix(seed: string): RgbRound[] {
   const rng = new Rng(seed);
   const levels = [0, 64, 128, 192, 255];
-  const numbers: Rgb = { r: rng.pick([0, 64, 128, 255]), g: rng.pick([0, 96, 160, 255]), b: rng.pick([0, 32, 128, 255]) };
+  const numbers: Rgb = {
+    r: rng.pick([0, 64, 128, 255]),
+    g: rng.pick([0, 96, 160, 255]),
+    b: rng.pick([0, 32, 128, 255]),
+  };
   const name = rng.pick(['yellow', 'cyan', 'magenta', 'white']);
   const swatch: Rgb = {
     r: rng.pick(levels),

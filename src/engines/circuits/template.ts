@@ -63,7 +63,8 @@ export function buildFromTemplate(t: CircuitTemplate, lockIO = true): Circuit {
   for (const g of t.gates) {
     nodes.push({ id: g.id, kind: g.kind as NodeKind, locked: g.locked, ...pos(g.id, level.get(g.id)!) });
     g.in.forEach((src, port) => {
-      if (port < inputArity(g.kind)) wires.push({ id: `w:${src}>${g.id}:${port}`, from: nodeId(src), to: g.id, port });
+      if (port < inputArity(g.kind))
+        wires.push({ id: `w:${src}>${g.id}:${port}`, from: nodeId(src), to: g.id, port });
     });
   }
   for (const o of t.outputs) {
@@ -79,11 +80,25 @@ export function blankWorkspace(inputs: string[], outputs: string[]): Circuit {
   const nodes: CircuitNode[] = [];
   const iH = (inputs.length - 1) * Y_STEP;
   inputs.forEach((label, i) =>
-    nodes.push({ id: `in:${label}`, kind: 'INPUT', label, locked: true, x: 20, y: 160 + i * Y_STEP - iH / 2 }),
+    nodes.push({
+      id: `in:${label}`,
+      kind: 'INPUT',
+      label,
+      locked: true,
+      x: 20,
+      y: 160 + i * Y_STEP - iH / 2,
+    }),
   );
   const oH = (outputs.length - 1) * Y_STEP;
   outputs.forEach((label, i) =>
-    nodes.push({ id: `out:${label}`, kind: 'OUTPUT', label, locked: true, x: 640, y: 160 + i * Y_STEP - oH / 2 }),
+    nodes.push({
+      id: `out:${label}`,
+      kind: 'OUTPUT',
+      label,
+      locked: true,
+      x: 640,
+      y: 160 + i * Y_STEP - oH / 2,
+    }),
   );
   return { nodes, wires: [] };
 }

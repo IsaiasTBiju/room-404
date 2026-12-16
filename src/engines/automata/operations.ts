@@ -1,4 +1,11 @@
-import { type AState, type ATransition, type Automaton, ALPHABET, type Indexed, indexAutomaton } from './model';
+import {
+  type AState,
+  type ATransition,
+  type Automaton,
+  ALPHABET,
+  type Indexed,
+  indexAutomaton,
+} from './model';
 
 export const DEFAULT_PAIR_LIMIT = 60000;
 
@@ -26,7 +33,11 @@ function accepting(ix: Indexed, set: number[]): boolean {
  * two on-the-fly subset constructions. Missing transitions lead to an implicit
  * dead (empty) set. BFS guarantees the shortest counterexample.
  */
-export function compareLanguages(a: Automaton, b: Automaton, pairLimit = DEFAULT_PAIR_LIMIT): EquivalenceResult {
+export function compareLanguages(
+  a: Automaton,
+  b: Automaton,
+  pairLimit = DEFAULT_PAIR_LIMIT,
+): EquivalenceResult {
   const A = indexAutomaton(a);
   const B = indexAutomaton(b);
   const key = (x: number[], y: number[]) => `${x.join(',')}|${y.join(',')}`;
@@ -41,8 +52,10 @@ export function compareLanguages(a: Automaton, b: Automaton, pairLimit = DEFAULT
       explored++;
       const aa = accepting(A, cur.x);
       const bb = accepting(B, cur.y);
-      if (aa !== bb) return { status: 'different', counterexample: cur.w, firstAccepts: aa, secondAccepts: bb };
-      if (explored > pairLimit) return { status: 'unknown', reason: 'The validation limit was reached before it could finish.' };
+      if (aa !== bb)
+        return { status: 'different', counterexample: cur.w, firstAccepts: aa, secondAccepts: bb };
+      if (explored > pairLimit)
+        return { status: 'unknown', reason: 'The validation limit was reached before it could finish.' };
       for (let s = 0; s < ALPHABET.length; s++) {
         const nx = stepSet(A, cur.x, s);
         const ny = stepSet(B, cur.y, s);
@@ -81,7 +94,12 @@ export function determinize(a: Automaton, pairLimit = DEFAULT_PAIR_LIMIT): Autom
         states.push({ id, name: id, x: 0, y: 0, accepting: accepting(ix, nx) });
         queue.push(nx);
       }
-      transitions.push({ id: `t${tn++}`, from: names.get(key(cur))!, to: names.get(k)!, symbol: ALPHABET[s]! });
+      transitions.push({
+        id: `t${tn++}`,
+        from: names.get(key(cur))!,
+        to: names.get(k)!,
+        symbol: ALPHABET[s]!,
+      });
     }
   }
   return { states, start: 'q0', transitions };

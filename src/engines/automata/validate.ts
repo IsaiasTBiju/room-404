@@ -40,7 +40,8 @@ export function meaningfulNondeterminism(a: Automaton): NondeterminismResult {
       if (!live.has(t.to)) continue; // a branch into a state that can never accept cannot matter
       const reduced = withoutTransition(a, t.id);
       const cmp = compareLanguages(a, reduced);
-      if (cmp.status === 'unknown') return { ok: false, unknown: true, reason: 'Could not finish checking the branching.' };
+      if (cmp.status === 'unknown')
+        return { ok: false, unknown: true, reason: 'Could not finish checking the branching.' };
       if (cmp.status === 'different') essential++;
     }
     if (essential >= 2) return { ok: true, reason: 'Meaningful branching found.' };
@@ -107,7 +108,12 @@ export function checkAutomaton(a: Automaton, req: AutomatonRequirement): Automat
   const ref = languageToAutomaton(req.language);
   const cmp = compareLanguages(a, ref);
   if (cmp.status === 'unknown') {
-    return { ok: false, status: 'unknown', messages: ['Validation could not finish. Try simplifying your machine.'], notes };
+    return {
+      ok: false,
+      status: 'unknown',
+      messages: ['Validation could not finish. Try simplifying your machine.'],
+      notes,
+    };
   }
   let wrong = false;
   let counterexample: AutomatonCheck['counterexample'];

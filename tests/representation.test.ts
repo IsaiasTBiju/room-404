@@ -12,12 +12,7 @@ import {
   weights,
   wouldOverflow,
 } from '@/engines/binary/binary';
-import {
-  DIGITS,
-  ICONS,
-  digitGrid,
-  iconGrid,
-} from '@/engines/pixels/glyphs';
+import { DIGITS, ICONS, digitGrid, iconGrid } from '@/engines/pixels/glyphs';
 import {
   binaryChannel,
   channelToBinary,
@@ -49,9 +44,7 @@ describe('binary representation', () => {
     expect(weights(8)).toEqual([128, 64, 32, 16, 8, 4, 2, 1]);
   });
   it('round-trips value <-> bits (property)', () => {
-    fc.assert(
-      fc.property(fc.integer({ min: 0, max: 255 }), (v) => bitsToValue(valueToBits(v, 8)) === v),
-    );
+    fc.assert(fc.property(fc.integer({ min: 0, max: 255 }), (v) => bitsToValue(valueToBits(v, 8)) === v));
     expect(() => valueToBits(16, 4)).toThrow();
     expect(valueToBits(10, 4)).toEqual([1, 0, 1, 0]);
   });
@@ -97,7 +90,11 @@ describe('pixels and colours', () => {
     for (const [k, icon] of Object.entries(ICONS)) {
       expect(icon.rows, k).toHaveLength(icon.size);
       for (const r of icon.rows) expect(r.length, k).toBe(icon.size);
-      expect(iconGrid(k).flat().some((v) => v === 1)).toBe(true);
+      expect(
+        iconGrid(k)
+          .flat()
+          .some((v) => v === 1),
+      ).toBe(true);
     }
     for (const [d, rows] of Object.entries(DIGITS)) {
       expect(rows, d).toHaveLength(8);
